@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12365b">
+<title>Bài 3 · Bài tập tự làm Python (10 bài tổng hợp)</title>
+<style>
+:root{--navy:#12365b;--navy2:#075e74;--teal:#087f86;--bg:#f3f6fa;--ink:#19334d;--muted:#577085;--line:#d6e3ed;--soft:#edf8f7;--shadow:0 6px 24px #19365112}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--navy2)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ebad59;outline-offset:2px}
+h1,h2,h3,h4{line-height:1.32}h1{font-size:clamp(1.85rem,3vw,2.8rem);margin:9px 0 12px}h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}h3{font-size:1.18rem;margin:10px 0 12px}.muted{color:var(--muted)}
+nav.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 3px 15px #153b5010}
+.topinner{max-width:1230px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}.brand{color:var(--navy);text-decoration:none;font-weight:850;margin-right:auto}.toplinks{display:flex;gap:7px;flex-wrap:wrap}.toplinks a{text-decoration:none;border-radius:9px;border:1px solid var(--line);padding:6px 12px;font-weight:700;font-size:.83rem;color:var(--navy)}.toplinks a.here{background:var(--navy);color:#fff}
+.wrapper{max-width:1230px;margin:26px auto 70px;padding:0 20px}.hero{background:linear-gradient(120deg,#12365b,#087a84);border-radius:20px;color:#fff;padding:35px 42px}.hero p{color:#e1f1f5;max-width:800px}.hero .metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hero .metrics span{border:1px solid #ffffff3d;background:#ffffff20;border-radius:30px;padding:5px 13px;font-size:.85rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}.sidebar{position:sticky;top:82px;border:1px solid var(--line);background:white;border-radius:14px;padding:17px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow)}.sidebar h3{margin:3px 0 12px;font-size:1rem}.sidebar a{display:block;text-decoration:none;border-radius:8px;padding:7px 9px;font-size:.88rem;color:#315776}.sidebar a:hover{background:var(--soft)}.sidebar hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.3vw,29px);box-shadow:var(--shadow);margin-bottom:17px;scroll-margin-top:85px}.eyebrow{font-size:.75rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#087c80}
+.tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.tag{border-radius:7px;background:#e8f5f4;color:#077070;font-size:.79rem;font-weight:800;padding:3px 9px}.tag.level{background:#eff4fa;color:#536d83}
+.codehead{background:#e8f2fa;padding:10px 15px;color:#1a536e;font-size:.85rem;font-weight:850;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.outhead{background:#f1f8fa;padding:8px 17px;border-top:1px solid #dae8ef;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;color:#226075}.outhead span{color:#637b8a}.out{background:#f7fbfb;color:#164555;padding:13px 20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,Consolas,monospace;min-height:32px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.case-panel{background:#f8fbfe;border:1px solid #e0eaf0;border-radius:10px;padding:16px 18px;min-width:0}.case-panel h4{margin:0 0 8px}.case-panel ol{margin:0;padding-left:19px}.case-panel li{margin:5px 0;line-height:1.7}.case-panel pre{font:13px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;tab-size:4;background:#edf5fa;padding:13px;border-radius:9px;border:1px solid #d6e5ef;color:#1e4b6a}
+.sectionlabel{background:linear-gradient(120deg,#12365b,#076c7b);border-radius:16px;color:#fff;padding:23px 28px;margin:30px 0 18px}.sectionlabel h2{color:white;margin:5px 0}.sectionlabel p{margin:4px 0;color:#e2f0f5}.footer{font-size:.86rem;color:#587187;padding:20px;text-align:center}
+.student-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.student-grid label{font-weight:750;font-size:.86rem}.student-grid input{display:block;width:100%;margin-top:7px;border:1px solid #b3c8d7;padding:11px;border-radius:9px;background:#fff}
+.actions2{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}.action{font-size:.86rem;font-weight:750;padding:8px 14px;border-radius:8px;border:1px solid #bbd2df;background:white;color:#245370}.action.good{background:#087f86;color:white;border-color:#087f86}.action:disabled{opacity:.6;cursor:wait}
+.score-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.score-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f5f9fc}.score-card strong{font-size:1.75rem;color:var(--navy);display:block}.score-card small{color:var(--muted)}
+.prog{height:11px;background:#e3edf1;border-radius:99px;overflow:hidden}.prog>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#098b91,#23b992);transition:width .3s}
+.practice-card{scroll-margin-top:87px}.work-editor{display:block;width:100%;min-height:185px;max-height:460px;resize:vertical;padding:17px 19px;color:#183f59;background:white;border:0;font:14px/1.7 ui-monospace,Consolas,monospace;tab-size:4;outline-offset:-3px}.work-card{border:1px solid #bdd2e0;border-radius:12px;overflow:hidden;margin:18px 0}.work-status{background:#edf9f8;border-left:4px solid #078883;border-radius:0 8px 8px 0;padding:12px 15px;margin:15px 0}.work-status.warn{border-left-color:#c26a3a;background:#fff6ee}
+.grade-detail{border-radius:11px;background:#f4f9fb;border:1px solid #dce9ee;padding:12px 15px;margin-top:12px}.grade-detail table{border-collapse:collapse;width:100%;font-size:.85rem}.grade-detail td,.grade-detail th{text-align:left;border-bottom:1px solid #d9e5ec;padding:9px 6px;vertical-align:top}.grade-detail th{font-weight:800;color:#1b536c}.pass{color:#16845b;font-weight:800}.fail{color:#ae4b5b;font-weight:800}.taskscore{background:#eef3f8;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.85rem}
+.solution{background:#f7fafc;border:1px solid #d7e5ed;border-radius:11px;padding:12px 15px;margin-top:14px}.solution summary{cursor:pointer;font-weight:800;color:#1a6075}.solution pre{background:#fff;color:#163e55;border:1px solid #c7d9e4;border-radius:9px;font:13px/1.7 ui-monospace,Consolas,monospace;overflow:auto;padding:16px}
+.side-score{background:#f2f8f8;border:1px solid #d3e7e8;border-radius:10px;padding:12px;margin-top:15px}.side-score strong{font-size:1.3rem;display:block}.mutedtext{color:#58748a;font-size:.84rem}.emptyout{color:#6d8899;font-style:italic}.outputbox{min-height:50px}.pill{display:inline-flex;align-items:center;background:#ebf5f5;border-radius:100px;padding:4px 10px;font-size:.79rem;font-weight:750;color:#22696c}.initial-result{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.sidebar .side-links{display:flex;flex-wrap:wrap;gap:5px}.sidebar a{border:1px solid #dce6ea;font-size:.78rem}.case-grid{grid-template-columns:1fr}}
+@media(max-width:750px){.student-grid{grid-template-columns:1fr}.score-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrapper{padding:0 10px;margin:13px auto}.hero{padding:25px 22px}.card{padding:17px}.topinner{padding:9px}.work-editor,.out{font-size:12px;padding:12px}}
+@media print{nav.top,.sidebar,.actions2{display:none!important}.layout{display:block}.card{break-inside:auto;box-shadow:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="topinner"><a class="brand" href="../../index.html">NEU / KHOA HỌC DỮ LIỆU · BÀI 3</a><div class="toplinks"><a href="../../index.html">Trang chủ</a><a href="bai-3-bai-giang-tuong-tac.html">Bài giảng</a><a href="bai-3-quiz-tu-cham.html">Quiz tự chấm</a><a class="here" href="#dau">Bài tập tự làm</a></div></div></nav>
+
+<div class="wrapper">
+<header class="hero" id="dau">
+  <small>HỌC LIỆU TƯƠNG TÁC · PYTHON CƠ BẢN (PHẦN 2)</small>
+  <h1>Bài tập tự làm · 10 tình huống kinh doanh</h1>
+  <p>5 bài đầu định dạng điền vào chỗ trống (<code>...</code>), 5 bài sau tự viết hàm, vòng lặp và thống kê theo yêu cầu. Viết mã, chạy thử và chấm điểm tự động trên 3 bộ dữ liệu bằng Pyodide.</p>
+  <div class="metrics"><span>10 bài tổng hợp</span><span>5 bài điền chỗ trống (...)</span><span>5 bài tự viết theo yêu cầu</span><span>Chấm tối đa 100 điểm</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3>Điều hướng nhanh</h3>
+  <div class="side-links" id="sideLinks"></div>
+  <hr>
+  <div class="side-score"><span class="mutedtext">Điểm hiện tại</span><strong id="sideScore">0 / 100</strong><small class="mutedtext" id="sideDone">0/10 bài đã chấm</small><div class="prog"><span id="sideBar"></span></div></div>
+</aside>
+
+<main>
+  <section class="card" id="hoso">
+    <span class="eyebrow">Thông tin sinh viên</span>
+    <h2>Hồ sơ học tập</h2>
+    <p>Điền thông tin để lưu bài làm riêng cho từng mã sinh viên trên trình duyệt và đưa vào phiếu kết quả.</p>
+    <div class="student-grid">
+      <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+      <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+      <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+    </div>
+    <div class="actions2"><button type="button" id="saveProfile" class="action good">Lưu hồ sơ</button><button type="button" id="switchStudent" class="action">Đổi sinh viên</button><span class="mutedtext" id="profileMsg"></span></div>
+  </section>
+
+  <section class="card" id="tongket">
+    <span class="eyebrow">Chấm tự động</span>
+    <h2>Bảng điểm và tiến độ</h2>
+    <p>Mỗi bài tối đa 10 điểm. <b>Chạy thử</b> chạy toàn bộ mã trong ô; <b>Chấm bài</b> thay phần dữ liệu mẫu bằng 3 bộ dữ liệu kiểm thử để chấm biến kết quả, hàm và đầu ra.</p>
+    <div class="score-cards">
+      <div class="score-card"><strong id="scoreNow">0/100</strong><small>Tổng điểm</small></div>
+      <div class="score-card"><strong id="doneNow">0/10</strong><small>Bài đã chấm</small></div>
+      <div class="score-card"><strong id="perfectNow">0/10</strong><small>Bài đạt tối đa</small></div>
+    </div>
+    <div class="prog" style="margin-top:17px"><span id="globalBar"></span></div>
+    <p class="mutedtext" id="progressMsg" style="margin-top:12px">Bạn chưa chấm bài nào.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllTop">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportTop">↓ Xuất kết quả TXT</button><button type="button" class="action" id="imageTop">▣ Xuất phiếu điểm PNG</button><button type="button" class="action" id="clearGrades">↺ Xóa điểm đã chấm</button></div>
+  </section>
+
+  <div class="sectionlabel">
+    <h2>10 bài tập tổng hợp</h2>
+    <p><b>5 bài đầu:</b> Điền vào chỗ trống (<code>...</code>). <b>5 bài sau:</b> Tự viết hàm, vòng lặp và phân tích dữ liệu theo chú thích. Giữ nguyên dòng <code># === KẾT THÚC DỮ LIỆU MẪU ===</code> để hệ thống chấm tự động.</p>
+  </div>
+
+  <div id="tasksContainer"></div>
+
+  <section class="card">
+    <h2>Hoàn thành bài tập</h2>
+    <p>Kiểm tra lại các bài còn thiếu và xuất phiếu kết quả TXT hoặc ảnh PNG.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllBottom">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportBottom">↓ Xuất bài làm &amp; điểm</button><button type="button" class="action" id="imageBottom">▣ Phiếu điểm PNG</button></div>
+  </section>
+</main>
+</div>
+
+<footer class="footer">NEU · Bộ học liệu giới thiệu Python (Bài 3) · Dữ liệu và các bài tập kinh doanh được mô phỏng phục vụ giảng dạy.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TASKS = [
+  {
+    id: 'p01', group: 'Bán hàng', mode: 'Điền chỗ trống',
+    title: 'Chuẩn hóa tên món & in phiếu f-string',
+    desc: 'Dữ liệu đơn đặt hàng online từ khách thường bị dư khoảng trắng và viết hoa/thường không đồng nhất. Hãy chuẩn hóa tên khách, tên món và in phiếu bằng f-string.',
+    reqs: ['Chuẩn hóa ten_khach_tho (.strip().title()) lưu vào ten_khach.', 'Chuẩn hóa ten_mon_tho (.strip().lower()) lưu vào ten_mon.', 'Tính tong_tien = so_ly * don_gia.', 'In đúng mẫu bằng f-string: Khách Nguyễn Văn An mua 2 ly trà đào, tổng 70000đ.'],
+    sampleOut: 'Khách Nguyễn Văn An mua 2 ly trà đào, tổng 70000đ',
+    hint: 'Dùng .strip().title() cho tên khách và .strip().lower() cho tên món; chèn biến vào f-string bằng {ten_bien}.',
+    solution: 'ten_khach = ten_khach_tho.strip().title()\nten_mon = ten_mon_tho.strip().lower()\ntong_tien = so_ly * don_gia\nprint(f"Khách {ten_khach} mua {so_ly} ly {ten_mon}, tổng {tong_tien}đ")',
+    criteria: [
+      { label: 'Tên khách chuẩn hóa', field: 'ten_khach', points: 2 },
+      { label: 'Tên món chuẩn hóa', field: 'ten_mon', points: 2 },
+      { label: 'Tổng tiền', field: 'tong_tien', points: 3 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 3 }
+    ],
+    testcases: [
+      { setup: 'ten_khach_tho = "  nguyễn văn an  "\nten_mon_tho = "  TRÀ ĐÀO  "\nso_ly = 2\ndon_gia = 35000', expected: { ten_khach: 'Nguyễn Văn An', ten_mon: 'trà đào', tong_tien: 70000, __output__: 'Khách Nguyễn Văn An mua 2 ly trà đào, tổng 70000đ' } },
+      { setup: 'ten_khach_tho = " trần bình "\nten_mon_tho = "BẠC XỈU "\nso_ly = 3\ndon_gia = 30000', expected: { ten_khach: 'Trần Bình', ten_mon: 'bạc xỉu', tong_tien: 90000, __output__: 'Khách Trần Bình mua 3 ly bạc xỉu, tổng 90000đ' } },
+      { setup: 'ten_khach_tho = "lê mai"\nten_mon_tho = " Cà Phê Sữa "\nso_ly = 1\ndon_gia = 25000', expected: { ten_khach: 'Lê Mai', ten_mon: 'cà phê sữa', tong_tien: 25000, __output__: 'Khách Lê Mai mua 1 ly cà phê sữa, tổng 25000đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nten_khach_tho = "  nguyễn văn an  "\nten_mon_tho = "  TRÀ ĐÀO  "\nso_ly = 2\ndon_gia = 35000\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)\n# Yêu cầu 1: Bỏ khoảng trắng 2 đầu và viết hoa chữ cái đầu mỗi từ\nten_khach = ten_khach_tho. ...(). ...()\n\n# Yêu cầu 2: Bỏ khoảng trắng 2 đầu và chuyển chữ thường\nten_mon = ten_mon_tho. ...(). ...()\n\n# Yêu cầu 3: Tính tổng tiền\ntong_tien = so_ly * ...\n\n# Yêu cầu 4: In đúng mẫu bằng f-string\nprint(f"Khách {...} mua {...} ly {...}, tổng {...}đ")\n'
+  },
+  {
+    id: 'p02', group: 'Bán hàng', mode: 'Điền chỗ trống',
+    title: 'Tra cứu và cập nhật bảng giá từ điển',
+    desc: 'NeuTech Coffee lưu bảng giá trong dict bang_gia. Hãy tra giá cũ, cập nhật giá mới, bổ sung món mới và tra cứu an toàn một món chưa có.',
+    reqs: ['Tra giá của mon_can_tra lưu vào gia_cu.', 'Cập nhật bang_gia[mon_can_tra] thành gia_moi.', 'Thêm mon_them với giá gia_mon_them vào bang_gia.', 'Dùng .get("Matcha", 0) lưu vào gia_matcha.', 'In đúng mẫu: Số món: 4 | Giá mới: 32000đ.'],
+    sampleOut: 'Số món: 4 | Giá mới: 32000đ',
+    hint: 'Truy cập và gán khóa bằng bang_gia[ten_khoa]; .get("Matcha", 0) tránh lỗi KeyError.',
+    solution: 'gia_cu = bang_gia[mon_can_tra]\nbang_gia[mon_can_tra] = gia_moi\nbang_gia[mon_them] = gia_mon_them\ngia_matcha = bang_gia.get("Matcha", 0)\nprint(f"Số món: {len(bang_gia)} | Giá mới: {bang_gia[mon_can_tra]}đ")',
+    criteria: [
+      { label: 'Giá cũ', field: 'gia_cu', points: 2 },
+      { label: 'Bảng giá sau cập nhật', field: 'bang_gia', points: 3 },
+      { label: 'Tra cứu an toàn Matcha', field: 'gia_matcha', points: 2 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 3 }
+    ],
+    testcases: [
+      { setup: 'bang_gia = {"Cà phê đen": 20000, "Cà phê sữa": 25000, "Bạc xỉu": 30000}\nmon_can_tra = "Bạc xỉu"\ngia_moi = 32000\nmon_them = "Cà phê muối"\ngia_mon_them = 28000', expected: { gia_cu: 30000, bang_gia: { 'Cà phê đen': 20000, 'Cà phê sữa': 25000, 'Bạc xỉu': 32000, 'Cà phê muối': 28000 }, gia_matcha: 0, __output__: 'Số món: 4 | Giá mới: 32000đ' } },
+      { setup: 'bang_gia = {"Trà đào": 35000, "Matcha": 40000}\nmon_can_tra = "Trà đào"\ngia_moi = 38000\nmon_them = "Trà vải"\ngia_mon_them = 36000', expected: { gia_cu: 35000, bang_gia: { 'Trà đào': 38000, Matcha: 40000, 'Trà vải': 36000 }, gia_matcha: 40000, __output__: 'Số món: 3 | Giá mới: 38000đ' } },
+      { setup: 'bang_gia = {"Đen": 18000}\nmon_can_tra = "Đen"\ngia_moi = 20000\nmon_them = "Sữa"\ngia_mon_them = 25000', expected: { gia_cu: 18000, bang_gia: { 'Đen': 20000, 'Sữa': 25000 }, gia_matcha: 0, __output__: 'Số món: 2 | Giá mới: 20000đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nbang_gia = {"Cà phê đen": 20000, "Cà phê sữa": 25000, "Bạc xỉu": 30000}\nmon_can_tra = "Bạc xỉu"\ngia_moi = 32000\nmon_them = "Cà phê muối"\ngia_mon_them = 28000\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)\ngia_cu = bang_gia[...]\nbang_gia[...] = gia_moi\nbang_gia[...] = gia_mon_them\ngia_matcha = bang_gia.get("Matcha", ...)\nprint(f"Số món: {len(...)} | Giá mới: {bang_gia[mon_can_tra]}đ")\n'
+  },
+  {
+    id: 'p03', group: 'Khuyến mãi', mode: 'Điền chỗ trống',
+    title: 'Phân loại ưu đãi khách hàng',
+    desc: 'Áp dụng chính sách khuyến mãi: thành viên giảm 10%; không phải thành viên nhưng hóa đơn từ 100.000đ trở lên tặng nước; còn lại giá thường.',
+    reqs: ['Dùng if / elif / else gán uu_dai ("Giảm 10%", "Tặng nước" hoặc "Giá thường").', 'Tính thanh_toan (giảm 10% nếu là thành viên, ngược lại giữ nguyên tong_goc).', 'In đúng mẫu: Ưu đãi: Tặng nước | Thanh toán: 120000.'],
+    sampleOut: 'Ưu đãi: Tặng nước | Thanh toán: 120000',
+    hint: 'Kiểm tra la_thanh_vien ở nhánh if đầu tiên; kiểm tra tong_goc >= 100000 ở nhánh elif.',
+    solution: 'if la_thanh_vien:\n    uu_dai = "Giảm 10%"\n    thanh_toan = tong_goc * 0.9\nelif tong_goc >= 100000:\n    uu_dai = "Tặng nước"\n    thanh_toan = tong_goc\nelse:\n    uu_dai = "Giá thường"\n    thanh_toan = tong_goc\n\nprint(f"Ưu đãi: {uu_dai} | Thanh toán: {int(thanh_toan)}")',
+    criteria: [
+      { label: 'Nhãn ưu đãi', field: 'uu_dai', points: 3 },
+      { label: 'Số tiền thanh toán', field: 'thanh_toan', points: 4 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 3 }
+    ],
+    testcases: [
+      { setup: 'la_thanh_vien = False\ntong_goc = 120000', expected: { uu_dai: 'Tặng nước', thanh_toan: 120000, __output__: 'Ưu đãi: Tặng nước | Thanh toán: 120000' } },
+      { setup: 'la_thanh_vien = True\ntong_goc = 150000', expected: { uu_dai: 'Giảm 10%', thanh_toan: 135000.0, __output__: 'Ưu đãi: Giảm 10% | Thanh toán: 135000' } },
+      { setup: 'la_thanh_vien = False\ntong_goc = 80000', expected: { uu_dai: 'Giá thường', thanh_toan: 80000, __output__: 'Ưu đãi: Giá thường | Thanh toán: 80000' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nla_thanh_vien = False\ntong_goc = 120000\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)\nif ...:\n    uu_dai = "Giảm 10%"\n    thanh_toan = tong_goc * 0.9\nelif tong_goc >= ...:\n    uu_dai = "Tặng nước"\n    thanh_toan = tong_goc\nelse:\n    uu_dai = ...\n    thanh_toan = tong_goc\n\nprint(f"Ưu đãi: {uu_dai} | Thanh toán: {int(thanh_toan)}")\n'
+  },
+  {
+    id: 'p04', group: 'Bán hàng', mode: 'Điền chỗ trống',
+    title: 'Tính tổng hóa đơn bằng vòng lặp for',
+    desc: 'Khách đặt một danh sách các món trong don_hang. Dùng vòng lặp for kết hợp bang_gia để tính tổng tiền và đếm số ly.',
+    reqs: ['Khởi tạo tong_tien = 0 và so_ly = 0.', 'Duyệt từng mon trong don_hang để cộng giá vào tong_tien và tăng so_ly.', 'In đúng mẫu: Đơn 3 ly - Tổng: 85000đ.'],
+    sampleOut: 'Đơn 3 ly - Tổng: 85000đ',
+    hint: 'Khởi tạo tong_tien = 0 và so_ly = 0 trước vòng lặp for.',
+    solution: 'tong_tien = 0\nso_ly = 0\nfor mon in don_hang:\n    tong_tien += bang_gia[mon]\n    so_ly += 1\n\nprint(f"Đơn {so_ly} ly - Tổng: {tong_tien}đ")',
+    criteria: [
+      { label: 'Tổng tiền', field: 'tong_tien', points: 4 },
+      { label: 'Số ly', field: 'so_ly', points: 3 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 3 }
+    ],
+    testcases: [
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]', expected: { tong_tien: 85000, so_ly: 3, __output__: 'Đơn 3 ly - Tổng: 85000đ' } },
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Cà phê đen", "Cà phê đen"]', expected: { tong_tien: 40000, so_ly: 2, __output__: 'Đơn 2 ly - Tổng: 40000đ' } },
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Trà đào", "Cà phê sữa", "Cà phê đen", "Trà đào"]', expected: { tong_tien: 115000, so_ly: 4, __output__: 'Đơn 4 ly - Tổng: 115000đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nbang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)\ntong_tien = ...\nso_ly = ...\nfor mon in ...:\n    tong_tien += bang_gia[...]\n    so_ly += 1\n\nprint(f"Đơn {so_ly} ly - Tổng: {tong_tien}đ")\n'
+  },
+  {
+    id: 'p05', group: 'Tồn kho', mode: 'Điền chỗ trống',
+    title: 'Kiểm soát pha chế theo tồn kho với while',
+    desc: 'Quầy pha chế còn bot_ton gram bột cà phê, mỗi ly cần dinh_muc gram. Dùng vòng lặp while mô phỏng pha chế cho đến khi hết bột.',
+    reqs: ['Khởi tạo so_ly_pha = 0.', 'Dùng while lặp khi bot_ton >= dinh_muc: trừ dinh_muc khỏi bot_ton và tăng so_ly_pha.', 'Gán bot_con = bot_ton sau vòng lặp.', 'In đúng mẫu: Pha được: 3 ly | Còn dư: 10g.'],
+    sampleOut: 'Pha được: 3 ly | Còn dư: 10g',
+    hint: 'Nhớ cập nhật bot_ton -= dinh_muc bên trong while để vòng lặp có thể dừng.',
+    solution: 'so_ly_pha = 0\nwhile bot_ton >= dinh_muc:\n    bot_ton -= dinh_muc\n    so_ly_pha += 1\n\nbot_con = bot_ton\nprint(f"Pha được: {so_ly_pha} ly | Còn dư: {bot_con}g")',
+    criteria: [
+      { label: 'Số ly pha được', field: 'so_ly_pha', points: 4 },
+      { label: 'Bột còn dư', field: 'bot_con', points: 3 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 3 }
+    ],
+    testcases: [
+      { setup: 'bot_ton = 100\ndinh_muc = 30', expected: { so_ly_pha: 3, bot_con: 10, __output__: 'Pha được: 3 ly | Còn dư: 10g' } },
+      { setup: 'bot_ton = 150\ndinh_muc = 25', expected: { so_ly_pha: 6, bot_con: 0, __output__: 'Pha được: 6 ly | Còn dư: 0g' } },
+      { setup: 'bot_ton = 20\ndinh_muc = 30', expected: { so_ly_pha: 0, bot_con: 20, __output__: 'Pha được: 0 ly | Còn dư: 20g' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nbot_ton = 100\ndinh_muc = 30\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)\nso_ly_pha = 0\nwhile bot_ton >= ...:\n    bot_ton -= ...\n    so_ly_pha += ...\n\nbot_con = bot_ton\nprint(f"Pha được: {so_ly_pha} ly | Còn dư: {bot_con}g")\n'
+  },
+  {
+    id: 'p06', group: 'Bán hàng', mode: 'Viết theo yêu cầu',
+    title: 'Viết hàm tính hóa đơn có tham số mặc định',
+    desc: 'Xây dựng hàm tinh_hoa_don(tong, giam_gia=0) tái sử dụng cho cả khách thường và khách có mã ưu đãi.',
+    reqs: ['Định nghĩa hàm tinh_hoa_don(tong, giam_gia=0) trả về tong * (1 - giam_gia).', 'Gọi gia_mac_dinh = tinh_hoa_don(tong_don).', 'Gọi gia_uu_dai = tinh_hoa_don(tong_don, ty_le_giam).', 'In đúng mẫu: Mặc định: 100000 | Ưu đãi: 90000.0.'],
+    sampleOut: 'Mặc định: 100000 | Ưu đãi: 90000.0',
+    hint: 'Tham số tùy chọn giam_gia=0 phải đứng sau tham số bắt buộc tong.',
+    solution: 'def tinh_hoa_don(tong, giam_gia=0):\n    return tong * (1 - giam_gia)\n\ngia_mac_dinh = tinh_hoa_don(tong_don)\ngia_uu_dai = tinh_hoa_don(tong_don, ty_le_giam)\nprint(f"Mặc định: {gia_mac_dinh} | Ưu đãi: {gia_uu_dai}")',
+    criteria: [
+      { label: 'Kết quả mặc định', field: 'gia_mac_dinh', points: 3 },
+      { label: 'Kết quả có ưu đãi', field: 'gia_uu_dai', points: 3 },
+      { label: 'Hàm đúng với dữ liệu ẩn', field: '_fn_ok', points: 2 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 2 }
+    ],
+    testcases: [
+      { setup: 'tong_don = 100000\nty_le_giam = 0.1', verify: '_fn_ok = callable(tinh_hoa_don) and tinh_hoa_don(200000) == 200000 and abs(tinh_hoa_don(200000, 0.25) - 150000.0) < 1e-6', expected: { gia_mac_dinh: 100000, gia_uu_dai: 90000.0, _fn_ok: true, __output__: 'Mặc định: 100000 | Ưu đãi: 90000.0' } },
+      { setup: 'tong_don = 250000\nty_le_giam = 0.2', verify: '_fn_ok = callable(tinh_hoa_don) and tinh_hoa_don(50000) == 50000 and abs(tinh_hoa_don(50000, 0.1) - 45000.0) < 1e-6', expected: { gia_mac_dinh: 250000, gia_uu_dai: 200000.0, _fn_ok: true, __output__: 'Mặc định: 250000 | Ưu đãi: 200000.0' } },
+      { setup: 'tong_don = 80000\nty_le_giam = 0.05', verify: '_fn_ok = callable(tinh_hoa_don) and tinh_hoa_don(10000) == 10000 and abs(tinh_hoa_don(10000, 0.5) - 5000.0) < 1e-6', expected: { gia_mac_dinh: 80000, gia_uu_dai: 76000.0, _fn_ok: true, __output__: 'Mặc định: 80000 | Ưu đãi: 76000.0' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\ntong_don = 100000\nty_le_giam = 0.1\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP\n# Yêu cầu 1: Định nghĩa hàm tinh_hoa_don(tong, giam_gia=0)\n\n\n# Yêu cầu 2: Gọi hàm chỉ truyền tong_don, lưu vào gia_mac_dinh\n\n\n# Yêu cầu 3: Gọi hàm truyền tong_don và ty_le_giam, lưu vào gia_uu_dai\n\n\n# Yêu cầu 4: In đúng mẫu: Mặc định: 100000 | Ưu đãi: 90000.0\n\n'
+  },
+  {
+    id: 'p07', group: 'Bán hàng', mode: 'Viết theo yêu cầu',
+    title: 'Hàm tính hóa đơn hoàn chỉnh từ giỏ hàng',
+    desc: 'Viết hàm tinh_don_hang(don_hang, bang_gia, la_thanh_vien=False) dùng vòng lặp for tính tiền giỏ hàng và giảm 10% nếu là thành viên.',
+    reqs: ['Định nghĩa hàm tinh_don_hang(don_hang, bang_gia, la_thanh_vien=False).', 'Dùng for cộng giá từng món; nếu la_thanh_vien đúng thì nhân 0.9 rồi return.', 'Gọi hàm lưu vào tong_thanh_toan.', 'In đúng mẫu bằng f-string: Tổng hóa đơn: 76500.0đ.'],
+    sampleOut: 'Tổng hóa đơn: 76500.0đ',
+    hint: 'Trong hàm: tong = 0 -> for mon in don_hang: tong += bang_gia[mon] -> if la_thanh_vien: tong *= 0.9 -> return tong.',
+    solution: 'def tinh_don_hang(don_hang, bang_gia, la_thanh_vien=False):\n    tong = 0\n    for mon in don_hang:\n        tong += bang_gia[mon]\n    if la_thanh_vien:\n        tong = tong * 0.9\n    return tong\n\ntong_thanh_toan = tinh_don_hang(don_hang, bang_gia, la_thanh_vien)\nprint(f"Tổng hóa đơn: {tong_thanh_toan}đ")',
+    criteria: [
+      { label: 'Tổng thanh toán', field: 'tong_thanh_toan', points: 5 },
+      { label: 'Hàm đúng với dữ liệu ẩn', field: '_fn_ok', points: 2 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 3 }
+    ],
+    testcases: [
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Bạc xỉu": 30000}\ndon_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]\nla_thanh_vien = True', verify: '_fn_ok = tinh_don_hang(["Bạc xỉu"], bang_gia) == 30000 and abs(tinh_don_hang(["Bạc xỉu"], bang_gia, True) - 27000.0) < 1e-6', expected: { tong_thanh_toan: 76500.0, _fn_ok: true, __output__: 'Tổng hóa đơn: 76500.0đ' } },
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Bạc xỉu": 30000}\ndon_hang = ["Bạc xỉu", "Trà đào"]\nla_thanh_vien = False', verify: '_fn_ok = tinh_don_hang(["Trà đào"], bang_gia, False) == 35000', expected: { tong_thanh_toan: 65000, _fn_ok: true, __output__: 'Tổng hóa đơn: 65000đ' } },
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Bạc xỉu": 30000}\ndon_hang = ["Bạc xỉu", "Cà phê sữa", "Cà phê sữa"]\nla_thanh_vien = True', verify: '_fn_ok = abs(tinh_don_hang(["Cà phê sữa", "Cà phê sữa"], bang_gia, True) - 45000.0) < 1e-6', expected: { tong_thanh_toan: 72000.0, _fn_ok: true, __output__: 'Tổng hóa đơn: 72000.0đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nbang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Bạc xỉu": 30000}\ndon_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]\nla_thanh_vien = True\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP\n# Yêu cầu 1 & 2: Định nghĩa hàm tinh_don_hang(don_hang, bang_gia, la_thanh_vien=False)\n\n\n# Yêu cầu 3: Gọi hàm và lưu vào tong_thanh_toan\n\n\n# Yêu cầu 4: In đúng mẫu bằng f-string: Tổng hóa đơn: 76500.0đ\n\n'
+  },
+  {
+    id: 'p08', group: 'Phân tích', mode: 'Viết theo yêu cầu',
+    title: 'Hàm thống kê đơn hàng trả về nhiều giá trị',
+    desc: 'Viết hàm thong_ke_don(don, bang_gia) trả về tuple gồm (so_ly, tong_tien) và giải nén kết quả bên ngoài.',
+    reqs: ['Định nghĩa hàm thong_ke_don(don, bang_gia) tính so_ly và tong, rồi return so_ly, tong.', 'Gọi hàm giải nén vào hai biến so_ly, tong_tien.', 'In đúng mẫu: Đơn có 3 ly, tổng 85000đ.'],
+    sampleOut: 'Đơn có 3 ly, tổng 85000đ',
+    hint: 'return so_ly, tong trả về tuple; dùng so_ly, tong_tien = thong_ke_don(don_hang, bang_gia) để giải nén.',
+    solution: 'def thong_ke_don(don, bang_gia):\n    so_ly = len(don)\n    tong = sum(bang_gia[ly] for ly in don)\n    return so_ly, tong\n\nso_ly, tong_tien = thong_ke_don(don_hang, bang_gia)\nprint(f"Đơn có {so_ly} ly, tổng {tong_tien}đ")',
+    criteria: [
+      { label: 'Số ly', field: 'so_ly', points: 3 },
+      { label: 'Tổng tiền', field: 'tong_tien', points: 3 },
+      { label: 'Hàm trả về tuple', field: '_fn_ok', points: 2 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 2 }
+    ],
+    testcases: [
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]', verify: '_r = thong_ke_don(["Cà phê đen"], bang_gia); _fn_ok = isinstance(_r, tuple) and _r == (1, 20000)', expected: { so_ly: 3, tong_tien: 85000, _fn_ok: true, __output__: 'Đơn có 3 ly, tổng 85000đ' } },
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Cà phê đen", "Cà phê đen"]', verify: '_r = thong_ke_don(["Trà đào", "Cà phê đen"], bang_gia); _fn_ok = isinstance(_r, tuple) and _r == (2, 55000)', expected: { so_ly: 2, tong_tien: 40000, _fn_ok: true, __output__: 'Đơn có 2 ly, tổng 40000đ' } },
+      { setup: 'bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Trà đào", "Cà phê sữa", "Cà phê đen", "Trà đào"]', verify: '_r = thong_ke_don([], bang_gia); _fn_ok = isinstance(_r, tuple) and _r == (0, 0)', expected: { so_ly: 4, tong_tien: 115000, _fn_ok: true, __output__: 'Đơn có 4 ly, tổng 115000đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nbang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000, "Cà phê đen": 20000}\ndon_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP\n# Yêu cầu 1: Định nghĩa hàm thong_ke_don(don, bang_gia)\n\n\n# Yêu cầu 2: Gọi hàm và giải nén vào so_ly, tong_tien\n\n\n# Yêu cầu 3: In đúng mẫu: Đơn có 3 ly, tổng 85000đ\n\n'
+  },
+  {
+    id: 'p09', group: 'Marketing', mode: 'Viết theo yêu cầu',
+    title: 'Tách chuỗi đơn hàng & đếm tần suất theo món',
+    desc: 'Tách chuỗi đơn hàng thô ngăn cách bởi dấu phẩy, làm sạch tên món, đếm số lượng từng món vào dict và tính tổng doanh thu.',
+    reqs: ['Tách chuoi_don bằng .split(",") và chuẩn hóa .strip().lower() vào ds_mon_sach.', 'Đếm số ly từng món vào dict thong_ke_so_luong.', 'Tính tong_doanh_thu dựa vào bang_gia.', 'In đúng mẫu: Số món: 4 | Doanh thu: 105000đ.'],
+    sampleOut: 'Số món: 4 | Doanh thu: 105000đ',
+    hint: 'Dùng thong_ke_so_luong[m] = thong_ke_so_luong.get(m, 0) + 1 để đếm tần suất.',
+    solution: 'ds_mon_sach = [m.strip().lower() for m in chuoi_don.split(",")]\nthong_ke_so_luong = {}\ntong_doanh_thu = 0\nfor mon in ds_mon_sach:\n    thong_ke_so_luong[mon] = thong_ke_so_luong.get(mon, 0) + 1\n    tong_doanh_thu += bang_gia[mon]\n\nprint(f"Số món: {len(ds_mon_sach)} | Doanh thu: {tong_doanh_thu}đ")',
+    criteria: [
+      { label: 'Danh sách món sạch', field: 'ds_mon_sach', points: 3 },
+      { label: 'Thống kê số lượng', field: 'thong_ke_so_luong', points: 3 },
+      { label: 'Tổng doanh thu', field: 'tong_doanh_thu', points: 2 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 2 }
+    ],
+    testcases: [
+      { setup: 'bang_gia = {"cà phê đen": 20000, "cà phê sữa": 25000, "trà đào": 35000}\nchuoi_don = "Cà phê sữa, Trà đào,  cà phê sữa , Cà phê đen"', expected: { ds_mon_sach: ['cà phê sữa', 'trà đào', 'cà phê sữa', 'cà phê đen'], thong_ke_so_luong: { 'cà phê sữa': 2, 'trà đào': 1, 'cà phê đen': 1 }, tong_doanh_thu: 105000, __output__: 'Số món: 4 | Doanh thu: 105000đ' } },
+      { setup: 'bang_gia = {"cà phê đen": 20000, "cà phê sữa": 25000, "trà đào": 35000}\nchuoi_don = "Trà đào , TRÀ ĐÀO"', expected: { ds_mon_sach: ['trà đào', 'trà đào'], thong_ke_so_luong: { 'trà đào': 2 }, tong_doanh_thu: 70000, __output__: 'Số món: 2 | Doanh thu: 70000đ' } },
+      { setup: 'bang_gia = {"cà phê đen": 20000, "cà phê sữa": 25000, "trà đào": 35000}\nchuoi_don = " Cà phê đen , cà phê sữa , Trà đào "', expected: { ds_mon_sach: ['cà phê đen', 'cà phê sữa', 'trà đào'], thong_ke_so_luong: { 'cà phê đen': 1, 'cà phê sữa': 1, 'trà đào': 1 }, tong_doanh_thu: 80000, __output__: 'Số món: 3 | Doanh thu: 80000đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nbang_gia = {"cà phê đen": 20000, "cà phê sữa": 25000, "trà đào": 35000}\nchuoi_don = "Cà phê sữa, Trà đào,  cà phê sữa , Cà phê đen"\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP\n# Yêu cầu 1: Tách và làm sạch tên món vào list ds_mon_sach\n\n\n# Yêu cầu 2: Đếm số lượng từng món vào dict thong_ke_so_luong\n\n\n# Yêu cầu 3: Tính tong_doanh_thu\n\n\n# Yêu cầu 4: In đúng mẫu: Số món: 4 | Doanh thu: 105000đ\n\n'
+  },
+  {
+    id: 'p10', group: 'Quản trị', mode: 'Viết theo yêu cầu',
+    title: 'Phân tích và tổng hợp ca bán hàng',
+    desc: 'Viết hàm phan_tich_ca(ds_don, nguong) dùng for và if tính tổng doanh thu, đếm số đơn đủ ngưỡng Freeship và tìm đơn giá trị lớn nhất.',
+    reqs: ['Định nghĩa phan_tich_ca(ds_don, nguong) trả về (tong_dt, so_don_freeship, don_lon_nhat).', 'Gọi hàm giải nén vào tong_dt, so_don_freeship, don_lon_nhat.', 'In đúng mẫu: Doanh thu: 400000đ | Freeship: 2 đơn | Cao nhất: 150000đ.'],
+    sampleOut: 'Doanh thu: 400000đ | Freeship: 2 đơn | Cao nhất: 150000đ',
+    hint: 'Khởi tạo tong_dt = 0, so_don_freeship = 0, don_lon_nhat = 0 rồi duyệt for d in ds_don.',
+    solution: 'def phan_tich_ca(ds_don, nguong):\n    tong_dt = 0\n    so_don_freeship = 0\n    don_lon_nhat = 0\n    for d in ds_don:\n        tong_dt += d\n        if d >= nguong:\n            so_don_freeship += 1\n        if d > don_lon_nhat:\n            don_lon_nhat = d\n    return tong_dt, so_don_freeship, don_lon_nhat\n\ntong_dt, so_don_freeship, don_lon_nhat = phan_tich_ca(ds_don_hang, nguong_freeship)\nprint(f"Doanh thu: {tong_dt}đ | Freeship: {so_don_freeship} đơn | Cao nhất: {don_lon_nhat}đ")',
+    criteria: [
+      { label: 'Tổng doanh thu', field: 'tong_dt', points: 3 },
+      { label: 'Số đơn Freeship', field: 'so_don_freeship', points: 3 },
+      { label: 'Đơn lớn nhất', field: 'don_lon_nhat', points: 2 },
+      { label: 'Đầu ra theo mẫu', field: '__output__', points: 2 }
+    ],
+    testcases: [
+      { setup: 'ds_don_hang = [85000, 120000, 45000, 150000]\nnguong_freeship = 100000', expected: { tong_dt: 400000, so_don_freeship: 2, don_lon_nhat: 150000, __output__: 'Doanh thu: 400000đ | Freeship: 2 đơn | Cao nhất: 150000đ' } },
+      { setup: 'ds_don_hang = [50000, 60000, 75000]\nnguong_freeship = 80000', expected: { tong_dt: 185000, so_don_freeship: 0, don_lon_nhat: 75000, __output__: 'Doanh thu: 185000đ | Freeship: 0 đơn | Cao nhất: 75000đ' } },
+      { setup: 'ds_don_hang = [100000, 220000, 95000]\nnguong_freeship = 100000', expected: { tong_dt: 415000, so_don_freeship: 2, don_lon_nhat: 220000, __output__: 'Doanh thu: 415000đ | Freeship: 2 đơn | Cao nhất: 220000đ' } }
+    ],
+    starter: '# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)\nds_don_hang = [85000, 120000, 45000, 150000]\nnguong_freeship = 100000\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# PHẦN SINH VIÊN VIẾT TIẾP\n# Yêu cầu 1: Định nghĩa hàm phan_tich_ca(ds_don, nguong)\n\n\n# Yêu cầu 2: Gọi hàm và giải nén vào tong_dt, so_don_freeship, don_lon_nhat\n\n\n# Yêu cầu 3: In đúng mẫu: Doanh thu: 400000đ | Freeship: 2 đơn | Cao nhất: 150000đ\n\n'
+  }
+];
+
+const $ = id => document.getElementById(id);
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Render sidebar & task cards dynamically to avoid duplication
+$('sideLinks').innerHTML = '<a href="#hoso">Hồ sơ sinh viên</a><a href="#tongket">Bảng điểm</a>' + TASKS.map((t, i) => `<a href="#${t.id}">${String(i + 1).padStart(2, '0')}. ${escapeHtml(t.title)}</a>`).join('');
+$('tasksContainer').innerHTML = TASKS.map((t, i) => `
+<article class="card practice-card" id="${t.id}" data-task="${i}">
+  <div class="tags"><span class="tag">BÀI ${String(i + 1).padStart(2, '0')}</span><span class="tag level">${escapeHtml(t.group)}</span><span class="mutedtext">${escapeHtml(t.mode)}</span><span class="taskscore" data-points>10 điểm</span></div>
+  <h2>${escapeHtml(t.title)}</h2><p>${escapeHtml(t.desc)}</p>
+  <div class="case-grid">
+    <div class="case-panel"><h4>Yêu cầu thực hiện</h4><ol>${t.reqs.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ol></div>
+    <div class="case-panel"><h4>Đầu ra mẫu cần đạt</h4><pre>${escapeHtml(t.sampleOut)}</pre><p class="mutedtext">Giữ nguyên các biến đầu vào đã cho sẵn và dòng phân cách dữ liệu mẫu.</p></div>
+  </div>
+  <div class="work-card"><div class="codehead"><span>PYTHON · Dữ liệu mẫu + bài làm</span><span class="pill">${escapeHtml(t.mode)}</span></div>
+  <textarea class="work-editor" data-editor aria-label="Viết mã Python cho bài ${i + 1}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="outhead"><b>Đầu ra</b><span data-status>Chưa chạy</span></div><pre class="out outputbox" data-output><span class="emptyout">Nhấn “Chạy thử” để xem kết quả từ mã của bạn.</span></pre></div>
+  <p class="mutedtext">Giữ dòng <code># === KẾT THÚC DỮ LIỆU MẪU ===</code> để hệ thống chấm tự động trên 3 bộ dữ liệu.</p>
+  <div class="actions2"><button type="button" class="action good" data-run>▶ Chạy thử</button><button type="button" class="action good" data-grade>✓ Chấm bài</button><button type="button" class="action" data-hint>Gợi ý</button><button type="button" class="action" data-reset>↺ Khôi phục dữ liệu mẫu</button><button type="button" class="action" data-copy>⧉ Sao chép mã</button></div>
+  <div class="work-status initial-result" data-feedback role="status" aria-live="polite"></div>
+  <div class="grade-detail initial-result" data-details></div>
+  <details class="solution"><summary>Xem lời giải mẫu và giải thích</summary><p><b>Hướng giải:</b> ${escapeHtml(t.hint)}</p><pre><code>${escapeHtml(t.solution)}</code></pre></details>
+</article>`).join('');
+
+const cards = [...document.querySelectorAll('[data-task]')];
+const profileKey = 'neu_bai3_practice_profile_v1';
+const baseKey = 'neu_bai3_practice_v1_';
+const END_MARKER = '# === KẾT THÚC DỮ LIỆU MẪU ===';
+let profile = { fullName: '', studentId: '', classCode: '' };
+let state = {};
+let worker = null; let pending = new Map(); let seq = 0; let busy = false;
+const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const workerCode = String.raw`
+let runtimePromise=null;
+async function runtime(){
+ if(!runtimePromise) runtimePromise=(async()=>{
+  importScripts('${cdn}pyodide.js');
+  return await loadPyodide({indexURL:'${cdn}'});
+ })();
+ try{return await runtimePromise}catch(err){runtimePromise=null;throw err}
+}
+function escapedPythonString(v){return JSON.stringify(v)}
+async function run(source,setup,names,verify){
+ const py=await runtime();
+ const program=[
+ 'import io,contextlib,json',
+ '_scope={"__name__":"__main__"}',
+ '_buf=io.StringIO()',
+ 'def _safe(v):',
+ '    if v is None or isinstance(v,(bool,int,float,str)): return v',
+ '    if isinstance(v,(list,tuple)): return [_safe(x) for x in v]',
+ '    if isinstance(v,(set,frozenset)): return sorted((_safe(x) for x in v),key=str)',
+ '    if isinstance(v,dict): return {str(k):_safe(x) for k,x in v.items()}',
+ '    return repr(v)',
+ 'try:',
+ '    exec(compile('+escapedPythonString(setup)+',"<du_lieu>","exec"),_scope)',
+ '    with contextlib.redirect_stdout(_buf):',
+ '        exec(compile('+escapedPythonString(source)+',"<bai_lam>","exec"),_scope)',
+ '    if '+escapedPythonString(verify||'')+':',
+ '        exec(compile('+escapedPythonString(verify||'')+',"<kiem_thu>","exec"),_scope)',
+ '    _result={"ok":True,"output":_buf.getvalue(),"values":{k:_safe(_scope[k]) if k in _scope else None for k in '+JSON.stringify(names)+'}}',
+ 'except Exception as exc:',
+ '    _result={"ok":False,"output":_buf.getvalue(),"error":type(exc).__name__+": "+str(exc)}',
+ 'json.dumps(_result,ensure_ascii=False,allow_nan=False)'
+ ].join('\n');
+ return JSON.parse(await py.runPythonAsync(program));
+}
+onmessage=async e=>{
+ const {id,code,setup,names,verify}=e.data;
+ try{postMessage({id,result:await run(code,setup,names,verify)})}
+ catch(err){postMessage({id,error:String(err?.message||err)})}
+};
+`;
+
+const storage = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function key() { return baseKey + (profile.studentId.trim() || 'guest').replace(/[^0-9a-zA-Z_-]/g, '_'); }
+function restore() { try { return JSON.parse(storage.get(key()) || '{}') || {}; } catch { return {}; } }
+function save() { storage.set(key(), JSON.stringify(state)); }
+function resetWorker() { if (worker) { worker.terminate(); worker = null; } for (const [, item] of pending) { clearTimeout(item.timeout); item.reject(new Error('Bộ chạy đã được khởi tạo lại.')); } pending.clear(); }
+function getWorker() {
+  if (!worker) {
+    const blob = new Blob([workerCode], { type: 'text/javascript' }), url = URL.createObjectURL(blob);
+    worker = new Worker(url); URL.revokeObjectURL(url);
+    worker.onmessage = e => { const { id, result, error } = e.data; const item = pending.get(id); if (!item) return; clearTimeout(item.timeout); pending.delete(id); error ? item.reject(new Error(error)) : item.resolve(result); };
+    worker.onerror = () => resetWorker();
+  }
+  return worker;
+}
+function callPython(code, setup, names, verify = '') {
+  return new Promise((resolve, reject) => {
+    const id = ++seq, w = getWorker();
+    const timeout = setTimeout(() => { resetWorker(); reject(new Error('Chương trình chạy quá lâu hoặc chưa kết nối được Pyodide CDN.')); }, 85000);
+    pending.set(id, { resolve, reject, timeout });
+    w.postMessage({ id, code, setup, names, verify });
+  });
+}
+const normalOutput = s => String(s ?? '').replace(/\r\n/g, '\n').trimEnd();
+function equal(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function current(i) { return state[TASKS[i].id] || { code: TASKS[i].starter, grade: null }; }
+function solutionPart(fullCode) {
+  const lines = String(fullCode).replace(/\r\n/g, '\n').split('\n');
+  const index = lines.findIndex(line => line.trim() === END_MARKER);
+  if (index < 0) throw new Error('Không tìm thấy dòng kết thúc dữ liệu mẫu.');
+  return lines.slice(index + 1).join('\n');
+}
+function message(card, contents, warning) { const el = card.querySelector('[data-feedback]'); el.classList.remove('initial-result'); el.classList.toggle('warn', !!warning); el.textContent = contents; }
+function showDetails(card, html) { const d = card.querySelector('[data-details]'); d.classList.remove('initial-result'); d.innerHTML = html; }
+function showGradeDetails(card, grade) {
+  const lines = grade.items.map(item => `<tr><td>${escapeHtml(item.label)}</td><td class="${item.ok ? 'pass' : 'fail'}">${item.ok ? 'Đạt' : 'Chưa đạt'}</td><td>${item.points}/${item.max}</td><td>${escapeHtml(item.note || '')}</td></tr>`);
+  showDetails(card, `<b>Chi tiết chấm trên 3 bộ dữ liệu</b><table><thead><tr><th>Tiêu chí</th><th>Kết quả</th><th>Điểm</th><th>Nhận xét</th></tr></thead><tbody>${lines.join('')}</tbody></table>`);
+}
+function renderTotals() {
+  let score = 0, done = 0, perfect = 0;
+  TASKS.forEach(t => { const entry = state[t.id] || {}; if (entry.grade && entry.grade.signature === entry.code) { score += entry.grade.points; done++; if (entry.grade.points === 10) perfect++; } });
+  $('scoreNow').textContent = score + '/100'; $('doneNow').textContent = done + '/10'; $('perfectNow').textContent = perfect + '/10';
+  $('sideScore').textContent = score + ' / 100'; $('sideDone').textContent = done + '/10 bài đã chấm';
+  $('sideBar').style.width = (done * 10) + '%'; $('globalBar').style.width = (done * 10) + '%';
+  $('progressMsg').textContent = done === 10 ? 'Đã chấm đủ 10 bài. Tổng điểm: ' + score + '/100.' : 'Đã chấm ' + done + '/10 bài; còn ' + (10 - done) + ' bài chưa chấm.';
+  cards.forEach((card, i) => { const entry = current(i); card.querySelector('[data-points]').textContent = entry.grade && entry.grade.signature === entry.code ? entry.grade.points + '/10 điểm' : '10 điểm'; });
+}
+function loadProfile() {
+  try { profile = JSON.parse(storage.get(profileKey) || '{}') || {}; } catch { profile = {}; }
+  profile = { fullName: profile.fullName || '', studentId: profile.studentId || '', classCode: profile.classCode || '' };
+  $('studentName').value = profile.fullName; $('studentId').value = profile.studentId; $('classCode').value = profile.classCode;
+}
+function saveProfile() {
+  profile = { fullName: $('studentName').value.trim(), studentId: $('studentId').value.trim(), classCode: $('classCode').value.trim() };
+  storage.set(profileKey, JSON.stringify(profile)); state = restore(); populate();
+  $('profileMsg').textContent = 'Đã lưu và mở bài làm của ' + (profile.studentId || 'khách') + '.';
+}
+function populate() {
+  cards.forEach((card, i) => {
+    const entry = current(i);
+    card.querySelector('[data-editor]').value = typeof entry.code === 'string' ? entry.code : TASKS[i].starter;
+    card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.';
+    card.querySelector('[data-status]').textContent = 'Chưa chạy';
+    card.querySelector('[data-feedback]').classList.add('initial-result');
+    card.querySelector('[data-details]').classList.add('initial-result');
+    if (entry.grade && entry.grade.signature === entry.code) { message(card, 'Lần chấm gần nhất: ' + entry.grade.points + '/10 điểm.'); showGradeDetails(card, entry.grade); }
+  });
+  renderTotals();
+}
+async function withBusy(cb) {
+  if (busy) return; busy = true;
+  document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = true);
+  try { await cb(); } finally { busy = false; document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = false); }
+}
+async function runOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chạy'; o.textContent = 'Đang chuẩn bị Pyodide…';
+  try {
+    const res = await callPython(code, '', t.criteria.filter(c => c.field !== '__output__').map(c => c.field));
+    o.textContent = res.output || '(Không có lệnh in kết quả)';
+    if (!res.ok) { o.textContent += (res.output ? '\n' : '') + res.error; card.querySelector('[data-status]').textContent = 'Lỗi trong chương trình'; message(card, 'Cần sửa lỗi rồi chạy lại: ' + res.error, true); }
+    else { card.querySelector('[data-status]').textContent = 'Đã chạy'; message(card, 'Chương trình đã chạy. Dùng “Chấm bài” để kiểm tra trên 3 bộ dữ liệu.', false); }
+  } catch (err) { o.textContent = String(err.message || err); card.querySelector('[data-status]').textContent = 'Không chạy được'; message(card, 'Không thực thi được mã lúc này (cần Internet cho Pyodide CDN).', true); }
+}
+async function gradeOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chấm'; message(card, 'Đang kiểm tra chương trình trên 3 bộ dữ liệu...', false);
+  const names = t.criteria.filter(c => c.field !== '__output__').map(c => c.field);
+  const out = [];
+  try {
+    const solution = solutionPart(code);
+    for (const test of t.testcases) out.push(await callPython(solution, test.setup, names, test.verify || ''));
+  } catch (err) { message(card, 'Chưa thể chấm bài: ' + String(err.message || err), true); card.querySelector('[data-status]').textContent = 'Chưa chấm'; return false; }
+  o.textContent = out[0].output || '(Không có lệnh in kết quả)';
+  if (!out[0].ok) o.textContent += (out[0].output ? '\n' : '') + out[0].error;
+  const items = t.criteria.map(c => {
+    let passed = 0;
+    for (let j = 0; j < t.testcases.length; j++) {
+      const result = out[j], expected = t.testcases[j].expected[c.field];
+      if (!result.ok) continue;
+      const got = c.field === '__output__' ? normalOutput(result.output) : (result.values || {})[c.field];
+      if (c.field === '__output__' ? normalOutput(got) === normalOutput(expected) : equal(got, expected)) passed++;
+    }
+    return { label: c.label, ok: passed === t.testcases.length, points: passed === t.testcases.length ? c.points : 0, max: c.points, note: passed + '/3 bộ dữ liệu đạt' };
+  });
+  const points = items.reduce((a, x) => a + x.points, 0);
+  const grade = { points, items, signature: code, gradedAt: new Date().toISOString() };
+  state[t.id] = { code, grade }; save(); showGradeDetails(card, grade);
+  message(card, 'Kết quả: ' + points + '/10 điểm · ' + items.filter(x => x.ok).length + '/' + items.length + ' tiêu chí đạt.', points < 10);
+  card.querySelector('[data-status]').textContent = 'Đã chấm'; renderTotals(); return true;
+}
+
+function bind() {
+  $('saveProfile').addEventListener('click', saveProfile);
+  $('switchStudent').addEventListener('click', () => { $('studentName').value = ''; $('studentId').value = ''; $('classCode').value = ''; saveProfile(); });
+  cards.forEach((card, i) => {
+    const editor = card.querySelector('[data-editor]');
+    editor.addEventListener('input', () => { state[TASKS[i].id] = { code: editor.value, grade: null }; save(); card.querySelector('[data-feedback]').classList.add('initial-result'); card.querySelector('[data-details]').classList.add('initial-result'); card.querySelector('[data-status]').textContent = 'Mã đã sửa'; renderTotals(); });
+    editor.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); editor.dispatchEvent(new Event('input')); } });
+    card.querySelector('[data-run]').addEventListener('click', () => withBusy(() => runOne(i)));
+    card.querySelector('[data-grade]').addEventListener('click', () => withBusy(() => gradeOne(i)));
+    card.querySelector('[data-hint]').addEventListener('click', () => message(card, 'Gợi ý: ' + TASKS[i].hint, false));
+    card.querySelector('[data-reset]').addEventListener('click', () => { if (!confirm('Khôi phục phần dữ liệu mẫu và xóa mã đã viết?')) return; editor.value = TASKS[i].starter; editor.dispatchEvent(new Event('input')); card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.'; });
+    card.querySelector('[data-copy]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(editor.value); message(card, 'Đã sao chép mã.'); } catch { editor.focus(); editor.select(); message(card, 'Đã chọn mã để bạn sao chép.'); } });
+  });
+  const gradeAll = () => withBusy(async () => { for (let i = 0; i < TASKS.length; i++) { const did = await gradeOne(i); if (!did) break; } $('tongket').scrollIntoView({ behavior: 'smooth' }); });
+  $('gradeAllTop').addEventListener('click', gradeAll); $('gradeAllBottom').addEventListener('click', gradeAll);
+  $('clearGrades').addEventListener('click', () => { if (!confirm('Xóa điểm đã chấm của sinh viên này?')) return; Object.keys(state).forEach(k => { if (state[k]) state[k].grade = null; }); save(); populate(); });
+  $('exportTop').addEventListener('click', exportTxt); $('exportBottom').addEventListener('click', exportTxt);
+  $('imageTop').addEventListener('click', exportPNG); $('imageBottom').addEventListener('click', exportPNG);
+}
+
+function makeReport() {
+  const lines = ['BÀI 3 - BÀI TẬP TỰ LÀM PYTHON', 'Họ và tên: ' + profile.fullName, 'Mã sinh viên: ' + profile.studentId, 'Mã lớp: ' + profile.classCode, 'Ngày xuất: ' + new Date().toLocaleString('vi-VN'), ''];
+  let total = 0;
+  TASKS.forEach((t, i) => { const e = current(i), valid = e.grade && e.grade.signature === e.code, p = valid ? e.grade.points : 0; total += p; lines.push('BÀI ' + String(i + 1).padStart(2, '0') + ': ' + t.title + ' | ' + (valid ? p + '/10' : 'Chưa chấm')); lines.push(e.code || t.starter); lines.push(''); });
+  lines.splice(6, 0, 'TỔNG ĐIỂM: ' + total + '/100'); return lines.join('\n');
+}
+function downloadBlob(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); }
+function exportTxt() { downloadBlob(new Blob(['\ufeff' + makeReport()], { type: 'text/plain;charset=utf-8' }), 'bai3_bai_tap_tu_lam_' + (profile.studentId || 'guest') + '.txt'); }
+function exportPNG() {
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 1200; const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#12365b'; ctx.fillRect(0, 0, 1200, 190);
+  ctx.fillStyle = 'white'; ctx.font = 'bold 38px Arial'; ctx.fillText('PHIẾU KẾT QUẢ BÀI TẬP PYTHON', 70, 92);
+  ctx.font = '25px Arial'; ctx.fillText('BÀI 3 · TỰ THỰC HÀNH (PHẦN 2)', 70, 142);
+  ctx.fillStyle = '#1a3852'; ctx.font = '26px Arial'; ctx.fillText('Họ tên: ' + profile.fullName, 70, 255);
+  ctx.fillText('Mã SV: ' + profile.studentId + '     Mã lớp: ' + profile.classCode, 70, 304);
+  let total = 0;
+  TASKS.forEach((t, i) => {
+    const e = current(i), p = e.grade && e.grade.signature === e.code ? e.grade.points : 0; total += p;
+    const y = 370 + i * 63; ctx.fillStyle = i % 2 === 0 ? '#f2f8fb' : 'white'; ctx.fillRect(62, y - 35, 1070, 59);
+    ctx.fillStyle = '#1b405d'; ctx.font = '23px Arial'; ctx.fillText(String(i + 1).padStart(2, '0') + '. ' + t.title.slice(0, 59), 80, y);
+    ctx.textAlign = 'right'; ctx.fillText(p + '/10', 1100, y); ctx.textAlign = 'left';
+  });
+  ctx.fillStyle = '#087f86'; ctx.font = 'bold 46px Arial'; ctx.fillText('TỔNG ĐIỂM: ' + total + '/100', 70, 1055);
+  ctx.fillStyle = '#607688'; ctx.font = '19px Arial'; ctx.fillText('Tự đánh giá qua HTML · Không phải bảng điểm chính thức', 70, 1115);
+  ctx.fillText('Ngày xuất: ' + new Date().toLocaleString('vi-VN'), 70, 1155);
+  c.toBlob(blob => { if (blob) downloadBlob(blob, 'bai3_phieu_diem_' + (profile.studentId || 'guest') + '.png'); }, 'image/png');
+}
+
+loadProfile(); state = restore(); populate(); bind();
+})();
+</script>
+</body>
+</html>

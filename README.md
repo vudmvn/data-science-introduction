@@ -30,6 +30,15 @@ Cổng thông tin môn học, lộ trình 10 tuần, đề cương tương tác 
     - `bai-2-quiz-tu-cham.html`: Bài 2 – Quiz tự chấm trắc nghiệm (HTML).
     - `bai-2-quiz-tu-cham.md`: Bài 2 – Đề trắc nghiệm tự luyện không đáp án (.md).
     - `bai-2-quiz-dap-an.md`: Bài 2 – Ngân hàng trắc nghiệm kèm đáp án & giải thích (.md).
+  - `lecture-3/`:
+    - `bai-3-bai-giang-tuong-tac.html`: Bài 3 – Bài giảng Python (Phần 2) tương tác & bài tập mẫu (HTML).
+    - `bai-3-bai-giang-tuong-tac.md`: Bài 3 – Nội dung toàn bộ bài giảng lý thuyết & thực hành Python (.md).
+    - `bai-3-bai-tap-tu-lam.html`: Bài 3 – Bài tập tự làm (chấm tự động, 10 bài tổng hợp 100đ).
+    - `bai-3-bai-tap-tu-lam.md`: Bài 3 – Đề bài tập tự làm tự luyện không đáp án (.md).
+    - `bai-3-bai-tap-dap-an.md`: Bài 3 – Ngân hàng bài tập tự làm kèm đáp án & lời giải (.md).
+    - `bai-3-quiz-tu-cham.html`: Bài 3 – Quiz tự chấm trắc nghiệm (HTML).
+    - `bai-3-quiz-tu-cham.md`: Bài 3 – Đề trắc nghiệm tự luyện không đáp án (.md).
+    - `bai-3-quiz-dap-an.md`: Bài 3 – Ngân hàng trắc nghiệm kèm đáp án & giải thích (.md).
 
 ## 🚀 Trực tuyến qua GitHub Pages
 

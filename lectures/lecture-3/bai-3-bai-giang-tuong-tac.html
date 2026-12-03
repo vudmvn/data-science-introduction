@@ -1,0 +1,1976 @@
+<!doctype html>
+<html lang="vi" data-code-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 3 – Bài giảng Python tương tác (Phần 2) | NeuTech Coffee</title>
+<style>
+:root{--navy:#12365b;--navy2:#0c5074;--teal:#087f86;--teal-light:#e6f5f4;--orange:#eb8b39;--bg:#f3f6fa;--surface:#fff;--line:#dbe4ee;--text:#182d43;--muted:#64768b;--green:#127b54;--red:#b83e55;--shadow:0 8px 28px #17395611;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}h1,h2,h3{line-height:1.25;letter-spacing:-.025em}h1{font-size:clamp(2rem,4vw,3.1rem);margin:.3em 0}h2{font-size:clamp(1.4rem,2.4vw,2.05rem)}p{margin:0 0 14px}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #efad58;outline-offset:2px}button:disabled{opacity:.48;cursor:not-allowed}.muted{color:var(--muted)}.small{font-size:.85rem}
+.top{position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.topin{max-width:1250px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 22px}.logo{font-weight:850;color:var(--navy);text-decoration:none;white-space:nowrap}.dot{color:var(--teal)}.links{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}.links a{text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;font-size:.84rem}.links a[aria-current]{background:var(--navy);color:white}
+.container{max-width:1250px;margin:auto;padding:26px 22px 80px}.hero{background:linear-gradient(125deg,#12385f,#086c80);color:white;padding:clamp(26px,5vw,56px);border-radius:24px;box-shadow:0 18px 40px #12385f20}.hero p{max-width:770px;color:#e1eff9}.badge{display:inline-block;border-radius:10px;background:#ffffff24;padding:5px 11px;font-size:.77rem;font-weight:800;letter-spacing:.04em}.metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.metrics span{border-radius:999px;background:#ffffff1c;border:1px solid #ffffff30;padding:6px 14px;font-size:.87rem}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;margin-top:23px;align-items:start}.side{position:sticky;top:80px;background:white;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);padding:16px;max-height:calc(100vh - 96px);overflow:auto}.side h3{font-size:1.05rem;margin:5px 2px 12px}.side button{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;font-size:.87rem;color:#294962;background:transparent;margin:2px 0}.side button.current{background:var(--navy);color:white;font-weight:800}.side button:disabled{color:#899baa;opacity:1;background:#f6f8fb}.progress{width:100%;height:10px;overflow:hidden;border-radius:20px;background:#e5ecf1}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#12a2ac,#2ac899);transition:width .24s}
+.card{background:white;padding:clamp(19px,2.8vw,33px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:18px}.lead{color:var(--muted);font-size:1.07rem}.tag{display:inline-block;font-weight:850;color:#0c7380;background:#e6f5f5;border-radius:8px;padding:4px 11px;font-size:.74rem;letter-spacing:.06em}.pill{font-size:.79rem;padding:5px 10px;border:1px solid var(--line);border-radius:30px;color:#56718d}.stephead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.lesson{display:none}.lesson.active{display:block}.lesson-body p{margin:13px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:19px 0}.mini{border:1px solid var(--line);background:#f7fafc;border-radius:14px;padding:16px}.mini h3{color:#116f82;margin:0 0 7px;font-size:1rem}.mini p{margin:0}.note{background:#eff7fa;border-left:4px solid var(--teal);padding:14px 16px;border-radius:9px;margin:18px 0}
+.checkpoint{background:#f7fafa;border:1px solid #d3e5e9;border-radius:15px;margin-top:27px;padding:19px}.checkpoint h3{margin:0 0 9px}.choices{display:grid;gap:9px;margin:14px 0}.choice{display:flex;align-items:flex-start;gap:8px;cursor:pointer;border:1px solid #dae5ec;border-radius:11px;padding:10px 13px;background:#fff}.choice:hover{border-color:var(--teal)}.choice input{margin-top:6px;accent-color:var(--teal)}.choice span{flex:1}.btn{border:1px solid #c8d7e1;border-radius:11px;background:white;padding:10px 18px;font-weight:800;color:#184263}.btn.primary{color:white;background:#0a6887;border-color:#0a6887}.btn.teal{color:white;background:#078883;border-color:#078883}.btn.secondary{background:#edf5f8}.toolbar,.lesson-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}.check-result{font-weight:750;margin-top:13px;min-height:16px}.ok{color:#148352}.bad{color:#be4654}.hint{background:#fff7e8;padding:16px;border-radius:12px}.hint summary{cursor:pointer;font-weight:750}.profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.profile label{font-weight:700;color:#294a62;font-size:.88rem}.profile input{display:block;width:100%;margin-top:4px;border:1px solid #b8cddd;padding:9px 12px;border-radius:9px}.final-item{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:13px}.final-item legend{font-weight:700;padding:0 7px}.cert-actions{padding:15px;background:#f4faf7;border-radius:14px;margin-top:15px}#certCanvas{display:block;width:100%;height:auto;border-radius:9px;margin-top:16px;border:1px solid #d4e0e8}.footer{text-align:center;color:#6b7b89;margin-top:30px;font-size:.85rem}
+.theory{margin:24px 0 12px;border-top:2px solid #e2eaf2;padding-top:18px}.theory>h3{font-size:1.22rem;margin:22px 0 11px;color:var(--navy)}.theory>p{line-height:1.82;color:#29425b}.theory code:not(.py-highlight),.lesson-body code:not(.py-highlight){background:#edf3f8;border-radius:5px;padding:1px 5px;font:600 .91em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.responsive-table{overflow-x:auto;border:1px solid #dce7ef;border-radius:12px;margin:14px 0 22px}.responsive-table table,.summary-table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}.responsive-table th,.summary-table th{background:#e9f4f8;color:#173b57;text-align:left;padding:10px 12px;border-bottom:1px solid #cfe0ed}.responsive-table td,.summary-table td{padding:10px 12px;border-bottom:1px solid #e7edf2;vertical-align:top}.responsive-table tr:nth-child(even) td,.summary-table tr:nth-child(even) td{background:#fafcfe}
+.theory-tip{padding:15px 17px;background:#fffaea;border-left:4px solid #e7a32d;border-radius:9px;margin:18px 0;color:#59431d}.theory-h4{font-size:1.08rem;margin:18px 0 8px;color:var(--navy2);font-weight:750}
+.concept-box{background:#f8fbfe;border:1px solid #cce0f0;border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px;margin:16px 0}.pitfall-box{background:#fff5f5;border:1px solid #fed7d7;border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;margin:16px 0;color:#742a2a}.business-box{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:16px 0;color:#166534}.concept-box p:last-child,.pitfall-box p:last-child,.business-box p:last-child{margin-bottom:0}
+.theory-badge{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:6px;margin-right:6px}.tb-concept{background:#e1effe;color:#1e429f}.tb-pitfall{background:#fee2e2;color:#991b1b}.tb-biz{background:#dcfce7;color:#15803d}.tb-rule{background:#fef3c7;color:#92400e}
+.visual-flow,.visual-pipeline{border-radius:14px;padding:18px 20px;margin:20px 0;border:1px solid #c8d9e6;background:#fdfefe;box-shadow:0 4px 16px rgba(18,54,91,.05)}
+.visual-flow-title,.pipeline-title{font-size:.88rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px}.visual-flow-title::before,.pipeline-title::before{content:"◆";color:var(--teal)}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.flow-step{background:#f3f8fc;border:1px solid #d0e2ef;border-radius:11px;padding:13px}.flow-badge{display:inline-block;font-size:.72rem;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;margin-bottom:8px}.flow-name{font-weight:800;color:var(--navy2);font-size:.95rem;margin-bottom:5px}.flow-desc{font-size:.84rem;color:#35506b;line-height:1.5;margin:0}
+.pipeline-grid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pipe-node{flex:1 1 135px;background:#f7fafc;border:1px solid #d4e2ed;border-radius:12px;padding:13px 10px;text-align:center}.pipe-node.highlight{background:#eef9f6;border-color:#9fe0cb}.pipe-name{font-weight:800;font-size:.88rem;color:var(--navy)}.pipe-sub{font-size:.78rem;color:var(--muted);margin-top:3px}.pipe-arrow{color:var(--teal);font-size:1.2rem;font-weight:900}
+
+/* Playground & Theme */
+html[data-code-theme="light"]{--py-bg:#ffffff;--py-fg:#193149;--py-toolbar:#edf4fa;--py-toolbar-fg:#244c67;--py-border:#c6d7e5;--py-button-bg:#ffffff;--py-button-fg:#184b70;--py-output-bg:#f3fafb;--py-output-fg:#174357;--py-note:#4e6880;--py-key:#8a2bb1;--py-string:#137a46;--py-number:#a44900;--py-func:#006fb7;--py-comment:#718096}
+html[data-code-theme="dark"]{--py-bg:#111e2b;--py-fg:#edf5fc;--py-toolbar:#263f56;--py-toolbar-fg:#e5f4ff;--py-border:#29475e;--py-button-bg:#3b5f78;--py-button-fg:#f5fcff;--py-output-bg:#0c1823;--py-output-fg:#effbee;--py-note:#adc2ce;--py-key:#dfadf8;--py-string:#a7e7ac;--py-number:#ffc98a;--py-func:#8bd7f7;--py-comment:#9bb6c9}
+.code-theme-toggle{flex-shrink:0;min-width:128px;border:1px solid #b8cbd9;background:#f3f9fc;color:#134563;padding:8px 12px;border-radius:10px;font-weight:760;font-size:.83rem;white-space:nowrap}
+.code-theme-toggle:hover{border-color:#078883;background:#e6f5f4}
+.py-playground{border-radius:15px;overflow:hidden;border:1px solid var(--py-border);box-shadow:0 8px 24px #183d5911;background:var(--py-bg);margin:18px 0 22px}
+.py-playground.practice{border:2px solid var(--teal);box-shadow:0 4px 18px #087f8615}
+.py-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--py-toolbar);border-bottom:1px solid var(--py-border)}
+.py-caption{color:var(--py-toolbar-fg);letter-spacing:.07em;font-size:.75rem;font-weight:800}.py-playground.practice .py-caption{color:var(--teal);font-weight:850}
+.py-actions{display:flex;gap:6px;flex-wrap:wrap}.py-actions .btn{font-size:.78rem;padding:7px 10px;border-radius:8px;color:var(--py-button-fg);background:var(--py-button-bg);border:1px solid var(--py-border)}.py-actions .py-run{background:#087f78;border-color:#087f78;color:#fff;font-weight:800}.py-actions .btn:hover{filter:brightness(1.08)}
+.py-preview,.py-editor{margin:0;padding:19px 22px;font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,Monaco,monospace;white-space:pre;overflow:auto;tab-size:4;color:var(--py-fg);min-height:85px;max-height:430px;background:var(--py-bg);width:100%;border:0;display:block;caret-color:var(--py-fg)}
+.py-editor[hidden],.py-preview[hidden]{display:none}.py-editor{resize:vertical;outline-offset:-3px;min-height:155px}
+.py-highlight .tok-key{color:var(--py-key)}.py-highlight .tok-str{color:var(--py-string)}.py-highlight .tok-num{color:var(--py-number)}.py-highlight .tok-fn{color:var(--py-func)}.py-highlight .tok-comment{color:var(--py-comment);font-style:italic}
+.py-output{border-top:1px solid var(--py-border);background:var(--py-output-bg);padding:11px 18px 13px;color:var(--py-output-fg)}.py-out-title{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--py-note);font-weight:800}.py-state{font-weight:500;color:var(--py-note);text-transform:none;letter-spacing:normal}.py-result{white-space:pre-wrap;word-break:break-word;font:14px/1.66 ui-monospace,SFMono-Regular,Consolas,monospace;margin:6px 0 0;min-height:20px;color:var(--py-output-fg)}.py-output.error .py-result{color:#bc3244}
+html[data-code-theme="dark"] .py-output.error .py-result{color:#ffb8b7}
+html[data-code-theme="dark"] .concept-box{background:#162638;border-color:#2b4966;border-left-color:#60a5fa;color:#e2eaf4}
+html[data-code-theme="dark"] .pitfall-box{background:#2d181e;border-color:#5c242e;border-left-color:#f87171;color:#fecaca}
+html[data-code-theme="dark"] .business-box{background:#132a22;border-color:#1f5442;border-left-color:#34d399;color:#d1fae5}
+html[data-code-theme="dark"] .visual-flow,html[data-code-theme="dark"] .visual-pipeline{background:#132232;border-color:#27415a}
+html[data-code-theme="dark"] .flow-step,html[data-code-theme="dark"] .pipe-node{background:#192d42;border-color:#2b4b6a;color:#dbeafe}
+html[data-code-theme="dark"] .flow-name,html[data-code-theme="dark"] .pipe-name,html[data-code-theme="dark"] .visual-flow-title,html[data-code-theme="dark"] .pipeline-title{color:#e1effa}
+html[data-code-theme="dark"] .flow-desc{color:#c4d7e8}
+.practice-note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none}.side .navitems{display:flex;overflow:auto;gap:7px}.side button{min-width:185px}.profile,.flow-grid{grid-template-columns:1fr}}
+@media(max-width:530px){.container{padding:14px 11px 60px}.topin{padding:9px 13px;flex-wrap:wrap}.links{margin-left:0}.hero{padding:26px 21px}.card{padding:17px}.cards{grid-template-columns:1fr}.py-preview,.py-editor{font-size:13px;padding:13px 12px}}
+@media print{.side,.top,.checkpoint,.lesson-footer,.code-theme-toggle{display:none!important}.lesson{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="../../index.html">NEU · <span class="dot">DS</span> / Buổi 3</a><nav class="links"><a href="../../index.html">Trang chủ</a><a href="bai-3-bai-giang-tuong-tac.html" aria-current="page">Bài giảng</a><a href="bai-3-quiz-tu-cham.html">Quiz 100 điểm</a><a href="bai-3-bai-tap-tu-lam.html">Bài tập 100 điểm</a></nav><button type="button" id="codeThemeToggle" class="code-theme-toggle" aria-label="Đổi giao diện khối code sáng hoặc tối" aria-pressed="false">☀ Code: Sáng</button></div></header>
+
+<div class="container">
+<section class="hero">
+  <span class="badge">BÀI 3 · KHÓA HỌC TUẦN TỰ</span>
+  <h1>Giới thiệu ngôn ngữ lập trình Python (Phần 2)</h1>
+  <p>Điều khiển luồng và đóng gói quy trình cho NeuTech Coffee: phương thức chuỗi, <code>f-string</code>, từ điển <code>dict</code>, câu lệnh điều kiện <code>if / elif / else</code>, vòng lặp <code>for / while</code> và viết hàm <code>def</code>. Hoàn thành câu chốt chặn mỗi mục để mở khóa phần kế tiếp.</p>
+  <div class="metrics"><span>10 mục học</span><span>10 câu mở khóa</span><span>28 khối code có Run</span><span>6 bài thực hành điền chỗ trống</span><span>8 câu tổng kết</span><span>Chứng nhận PNG</span><span>Lưu tiến độ theo mã SV</span></div>
+</section>
+
+<div class="shell">
+<aside class="side">
+  <h3>Lộ trình học tập</h3>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p id="progressStatus" class="small muted">0/10 mục hoàn thành</p>
+  <div class="navitems" id="sideNav"></div>
+</aside>
+
+<main>
+<section class="card">
+  <span class="tag">Thông tin sinh viên</span>
+  <h2>Hồ sơ học tập</h2>
+  <p class="muted">Điền thông tin trước khi học. Khi đổi mã SV, tiến độ sẽ tách riêng trên cùng trình duyệt.</p>
+  <div class="profile">
+    <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+    <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+    <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+  </div>
+  <p id="profileMessage" class="small muted">Thông tin lưu tự động tại trình duyệt.</p>
+</section>
+
+<!-- MỤC 01 -->
+<section class="lesson card" id="lesson0" data-lesson="0">
+  <div class="stephead"><span class="tag">MỤC 01/10</span><span class="pill">PDF tr. 1–2</span></div>
+  <h2>Từ dữ liệu đơn lẻ đến quy trình tự động</h2>
+  <p class="lead">Tổng quan Buổi 3: Kết nối biến &amp; danh sách thành máy tính hóa đơn hoàn chỉnh cho NeuTech Coffee</p>
+  <div class="lesson-body">
+    <p>Ở Buổi 2, bạn đã làm quen với biến, số, chuỗi, logic, <code>list</code>, <code>tuple</code> và <code>set</code>. Tuy nhiên, để vận hành một quán cà phê thật sự — lưu bảng giá tra nhanh theo tên món, làm sạch tên khách nhập sai định dạng, tự động cộng tiền cho đơn hàng bất kỳ số ly, xét điều kiện giảm giá và đóng gói công thức tính tiền — chúng ta cần ba trụ cột của Buổi 3:</p>
+    <div class="visual-flow">
+      <div class="visual-flow-title">BA TRỤ CỘT KIẾN THỨC BUỔI 3</div>
+      <div class="flow-grid">
+        <div class="flow-step"><div class="flow-badge">PHẦN 3.1</div><div class="flow-name">Chuỗi, Dict &amp; Điều kiện</div><div class="flow-desc">Chuẩn hóa văn bản (<code>lower</code>, <code>strip</code>), định dạng <code>f-string</code>, tra cứu bảng giá bằng <code>dict</code> và rẽ nhánh <code>if/elif/else</code>.</div></div>
+        <div class="flow-step"><div class="flow-badge">PHẦN 3.2</div><div class="flow-name">Vòng lặp for &amp; while</div><div class="flow-desc">Tự động duyệt từng ly trong đơn hàng bằng <code>for</code> hoặc lặp theo điều kiện tồn kho với <code>while</code>.</div></div>
+        <div class="flow-step"><div class="flow-badge">PHẦN 3.3</div><div class="flow-name">Hàm (def) trong Python</div><div class="flow-desc">Đóng gói quy trình tính hóa đơn tái sử dụng, tham số mặc định và trả về nhiều giá trị bằng <code>tuple</code>.</div></div>
+      </div>
+    </div>
+    <div class="note"><b>Liên hệ thực tế xuyên suốt (PDF tr. 2):</b> Mọi khái niệm trong buổi học được minh họa qua việc vận hành <b>NeuTech Coffee</b>: lưu thông tin món, tính tiền, quản lý thực đơn và áp dụng ưu đãi cho khách.</div>
+    <div class="theory">
+      <h3>Ví dụ khởi động: Một hóa đơn thông minh</h3>
+      <p>Đoạn mã dưới đây cho thấy sự gọn gàng khi kết hợp <code>dict</code> và <code>f-string</code>. Hãy nhấn <b>▶ Run</b> để xem kết quả ngay trong trình duyệt.</p>
+      <div class="py-playground" data-playground="1">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 01</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">ten_khach = "An"
+bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+don_hang = ["Cà phê sữa", "Trà đào"]
+tong_tien = bang_gia[don_hang[0]] + bang_gia[don_hang[1]]
+print(f"Khách {ten_khach} gọi {len(don_hang)} món, tạm tính: {tong_tien}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 01" spellcheck="false" hidden>ten_khach = "An"
+bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+don_hang = ["Cà phê sữa", "Trà đào"]
+tong_tien = bang_gia[don_hang[0]] + bang_gia[don_hang[1]]
+print(f"Khách {ten_khach} gọi {len(don_hang)} món, tạm tính: {tong_tien}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Khi quán cần tra giá bán nhanh theo tên món (ví dụ nhập <code>"Bạc xỉu"</code> nhận <code>30000</code>) và áp dụng nhiều mức khuyến mãi khác nhau, bộ đôi công cụ nào phù hợp nhất?</p><div class="choices"><label class="choice"><input type="radio" name="gate0" value="0"><span><b>A.</b> Chỉ dùng int và tuple</span></label><label class="choice"><input type="radio" name="gate0" value="1"><span><b>B.</b> Dùng từ điển (dict) để tra cứu và if / elif / else để xét ưu đãi</span></label><label class="choice"><input type="radio" name="gate0" value="2"><span><b>C.</b> Chỉ dùng set để lưu giá bán</span></label></div><button type="button" class="btn teal" data-check="0">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg0" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="0" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 02 -->
+<section class="lesson card" id="lesson1" data-lesson="1">
+  <div class="stephead"><span class="tag">MỤC 02/10</span><span class="pill">PDF tr. 4</span></div>
+  <h2>Các phương thức xử lý chuỗi (<code>str</code>)</h2>
+  <p class="lead">Làm sạch dữ liệu văn bản bị thừa khoảng trắng, sai kiểu chữ hoa/thường và tách/ghép danh sách món</p>
+  <div class="lesson-body">
+    <p>Trong khoa học dữ liệu kinh doanh, dữ liệu thô thu thập từ đơn đặt hàng online thường lộn xộn: <code>"  cà phê ĐEN  "</code>, <code>"AN"</code>, hoặc chuỗi các món ngăn cách bởi dấu phẩy. Python cung cấp sẵn các <b>phương thức (methods)</b> gọi bằng dấu chấm <code>chuoi.ten_phuong_thuc()</code>.</p>
+    <div class="theory">
+      <h3>1. Bảng 6 phương thức chuỗi cốt lõi (PDF tr. 4)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Phương thức</th><th>Tác dụng</th><th>Ví dụ → Kết quả</th></tr></thead>
+          <tbody>
+            <tr><td><code>lower()</code></td><td>Đổi toàn bộ chuỗi thành chữ thường</td><td><code>"AN".lower()</code> → <code>"an"</code></td></tr>
+            <tr><td><code>upper()</code></td><td>Đổi toàn bộ chuỗi thành chữ HOA</td><td><code>"an".upper()</code> → <code>"AN"</code></td></tr>
+            <tr><td><code>strip()</code></td><td>Bỏ khoảng trắng thừa ở 2 đầu chuỗi</td><td><code>" an ".strip()</code> → <code>"an"</code></td></tr>
+            <tr><td><code>replace(a, b)</code></td><td>Thay mọi chuỗi con <code>a</code> bằng <code>b</code></td><td><code>"đen".replace("đ", "b")</code> → <code>"ben"</code></td></tr>
+            <tr><td><code>split()</code></td><td>Tách chuỗi thành <code>list</code> (mặc định tách theo khoảng trắng)</td><td><code>"a b c".split()</code> → <code>['a', 'b', 'c']</code></td></tr>
+            <tr><td><code>join(list)</code></td><td>Ghép các chuỗi trong <code>list</code> thành một chuỗi</td><td><code>", ".join(["a", "b"])</code> → <code>"a, b"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pitfall-box"><b><span class="theory-badge tb-pitfall">Ghi nhớ quan trọng (PDF tr. 4)</span> Chuỗi gốc không tự thay đổi!</b><br>Các phương thức như <code>lower()</code>, <code>upper()</code>, <code>strip()</code>, <code>replace()</code> không làm thay đổi chuỗi gốc — chúng tạo ra một <b>chuỗi mới</b>. Muốn giữ kết quả, bạn phải gán lại vào biến: <code>ten = ten.strip().lower()</code>.</div>
+      <div class="py-playground" data-playground="2">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 02 (6 phương thức trên slide)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">print("AN".lower())
+print("an".upper())
+print(" an ".strip())
+print("đen".replace("đ", "b"))
+print("a b c".split())
+print(", ".join(["a", "b"]))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 02" spellcheck="false" hidden>print("AN".lower())
+print("an".upper())
+print(" an ".strip())
+print("đen".replace("đ", "b"))
+print("a b c".split())
+print(", ".join(["a", "b"]))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Chuỗi bất biến &amp; nối chuỗi phương thức (Method Chaining)</h3>
+      <p>Ta có thể gọi nối tiếp nhiều phương thức trên cùng một dòng (ví dụ <code>ten_goc.strip().upper()</code>) và dùng <code>split(", ")</code> để tách chuỗi đơn hàng thành danh sách.</p>
+      <div class="py-playground" data-playground="3">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 03</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">ten_goc = "  Nguyễn Văn An  "
+ten_goc.strip()  # Không gán lại -> ten_goc vẫn giữ nguyên khoảng trắng
+print("Chưa gán lại:", repr(ten_goc))
+
+ten_sach = ten_goc.strip().upper()
+print("Sau chuẩn hóa:", repr(ten_sach))
+
+chuoi_mon = "Cà phê đen, Trà đào, Bạc xỉu"
+ds_mon = chuoi_mon.split(", ")
+print("Tách thành list:", ds_mon)
+print("Ghép lại bằng |:", " | ".join(ds_mon))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 03" spellcheck="false" hidden>ten_goc = "  Nguyễn Văn An  "
+ten_goc.strip()  # Không gán lại -> ten_goc vẫn giữ nguyên khoảng trắng
+print("Chưa gán lại:", repr(ten_goc))
+
+ten_sach = ten_goc.strip().upper()
+print("Sau chuẩn hóa:", repr(ten_sach))
+
+chuoi_mon = "Cà phê đen, Trà đào, Bạc xỉu"
+ds_mon = chuoi_mon.split(", ")
+print("Tách thành list:", ds_mon)
+print("Ghép lại bằng |:", " | ".join(ds_mon))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="4">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 01 · Làm sạch tên món &amp; ghép danh sách</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">ten_mon_tho = "   TRÀ   ĐÀO  "
+# Hãy sửa code: bỏ khoảng trắng 2 đầu, đổi chữ thường và thay "   " bằng " "
+ten_mon_sach = ten_mon_tho.strip().lower().replace(..., ...)
+
+gio_hang = ["cà phê sữa", ten_mon_sach]
+hoa_don_chu = ", ".join(...)
+print("Món sạch:", ten_mon_sach)
+print("Giỏ hàng:", hoa_don_chu)
+# Kết quả mong đợi: Món sạch: trà đào | Giỏ hàng: cà phê sữa, trà đào</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 01" spellcheck="false" hidden>ten_mon_tho = "   TRÀ   ĐÀO  "
+# Hãy sửa code: bỏ khoảng trắng 2 đầu, đổi chữ thường và thay "   " bằng " "
+ten_mon_sach = ten_mon_tho.strip().lower().replace(..., ...)
+
+gio_hang = ["cà phê sữa", ten_mon_sach]
+hoa_don_chu = ", ".join(...)
+print("Món sạch:", ten_mon_sach)
+print("Giỏ hàng:", hoa_don_chu)
+# Kết quả mong đợi: Món sạch: trà đào | Giỏ hàng: cà phê sữa, trà đào</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 01</summary><pre class="py-highlight">ten_mon_sach = ten_mon_tho.strip().lower().replace("   ", " ")
+gio_hang = ["cà phê sữa", ten_mon_sach]
+hoa_don_chu = ", ".join(gio_hang)</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Sau khi chạy hai dòng lệnh <code>s = " an "</code> và <code>s.strip()</code>, giá trị của biến <code>s</code> là gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate1" value="0"><span><b>A.</b> "an"</span></label><label class="choice"><input type="radio" name="gate1" value="1"><span><b>B.</b> " an " (chuỗi gốc không đổi vì chưa gán lại)</span></label><label class="choice"><input type="radio" name="gate1" value="2"><span><b>C.</b> ["an"]</span></label></div><button type="button" class="btn teal" data-check="1">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg1" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="1" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 03 -->
+<section class="lesson card" id="lesson2" data-lesson="2">
+  <div class="stephead"><span class="tag">MỤC 03/10</span><span class="pill">PDF tr. 5</span></div>
+  <h2>Định dạng chuỗi với <code>f-string</code></h2>
+  <p class="lead">Chèn trực tiếp biến số và biểu thức tính toán vào câu chữ để xuất hóa đơn, báo cáo</p>
+  <div class="lesson-body">
+    <p>Khi muốn chèn giá trị của biến vào câu chữ, cách đơn giản và dễ đọc nhất là dùng <b><code>f-string</code></b>: thêm chữ <code>f</code> ngay trước dấu nháy chuỗi và đặt tên biến (hoặc biểu thức) bên trong cặp dấu ngoặc nhọn <code>{ }</code>.</p>
+    <div class="theory">
+      <h3>1. So sánh nối chuỗi <code>+ str()</code> và <code>f-string</code></h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Cách viết</th><th>Ví dụ</th><th>Đặc điểm</th></tr></thead>
+          <tbody>
+            <tr><td>Nối chuỗi <code>+ str()</code></td><td><code>"Khách " + ten + " mua " + str(so_ly) + " ly"</code></td><td>Dài dòng, dễ quên <code>str()</code> gây <code>TypeError</code></td></tr>
+            <tr><td><code>f-string</code> (Khuyên dùng)</td><td><code>f"Khách {ten} mua {so_ly} ly"</code></td><td>Ngắn gọn, tự chuyển đổi giá trị sang chuỗi, đọc tự nhiên</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="py-playground" data-playground="5">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 04 (PDF tr. 5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">ten_khach = "An"
+so_ly = 3
+thanh_tien = 105000
+print(f"Khách {ten_khach} mua {so_ly} ly, tổng {thanh_tien}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 04" spellcheck="false" hidden>ten_khach = "An"
+so_ly = 3
+thanh_tien = 105000
+print(f"Khách {ten_khach} mua {so_ly} ly, tổng {thanh_tien}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Tính biểu thức và định dạng số tài chính trong <code>{ }</code></h3>
+      <p>Bạn có thể tính toán ngay trong <code>{don_gia * so_ly}</code> hoặc dùng định dạng <code>:,</code> (ngăn cách hàng nghìn) và <code>:.0f</code> / <code>:.2f</code> (số chữ số thập phân) để xuất báo cáo chuyên nghiệp.</p>
+      <div class="py-playground" data-playground="6">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 05</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">mon = "Bạc xỉu"
+don_gia = 30000
+so_ly = 4
+giam = 0.1
+thanh_toan = don_gia * so_ly * (1 - giam)
+print(f"Món: {mon} | Tạm tính: {don_gia * so_ly:,}đ")
+print(f"Sau giảm {giam * 100:.0f}%: {thanh_toan:,.0f}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 05" spellcheck="false" hidden>mon = "Bạc xỉu"
+don_gia = 30000
+so_ly = 4
+giam = 0.1
+thanh_toan = don_gia * so_ly * (1 - giam)
+print(f"Món: {mon} | Tạm tính: {don_gia * so_ly:,}đ")
+print(f"Sau giảm {giam * 100:.0f}%: {thanh_toan:,.0f}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="7">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 02 · In hóa đơn bằng f-string</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">ten_khach = "Minh"
+ten_mon = "Trà đào"
+so_ly = 2
+don_gia = 35000
+tong = so_ly * don_gia
+# Thay các dấu ... bằng tên biến phù hợp trong f-string:
+phieu = f"Khách {...} đặt {...} ly {...} - Tổng: {...}đ"
+print(phieu)
+# Kết quả mong đợi: Khách Minh đặt 2 ly Trà đào - Tổng: 70000đ</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 02" spellcheck="false" hidden>ten_khach = "Minh"
+ten_mon = "Trà đào"
+so_ly = 2
+don_gia = 35000
+tong = so_ly * don_gia
+# Thay các dấu ... bằng tên biến phù hợp trong f-string:
+phieu = f"Khách {...} đặt {...} ly {...} - Tổng: {...}đ"
+print(phieu)
+# Kết quả mong đợi: Khách Minh đặt 2 ly Trà đào - Tổng: 70000đ</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để điền tên biến vào {} rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 02</summary><pre class="py-highlight">phieu = f"Khách {ten_khach} đặt {so_ly} ly {ten_mon} - Tổng: {tong}đ"</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Biểu thức nào tạo đúng chuỗi <code>"Đơn có 3 ly"</code> khi <code>so_ly = 3</code>?</p><div class="choices"><label class="choice"><input type="radio" name="gate2" value="0"><span><b>A.</b> "Đơn có {so_ly} ly"</span></label><label class="choice"><input type="radio" name="gate2" value="1"><span><b>B.</b> f"Đơn có {so_ly} ly"</span></label><label class="choice"><input type="radio" name="gate2" value="2"><span><b>C.</b> f"Đơn có so_ly ly"</span></label></div><button type="button" class="btn teal" data-check="2">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg2" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="2" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 04 -->
+<section class="lesson card" id="lesson3" data-lesson="3">
+  <div class="stephead"><span class="tag">MỤC 04/10</span><span class="pill">PDF tr. 6</span></div>
+  <h2>Từ điển (<code>dict</code>): Lưu trữ &amp; tra cứu khóa–giá trị</h2>
+  <p class="lead">Ánh xạ tên món sang giá bán để tìm kiếm tức thì và cập nhật bảng giá linh hoạt</p>
+  <div class="lesson-body">
+    <p>Muốn biết <em>"Bạc xỉu giá bao nhiêu?"</em>, thay vì dò từng vị trí <code>[0], [1], [2]</code> trong một <code>list</code>, ta tra trực tiếp theo <b>tên món</b>. Cấu trúc <b><code>dict</code></b> (Dictionary) lưu dữ liệu thành các cặp <code>khóa : giá trị</code>, tìm kiếm cực nhanh và có thể thêm hoặc sửa dữ liệu dễ dàng.</p>
+    <div class="theory">
+      <h3>1. Tạo từ điển, tra cứu, sửa và thêm khóa mới (PDF tr. 6)</h3>
+      <div class="py-playground" data-playground="8">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 06 (PDF tr. 6)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bang_gia = {
+    "Cà phê đen": 20000,
+    "Cà phê sữa": 25000,
+    "Bạc xỉu": 30000
+}
+print(bang_gia["Bạc xỉu"])        # 30000
+bang_gia["Bạc xỉu"] = 32000       # sửa giá
+bang_gia["Cà phê muối"] = 28000   # thêm món mới
+print(bang_gia)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 06" spellcheck="false" hidden>bang_gia = {
+    "Cà phê đen": 20000,
+    "Cà phê sữa": 25000,
+    "Bạc xỉu": 30000
+}
+print(bang_gia["Bạc xỉu"])        # 30000
+bang_gia["Bạc xỉu"] = 32000       # sửa giá
+bang_gia["Cà phê muối"] = 28000   # thêm món mới
+print(bang_gia)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Phòng tránh lỗi <code>KeyError</code> với <code>.get()</code> và toán tử <code>in</code></h3>
+      <div class="pitfall-box"><b><span class="theory-badge tb-pitfall">Cạm bẫy KeyError</span></b><br>Nếu tra cứu một khóa không tồn tại bằng <code>bang_gia["Matcha"]</code>, Python sẽ dừng chương trình với lỗi <code>KeyError</code>. Thay vào đó, hãy kiểm tra <code>"Matcha" in bang_gia</code> hoặc dùng <code>bang_gia.get("Matcha", 0)</code> để nhận giá trị mặc định an toàn.</div>
+      <div class="py-playground" data-playground="9">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 07</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">ton_kho = {"Cà phê đen": 45, "Trà đào": 12}
+print("Có Trà đào?", "Trà đào" in ton_kho)
+print("Tồn Trà đào:", ton_kho.get("Trà đào", 0))
+print("Tồn Matcha:", ton_kho.get("Matcha", 0))
+print("Các món:", list(ton_kho.keys()))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 07" spellcheck="false" hidden>ton_kho = {"Cà phê đen": 45, "Trà đào": 12}
+print("Có Trà đào?", "Trà đào" in ton_kho)
+print("Tồn Trà đào:", ton_kho.get("Trà đào", 0))
+print("Tồn Matcha:", ton_kho.get("Matcha", 0))
+print("Các món:", list(ton_kho.keys()))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="10">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 03 · Tra cứu và cập nhật bảng giá dict</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bang_gia = {"Cà phê đen": 20000, "Cà phê sữa": 25000, "Bạc xỉu": 30000}
+gia_sua = bang_gia[...]
+bang_gia[...] = 22000       # cập nhật giá "Cà phê đen"
+bang_gia["Trà đào"] = ...  # thêm món mới giá 35000
+
+print("Giá sữa:", gia_sua)
+print("Số món:", len(bang_gia))
+# Kết quả mong đợi: Giá sữa: 25000 | Số món: 4</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 03" spellcheck="false" hidden>bang_gia = {"Cà phê đen": 20000, "Cà phê sữa": 25000, "Bạc xỉu": 30000}
+gia_sua = bang_gia[...]
+bang_gia[...] = 22000       # cập nhật giá "Cà phê đen"
+bang_gia["Trà đào"] = ...  # thêm món mới giá 35000
+
+print("Giá sữa:", gia_sua)
+print("Số món:", len(bang_gia))
+# Kết quả mong đợi: Giá sữa: 25000 | Số món: 4</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để hoàn thành thao tác dict rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 03</summary><pre class="py-highlight">gia_sua = bang_gia["Cà phê sữa"]
+bang_gia["Cà phê đen"] = 22000
+bang_gia["Trà đào"] = 35000</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Cho <code>bang_gia = {"Cà phê đen": 20000, "Bạc xỉu": 30000}</code>. Câu lệnh nào lấy được giá <code>30000</code>?</p><div class="choices"><label class="choice"><input type="radio" name="gate3" value="0"><span><b>A.</b> bang_gia[1]</span></label><label class="choice"><input type="radio" name="gate3" value="1"><span><b>B.</b> bang_gia["Bạc xỉu"]</span></label><label class="choice"><input type="radio" name="gate3" value="2"><span><b>C.</b> bang_gia("Bạc xỉu")</span></label></div><button type="button" class="btn teal" data-check="3">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg3" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="3" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 05 -->
+<section class="lesson card" id="lesson4" data-lesson="4">
+  <div class="stephead"><span class="tag">MỤC 05/10</span><span class="pill">PDF tr. 7–8</span></div>
+  <h2>Câu lệnh điều kiện <code>if / elif / else</code> &amp; Điều kiện một dòng</h2>
+  <p class="lead">Tự động xét chính sách khuyến mãi và phân loại đơn hàng theo điều kiện</p>
+  <div class="lesson-body">
+    <p>Quy tắc ưu đãi tại quán (PDF tr. 7): <em>"Nếu là thành viên thì giảm 10%; nếu không, hóa đơn từ 50.000đ trở lên thì tặng nước; còn lại tính giá thường."</em></p>
+    <div class="visual-pipeline">
+      <div class="pipeline-title">LUỒNG KIỂM TRA TỪ TRÊN XUỐNG CỦA IF / ELIF / ELSE</div>
+      <div class="pipeline-grid">
+        <div class="pipe-node highlight"><div class="pipe-name">1. if la_thanh_vien:</div><div class="pipe-sub">Đúng → Giảm 10% (Dừng)</div></div>
+        <div class="pipe-arrow">→<span>Sai</span></div>
+        <div class="pipe-node"><div class="pipe-name">2. elif tong_tien &gt;= 50000:</div><div class="pipe-sub">Đúng → Tặng nước (Dừng)</div></div>
+        <div class="pipe-arrow">→<span>Sai</span></div>
+        <div class="pipe-node"><div class="pipe-name">3. else:</div><div class="pipe-sub">Còn lại → Giá niêm yết</div></div>
+      </div>
+    </div>
+    <div class="theory">
+      <h3>1. Cú pháp bắt buộc &amp; câu điều kiện một dòng (PDF tr. 7–8)</h3>
+      <ul>
+        <li>Mỗi dòng <code>if</code>, <code>elif</code>, <code>else</code> phải kết thúc bằng <b>dấu hai chấm <code>:</code></b>.</li>
+        <li>Các lệnh thuộc khối điều kiện phải <b>lùi đầu dòng (thụt lề 4 dấu cách)</b>. Lệnh không lùi đầu dòng (như <code>print("Cảm ơn quý khách!")</code>) sẽ luôn chạy sau khi thoát khỏi khối <code>if/elif/else</code>.</li>
+        <li><b>Viết gọn trên một dòng (Ternary):</b> <code>loai_don = "đơn lớn" if so_ly &gt; 10 else "đơn nhỏ"</code>.</li>
+      </ul>
+      <div class="py-playground" data-playground="11">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 08 (PDF tr. 8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">la_thanh_vien = False
+tong_tien = 80000
+
+if la_thanh_vien:
+    print("Giảm 10% cho thành viên")
+elif tong_tien &gt;= 50000:
+    print("Tặng 1 ly trà miễn phí")
+else:
+    print("Tính theo giá niêm yết")
+
+print("Cảm ơn quý khách!")
+
+so_ly = 12
+loai_don = "đơn lớn" if so_ly &gt; 10 else "đơn nhỏ"
+print(loai_don)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 08" spellcheck="false" hidden>la_thanh_vien = False
+tong_tien = 80000
+
+if la_thanh_vien:
+    print("Giảm 10% cho thành viên")
+elif tong_tien >= 50000:
+    print("Tặng 1 ly trà miễn phí")
+else:
+    print("Tính theo giá niêm yết")
+
+print("Cảm ơn quý khách!")
+
+so_ly = 12
+loai_don = "đơn lớn" if so_ly > 10 else "đơn nhỏ"
+print(loai_don)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Ghi nhớ thứ tự kiểm tra</h3>
+      <div class="concept-box"><b><span class="theory-badge tb-concept">Nguyên tắc nhánh duy nhất</span></b> <code>if → elif → else</code> kiểm tra từ trên xuống; hễ gặp điều kiện đúng đầu tiên thì chạy nhánh đó và <b>bỏ qua các nhánh còn lại</b>. Vì vậy khi phân hạng khách hàng theo điểm tích lũy, luôn kiểm tra ngưỡng cao nhất trước.</div>
+      <div class="py-playground" data-playground="12">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 09</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">diem_tich_luy = 120
+if diem_tich_luy &gt;= 100:
+    hang = "Vàng (giảm 15%)"
+elif diem_tich_luy &gt;= 50:
+    hang = "Bạc (giảm 5%)"
+else:
+    hang = "Thường (0%)"
+print("Hạng thành viên:", hang)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 09" spellcheck="false" hidden>diem_tich_luy = 120
+if diem_tich_luy >= 100:
+    hang = "Vàng (giảm 15%)"
+elif diem_tich_luy >= 50:
+    hang = "Bạc (giảm 5%)"
+else:
+    hang = "Thường (0%)"
+print("Hạng thành viên:", hang)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="13">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 04 · Kiểm tra ưu đãi NeuTech Coffee</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">la_thanh_vien = False
+tong_tien = 120000
+
+# Khách là thành viên -> "Giảm 10%"
+# Không phải thành viên nhưng hóa đơn >= 100000 -> "Tặng nước"
+# Còn lại -> "Giá thường"
+if ...:
+    uu_dai = "Giảm 10%"
+elif tong_tien &gt;= ...:
+    uu_dai = "Tặng nước"
+else:
+    uu_dai = "Giá thường"
+
+print("Ưu đãi áp dụng:", uu_dai)
+# Kết quả mong đợi: Ưu đãi áp dụng: Tặng nước</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 04" spellcheck="false" hidden>la_thanh_vien = False
+tong_tien = 120000
+
+# Khách là thành viên -> "Giảm 10%"
+# Không phải thành viên nhưng hóa đơn >= 100000 -> "Tặng nước"
+# Còn lại -> "Giá thường"
+if ...:
+    uu_dai = "Giảm 10%"
+elif tong_tien >= ...:
+    uu_dai = "Tặng nước"
+else:
+    uu_dai = "Giá thường"
+
+print("Ưu đãi áp dụng:", uu_dai)
+# Kết quả mong đợi: Ưu đãi áp dụng: Tặng nước</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để hoàn thành điều kiện rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 04</summary><pre class="py-highlight">if la_thanh_vien:
+    uu_dai = "Giảm 10%"
+elif tong_tien >= 100000:
+    uu_dai = "Tặng nước"
+else:
+    uu_dai = "Giá thường"</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Nếu cả điều kiện ở <code>if</code> và điều kiện ở <code>elif</code> cùng đúng (<code>True</code>), Python sẽ thực hiện thế nào?</p><div class="choices"><label class="choice"><input type="radio" name="gate4" value="0"><span><b>A.</b> Chạy cả hai khối lệnh if và elif</span></label><label class="choice"><input type="radio" name="gate4" value="1"><span><b>B.</b> Chỉ chạy khối lệnh của if đầu tiên và bỏ qua elif/else</span></label><label class="choice"><input type="radio" name="gate4" value="2"><span><b>C.</b> Báo lỗi cú pháp</span></label></div><button type="button" class="btn teal" data-check="4">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg4" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="4" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 06 -->
+<section class="lesson card" id="lesson5" data-lesson="5">
+  <div class="stephead"><span class="tag">MỤC 06/10</span><span class="pill">PDF tr. 11–12</span></div>
+  <h2>Vòng lặp <code>for</code> &amp; Duyệt dữ liệu</h2>
+  <p class="lead">Làm cùng một việc cho từng món trong đơn hàng và tính tổng tích lũy tự động</p>
+  <div class="lesson-body">
+    <p>Thay vì viết lệnh pha chế 3 lần cho 3 ly, dùng vòng lặp <b><code>for</code></b> để thực hiện cùng một thao tác cho từng phần tử. Vòng lặp <code>for</code> duyệt được mọi đối tượng có khả năng lặp (iterable): <code>list</code>, <code>tuple</code>, <code>range</code>, <code>set</code>, chuỗi (<code>str</code>), và <code>dict</code>.</p>
+    <div class="theory">
+      <h3>1. Duyệt từng ly trong đơn hàng (PDF tr. 12)</h3>
+      <div class="py-playground" data-playground="14">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 10 (PDF tr. 12)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+for ly in don_hang:
+    print("Đang pha:", ly)
+print("Xong đơn!")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 10" spellcheck="false" hidden>don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+for ly in don_hang:
+    print("Đang pha:", ly)
+print("Xong đơn!")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Mẫu tích lũy &amp; duyệt <code>dict.items()</code></h3>
+      <p>Để tính tổng doanh thu từ một danh sách hoặc bảng giá, ta khởi tạo <code>tong = 0</code> trước vòng lặp và cộng dồn <code>tong += ...</code> ở mỗi bước lặp. Lưu ý: kiểu số nguyên (<code>int</code>) <b>không thể duyệt trực tiếp</b> bằng <code>for</code>; nếu muốn lặp <code>n</code> lần, phải dùng <code>range(n)</code>.</p>
+      <div class="py-playground" data-playground="15">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 11</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">doanh_thu_ngay = [1200000, 1450000, 980000, 1750000]
+tong = 0
+for dt in doanh_thu_ngay:
+    tong += dt
+print(f"Tổng doanh thu 4 ngày: {tong:,}đ")
+
+bang_gia = {"Cà phê đen": 20000, "Trà đào": 35000}
+for mon, gia in bang_gia.items():
+    print(f"- {mon}: {gia}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 11" spellcheck="false" hidden>doanh_thu_ngay = [1200000, 1450000, 980000, 1750000]
+tong = 0
+for dt in doanh_thu_ngay:
+    tong += dt
+print(f"Tổng doanh thu 4 ngày: {tong:,}đ")
+
+bang_gia = {"Cà phê đen": 20000, "Trà đào": 35000}
+for mon, gia in bang_gia.items():
+    print(f"- {mon}: {gia}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="16">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 05 · Tính tiền đơn hàng bằng for (Luyện tập 2)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+
+tong = ...
+for mon in ...:
+    tong = tong + bang_gia[...]
+
+print("Tổng hóa đơn:", tong, "đ")
+# Kết quả mong đợi: Tổng hóa đơn: 85000 đ</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 05" spellcheck="false" hidden>don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+
+tong = ...
+for mon in ...:
+    tong = tong + bang_gia[...]
+
+print("Tổng hóa đơn:", tong, "đ")
+# Kết quả mong đợi: Tổng hóa đơn: 85000 đ</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để hoàn thành vòng lặp for rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 05</summary><pre class="py-highlight">tong = 0
+for mon in don_hang:
+    tong = tong + bang_gia[mon]</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Đối tượng nào dưới đây KHÔNG thể duyệt trực tiếp bằng câu lệnh <code>for x in obj:</code>?</p><div class="choices"><label class="choice"><input type="radio" name="gate5" value="0"><span><b>A.</b> Chuỗi "NeuTech" (str)</span></label><label class="choice"><input type="radio" name="gate5" value="1"><span><b>B.</b> Số nguyên 10 (int)</span></label><label class="choice"><input type="radio" name="gate5" value="2"><span><b>C.</b> Danh sách ["Đen", "Sữa"] (list)</span></label></div><button type="button" class="btn teal" data-check="5">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg5" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="5" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 07 -->
+<section class="lesson card" id="lesson6" data-lesson="6">
+  <div class="stephead"><span class="tag">MỤC 07/10</span><span class="pill">PDF tr. 13</span></div>
+  <h2>Vòng lặp <code>while</code> &amp; Kiểm soát điều kiện dừng</h2>
+  <p class="lead">Lặp theo điều kiện trạng thái và phòng tránh vòng lặp vô hạn</p>
+  <div class="lesson-body">
+    <p>Khi chưa biết trước chính xác số lần lặp mà chỉ biết <b>điều kiện tiếp tục</b> (ví dụ: <em>"còn ly cần pha thì tiếp tục pha"</em> hoặc <em>"còn đủ bột cà phê thì phục vụ tiếp"</em>), ta dùng vòng lặp <b><code>while</code></b>.</p>
+    <div class="theory">
+      <h3>1. Cơ chế hoạt động của <code>while</code> (PDF tr. 13)</h3>
+      <div class="pitfall-box"><b><span class="theory-badge tb-pitfall">Cạm bẫy vòng lặp vô hạn</span></b><br>Phải luôn có dòng làm điều kiện tiến tới sai (ví dụ <code>so_ly_con -= 1</code>). Nếu thiếu dòng này, điều kiện <code>so_ly_con &gt; 0</code> mãi mãi là <code>True</code> và vòng lặp sẽ chạy vô hạn!</div>
+      <div class="py-playground" data-playground="17">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 12 (PDF tr. 13)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">so_ly_con = 3
+
+while so_ly_con &gt; 0:
+    print("Còn", so_ly_con, "ly cần pha")
+    so_ly_con -= 1   # bớt 1 mỗi vòng
+
+print("Hết đơn!")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 12" spellcheck="false" hidden>so_ly_con = 3
+
+while so_ly_con > 0:
+    print("Còn", so_ly_con, "ly cần pha")
+    so_ly_con -= 1   # bớt 1 mỗi vòng
+
+print("Hết đơn!")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Ứng dụng kiểm soát định mức tồn kho</h3>
+      <div class="py-playground" data-playground="18">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 13</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bot_ca_phe_gram = 100
+so_ly_pha_duoc = 0
+
+while bot_ca_phe_gram &gt;= 30:
+    bot_ca_phe_gram -= 30
+    so_ly_pha_duoc += 1
+
+print(f"Đã pha được {so_ly_pha_duoc} ly, còn dư {bot_ca_phe_gram}g bột.")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 13" spellcheck="false" hidden>bot_ca_phe_gram = 100
+so_ly_pha_duoc = 0
+
+while bot_ca_phe_gram >= 30:
+    bot_ca_phe_gram -= 30
+    so_ly_pha_duoc += 1
+
+print(f"Đã pha được {so_ly_pha_duoc} ly, còn dư {bot_ca_phe_gram}g bột.")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Trong vòng lặp <code>while so_ly_con &gt; 0:</code>, điều gì xảy ra nếu lập trình viên quên viết dòng <code>so_ly_con -= 1</code>?</p><div class="choices"><label class="choice"><input type="radio" name="gate6" value="0"><span><b>A.</b> Vòng lặp chạy đúng 1 lần rồi tự thoát</span></label><label class="choice"><input type="radio" name="gate6" value="1"><span><b>B.</b> Vòng lặp chạy mãi mãi (vô hạn)</span></label><label class="choice"><input type="radio" name="gate6" value="2"><span><b>C.</b> Python tự động giảm so_ly_con xuống 0</span></label></div><button type="button" class="btn teal" data-check="6">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg6" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="6" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 08 -->
+<section class="lesson card" id="lesson7" data-lesson="7">
+  <div class="stephead"><span class="tag">MỤC 08/10</span><span class="pill">PDF tr. 16–17</span></div>
+  <h2>Hàm (<code>def</code>) &amp; Cơ chế <code>return</code></h2>
+  <p class="lead">Đóng gói công thức pha chế thành hàm tái sử dụng nhiều lần</p>
+  <div class="lesson-body">
+    <p>Trong quán cà phê, ta đặt tên cho cả quy trình tính tiền; mỗi khi cần chỉ việc gọi tên. <b>Hàm (function)</b> là một nhóm câu lệnh có tên, khai báo bằng từ khóa <code>def</code>, nhận đầu vào qua tham số trong <code>( )</code> và trả về kết quả qua từ khóa <code>return</code>.</p>
+    <div class="theory">
+      <h3>1. Khai báo và gọi hàm (PDF tr. 17)</h3>
+      <div class="py-playground" data-playground="19">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 14 (PDF tr. 17)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">def tinh_thanh_tien(don_gia, so_luong):
+    return don_gia * so_luong
+
+print(tinh_thanh_tien(25000, 3))
+print(tinh_thanh_tien(35000, 2))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 14" spellcheck="false" hidden>def tinh_thanh_tien(don_gia, so_luong):
+    return don_gia * so_luong
+
+print(tinh_thanh_tien(25000, 3))
+print(tinh_thanh_tien(35000, 2))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Phân biệt <code>return</code> và <code>print()</code></h3>
+      <div class="concept-box"><b><span class="theory-badge tb-concept">return vs. print()</span></b> <code>print()</code> chỉ hiển thị ra màn hình và không trả về giá trị tính toán (hàm không có <code>return</code> sẽ trả về <code>None</code>). Muốn dùng tiếp kết quả để cộng dồn vào doanh thu hay tính chiết khấu, bắt buộc phải dùng <code>return</code>.</div>
+      <div class="py-playground" data-playground="20">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 15</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">def tinh_co_return(gia, sl):
+    return gia * sl
+
+def chi_in_khong_return(gia, sl):
+    print("Đang in bên trong:", gia * sl)
+
+tien_sua = tinh_co_return(25000, 2)
+tien_tra = tinh_co_return(35000, 1)
+print("Tổng cộng dùng được:", tien_sua + tien_tra)
+
+ket_qua_rong = chi_in_khong_return(25000, 2)
+print("Giá trị trả về khi không có return:", ket_qua_rong)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 15" spellcheck="false" hidden>def tinh_co_return(gia, sl):
+    return gia * sl
+
+def chi_in_khong_return(gia, sl):
+    print("Đang in bên trong:", gia * sl)
+
+tien_sua = tinh_co_return(25000, 2)
+tien_tra = tinh_co_return(35000, 1)
+print("Tổng cộng dùng được:", tien_sua + tien_tra)
+
+ket_qua_rong = chi_in_khong_return(25000, 2)
+print("Giá trị trả về khi không có return:", ket_qua_rong)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="21">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 06 · Viết hàm tính tiền sau giảm giá</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">def tinh_tien_sau_giam(don_gia, so_ly, ty_le_giam):
+    tong = don_gia * ...
+    phai_tra = tong * (1 - ...)
+    return ...
+
+ket_qua = tinh_tien_sau_giam(30000, 4, 0.1)
+print(f"Phải trả: {ket_qua}đ")
+# Kết quả mong đợi: Phải trả: 108000.0đ</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 06" spellcheck="false" hidden>def tinh_tien_sau_giam(don_gia, so_ly, ty_le_giam):
+    tong = don_gia * ...
+    phai_tra = tong * (1 - ...)
+    return ...
+
+ket_qua = tinh_tien_sau_giam(30000, 4, 0.1)
+print(f"Phải trả: {ket_qua}đ")
+# Kết quả mong đợi: Phải trả: 108000.0đ</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 06</summary><pre class="py-highlight">def tinh_tien_sau_giam(don_gia, so_ly, ty_le_giam):
+    tong = don_gia * so_ly
+    phai_tra = tong * (1 - ty_le_giam)
+    return phai_tra</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Nếu viết một hàm chỉ dùng <code>print(a * b)</code> mà không có lệnh <code>return</code>, khi gán <code>kq = ten_ham(5, 3)</code> thì biến <code>kq</code> nhận giá trị gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate7" value="0"><span><b>A.</b> 15</span></label><label class="choice"><input type="radio" name="gate7" value="1"><span><b>B.</b> None</span></label><label class="choice"><input type="radio" name="gate7" value="2"><span><b>C.</b> "15"</span></label></div><button type="button" class="btn teal" data-check="7">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg7" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="7" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 09 -->
+<section class="lesson card" id="lesson8" data-lesson="8">
+  <div class="stephead"><span class="tag">MỤC 09/10</span><span class="pill">PDF tr. 18–19</span></div>
+  <h2>Tham số tùy chọn &amp; Hàm trả về nhiều giá trị</h2>
+  <p class="lead">Thiết kế hàm linh hoạt với giá trị mặc định và giải nén <code>tuple</code> kết quả</p>
+  <div class="lesson-body">
+    <p>Trong thực tế, phần lớn khách hàng thanh toán không có mã giảm giá, chỉ một số ít có ưu đãi. Thay vì luôn phải truyền <code>0</code> mỗi lần gọi hàm, ta có thể đặt giá trị mặc định cho tham số tùy chọn.</p>
+    <div class="theory">
+      <h3>1. Tham số bắt buộc &amp; Tham số tùy chọn (PDF tr. 18)</h3>
+      <div class="business-box"><b><span class="theory-badge tb-rule">Quy tắc sắp xếp tham số</span></b> Trong định nghĩa hàm <code>def tinh_hoa_don(tong, giam_gia=0):</code>, <code>tong</code> là tham số bắt buộc, <code>giam_gia=0</code> là tham số tùy chọn. <b>Mọi tham số tùy chọn bắt buộc phải đứng sau tham số bắt buộc.</b></div>
+      <div class="py-playground" data-playground="22">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 16 (PDF tr. 18)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">def tinh_hoa_don(tong, giam_gia=0):
+    return tong * (1 - giam_gia)
+
+print(tinh_hoa_don(100000))       # dùng mặc định giam_gia=0
+print(tinh_hoa_don(100000, 0.1))  # truyền giam_gia=0.1</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 16" spellcheck="false" hidden>def tinh_hoa_don(tong, giam_gia=0):
+    return tong * (1 - giam_gia)
+
+print(tinh_hoa_don(100000))       # dùng mặc định giam_gia=0
+print(tinh_hoa_don(100000, 0.1))  # truyền giam_gia=0.1</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Hàm trả về nhiều giá trị qua <code>tuple</code> (PDF tr. 19)</h3>
+      <p>Hàm Python thực chất chỉ trả về <b>một đối tượng</b>, nhưng ta có thể viết <code>return so_ly, tong</code> để trả về một <b><code>tuple</code></b> chứa nhiều giá trị cùng lúc, rồi giải nén trực tiếp vào nhiều biến ở bên ngoài.</p>
+      <div class="py-playground" data-playground="23">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 17 (PDF tr. 19)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+
+def thong_ke_don(don, bang_gia):
+    so_ly = len(don)
+    tong = sum(bang_gia[ly] for ly in don)
+    return so_ly, tong   # trả về tuple
+
+don = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+so_ly, tong = thong_ke_don(don, bang_gia)
+print(f"Đơn có {so_ly} ly, tổng {tong}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 17" spellcheck="false" hidden>bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+
+def thong_ke_don(don, bang_gia):
+    so_ly = len(don)
+    tong = sum(bang_gia[ly] for ly in don)
+    return so_ly, tong   # trả về tuple
+
+don = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+so_ly, tong = thong_ke_don(don, bang_gia)
+print(f"Đơn có {so_ly} ly, tổng {tong}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>3. Truyền đối số theo tên (Keyword Arguments)</h3>
+      <div class="py-playground" data-playground="24">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 18</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">def tinh_don_giao(tien_hang, phi_ship=15000, giam_gia=0):
+    return tien_hang * (1 - giam_gia) + phi_ship
+
+print("Đơn thường:", tinh_don_giao(100000))
+print("Freeship &amp; giảm 10%:", tinh_don_giao(100000, phi_ship=0, giam_gia=0.1))
+print("Chỉ truyền giam_gia:", tinh_don_giao(100000, giam_gia=0.2))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 18" spellcheck="false" hidden>def tinh_don_giao(tien_hang, phi_ship=15000, giam_gia=0):
+    return tien_hang * (1 - giam_gia) + phi_ship
+
+print("Đơn thường:", tinh_don_giao(100000))
+print("Freeship & giảm 10%:", tinh_don_giao(100000, phi_ship=0, giam_gia=0.1))
+print("Chỉ truyền giam_gia:", tinh_don_giao(100000, giam_gia=0.2))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Khi một hàm kết thúc bằng <code>return so_ly, tong</code>, Python thực chất trả về đối tượng kiểu gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate8" value="0"><span><b>A.</b> list</span></label><label class="choice"><input type="radio" name="gate8" value="1"><span><b>B.</b> tuple</span></label><label class="choice"><input type="radio" name="gate8" value="2"><span><b>C.</b> dict</span></label></div><button type="button" class="btn teal" data-check="8">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg8" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="8" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 10 -->
+<section class="lesson card" id="lesson9" data-lesson="9">
+  <div class="stephead"><span class="tag">MỤC 10/10</span><span class="pill">PDF tr. 9–10, 14–15, 20–21, 25</span></div>
+  <h2>Bài tập mẫu tổng hợp có lời giải</h2>
+  <p class="lead">Ba bài luyện tập chính thức trong giáo trình PDF và bài toán thống kê ca bán hàng</p>
+  <div class="lesson-body">
+    <p>Mục cuối cùng kết nối toàn bộ kiến thức của Buổi 2 và Buổi 3: phương thức chuỗi, từ điển <code>dict</code>, câu lệnh điều kiện <code>if/elif/else</code>, vòng lặp <code>for</code>, hàm <code>def</code> và <code>f-string</code>.</p>
+    <div class="theory">
+      <h3>1. Luyện tập 1 — Kiểm tra ưu đãi (PDF tr. 9–10)</h3>
+      <div class="py-playground" data-playground="25">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 19 (Luyện tập 1)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">la_thanh_vien = True
+tong_tien = 120000
+
+if la_thanh_vien:
+    print("Giảm 10%")
+elif tong_tien &gt;= 100000:
+    print("Tặng nước")
+else:
+    print("Giá thường")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 19" spellcheck="false" hidden>la_thanh_vien = True
+tong_tien = 120000
+
+if la_thanh_vien:
+    print("Giảm 10%")
+elif tong_tien >= 100000:
+    print("Tặng nước")
+else:
+    print("Giá thường")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Luyện tập 2 — Tính tiền một đơn hàng (PDF tr. 14–15)</h3>
+      <div class="py-playground" data-playground="26">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 20 (Luyện tập 2)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+
+tong = 0
+for mon in don_hang:
+    tong = tong + bang_gia[mon]
+
+print("Tổng hóa đơn:", tong, "đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 20" spellcheck="false" hidden>bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+
+tong = 0
+for mon in don_hang:
+    tong = tong + bang_gia[mon]
+
+print("Tổng hóa đơn:", tong, "đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>3. Luyện tập 3 — Hàm tính hóa đơn hoàn chỉnh (PDF tr. 20–21)</h3>
+      <div class="py-playground" data-playground="27">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 21 (Luyện tập 3)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+
+def tinh_hoa_don(don_hang, la_thanh_vien):
+    tong = 0
+    for mon in don_hang:
+        tong += bang_gia[mon]
+    if la_thanh_vien:
+        tong = tong * 0.9
+    return tong
+
+don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+tong_tien = tinh_hoa_don(don_hang, True)
+print(f"Tổng hóa đơn: {tong_tien}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 21" spellcheck="false" hidden>bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}
+
+def tinh_hoa_don(don_hang, la_thanh_vien):
+    tong = 0
+    for mon in don_hang:
+        tong += bang_gia[mon]
+    if la_thanh_vien:
+        tong = tong * 0.9
+    return tong
+
+don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]
+tong_tien = tinh_hoa_don(don_hang, True)
+print(f"Tổng hóa đơn: {tong_tien}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>4. Ví dụ mở rộng — Thống kê ca bán hàng NeuTech Coffee</h3>
+      <div class="py-playground" data-playground="28">
+        <div class="py-toolbar"><span class="py-caption">PYTHON · Ví dụ 22 (Tổng hợp mở rộng)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">bang_gia = {
+    "cà phê đen": 20000,
+    "cà phê sữa": 25000,
+    "bạc xỉu": 30000,
+    "trà đào": 35000
+}
+
+def xu_ly_don(ten_khach_tho, chuoi_mon, la_thanh_vien=False):
+    ten_khach = ten_khach_tho.strip().title()
+    ds_mon = [m.strip().lower() for m in chuoi_mon.split(",")]
+    tong = 0
+    for mon in ds_mon:
+        tong += bang_gia.get(mon, 0)
+    if la_thanh_vien:
+        tong = tong * 0.9
+    return ten_khach, len(ds_mon), tong
+
+ca_sang = [
+    ("  an ", "Cà phê sữa, Trà đào", True),
+    ("bình", "Bạc xỉu, Bạc xỉu, Cà phê đen", False),
+]
+
+tong_ca = 0
+for khach, mon_str, vip in ca_sang:
+    ten, sl, tien = xu_ly_don(khach, mon_str, vip)
+    tong_ca += tien
+    print(f"Khách {ten}: {sl} ly -&gt; {tien:,.0f}đ")
+
+print(f"Tổng doanh thu ca sáng: {tong_ca:,.0f}đ")</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Python ví dụ 22" spellcheck="false" hidden>bang_gia = {
+    "cà phê đen": 20000,
+    "cà phê sữa": 25000,
+    "bạc xỉu": 30000,
+    "trà đào": 35000
+}
+
+def xu_ly_don(ten_khach_tho, chuoi_mon, la_thanh_vien=False):
+    ten_khach = ten_khach_tho.strip().title()
+    ds_mon = [m.strip().lower() for m in chuoi_mon.split(",")]
+    tong = 0
+    for mon in ds_mon:
+        tong += bang_gia.get(mon, 0)
+    if la_thanh_vien:
+        tong = tong * 0.9
+    return ten_khach, len(ds_mon), tong
+
+ca_sang = [
+    ("  an ", "Cà phê sữa, Trà đào", True),
+    ("bình", "Bạc xỉu, Bạc xỉu, Cà phê đen", False),
+]
+
+tong_ca = 0
+for khach, mon_str, vip in ca_sang:
+    ten, sl, tien = xu_ly_don(khach, mon_str, vip)
+    tong_ca += tien
+    print(f"Khách {ten}: {sl} ly -> {tien:,.0f}đ")
+
+print(f"Tổng doanh thu ca sáng: {tong_ca:,.0f}đ")</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="theory-tip"><b>🎉 Chúc mừng bạn đã hoàn thành 10 mục lý thuyết của Buổi 3!</b> Trả lời câu kiểm tra cuối để mở khóa bài tổng kết 8 câu và nhận <b>Chứng nhận Hoàn thành Buổi 3</b>.</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Trong Luyện tập 3 (<code>bang_gia = {"Cà phê sữa": 25000, "Trà đào": 35000}</code>), nếu <code>don_hang = ["Cà phê sữa", "Trà đào", "Cà phê sữa"]</code> và <code>la_thanh_vien = True</code>, hàm <code>tinh_hoa_don</code> trả về bao nhiêu?</p><div class="choices"><label class="choice"><input type="radio" name="gate9" value="0"><span><b>A.</b> 85000</span></label><label class="choice"><input type="radio" name="gate9" value="1"><span><b>B.</b> 76500.0</span></label><label class="choice"><input type="radio" name="gate9" value="2"><span><b>C.</b> 60000</span></label></div><button type="button" class="btn teal" data-check="9">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg9" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="9" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- ĐÁNH GIÁ CUỐI BÀI -->
+<section id="finalLesson" class="lesson card" style="display:none">
+  <span class="tag">ĐÁNH GIÁ CUỐI BÀI</span>
+  <h2>Kiểm tra tổng kết &amp; chứng nhận</h2>
+  <p>Hoàn thành cả 10 mục trước khi làm 8 câu kiểm tra tổng kết. Cần <b>ít nhất 7/8 câu đúng</b> để nhận chứng nhận hoàn thành bài học.</p>
+  <div id="finalQuestions">
+    <fieldset class="final-item"><legend>1. Phương thức nào đổi toàn bộ chuỗi thành chữ thường?</legend><label class="choice"><input type="radio" name="final0" value="0"><span>A. upper()</span></label><label class="choice"><input type="radio" name="final0" value="1"><span>B. lower()</span></label><label class="choice"><input type="radio" name="final0" value="2"><span>C. strip()</span></label></fieldset>
+    <fieldset class="final-item"><legend>2. Phương thức strip() dùng để làm gì với chuỗi?</legend><label class="choice"><input type="radio" name="final1" value="0"><span>A. Bỏ khoảng trắng ở hai đầu chuỗi</span></label><label class="choice"><input type="radio" name="final1" value="1"><span>B. Tách chuỗi thành list</span></label><label class="choice"><input type="radio" name="final1" value="2"><span>C. Đổi chữ thường thành chữ hoa</span></label></fieldset>
+    <fieldset class="final-item"><legend>3. Cách viết nào tạo f-string chèn biến ten đúng?</legend><label class="choice"><input type="radio" name="final2" value="0"><span>A. &quot;Khách {ten}&quot;</span></label><label class="choice"><input type="radio" name="final2" value="1"><span>B. f&quot;Khách {ten}&quot;</span></label><label class="choice"><input type="radio" name="final2" value="2"><span>C. f&quot;Khách ten&quot;</span></label></fieldset>
+    <fieldset class="final-item"><legend>4. Cho bang_gia = {&quot;Bạc xỉu&quot;: 30000}, cách lấy giá &quot;Bạc xỉu&quot; là gì?</legend><label class="choice"><input type="radio" name="final3" value="0"><span>A. bang_gia[0]</span></label><label class="choice"><input type="radio" name="final3" value="1"><span>B. bang_gia[&quot;Bạc xỉu&quot;]</span></label><label class="choice"><input type="radio" name="final3" value="2"><span>C. bang_gia(0)</span></label></fieldset>
+    <fieldset class="final-item"><legend>5. Khối lệnh bên trong if được xác định bằng gì?</legend><label class="choice"><input type="radio" name="final4" value="0"><span>A. Dấu ngoặc nhọn {}</span></label><label class="choice"><input type="radio" name="final4" value="1"><span>B. Việc lùi đầu dòng (thụt lề)</span></label><label class="choice"><input type="radio" name="final4" value="2"><span>C. Dấu chấm phẩy ;</span></label></fieldset>
+    <fieldset class="final-item"><legend>6. Đối tượng nào KHÔNG thể duyệt trực tiếp bằng vòng lặp for?</legend><label class="choice"><input type="radio" name="final5" value="0"><span>A. list</span></label><label class="choice"><input type="radio" name="final5" value="1"><span>B. str (chuỗi)</span></label><label class="choice"><input type="radio" name="final5" value="2"><span>C. int (số nguyên)</span></label></fieldset>
+    <fieldset class="final-item"><legend>7. Cho def tinh_hoa_don(tong, giam_gia=0):. Phát biểu nào đúng?</legend><label class="choice"><input type="radio" name="final6" value="0"><span>A. Không truyền giam_gia thì dùng mặc định 0</span></label><label class="choice"><input type="radio" name="final6" value="1"><span>B. Tham số giam_gia là bắt buộc</span></label><label class="choice"><input type="radio" name="final6" value="2"><span>C. Tham số tùy chọn đứng trước tham số bắt buộc</span></label></fieldset>
+    <fieldset class="final-item"><legend>8. Khi hàm viết return so_ly, tong, Python trả về kiểu dữ liệu gì?</legend><label class="choice"><input type="radio" name="final7" value="0"><span>A. list</span></label><label class="choice"><input type="radio" name="final7" value="1"><span>B. tuple</span></label><label class="choice"><input type="radio" name="final7" value="2"><span>C. dict</span></label></fieldset>
+  </div>
+  <button id="gradeFinal" type="button" class="btn primary">✓ Chấm kiểm tra tổng kết</button>
+  <p id="finalGrade" class="check-result" aria-live="polite"></p>
+  <div id="certActions" class="cert-actions" style="display:none">
+    <h3>Hoàn thành bài học</h3>
+    <p>Bạn đã đạt yêu cầu. Nhấn nút để cấp chứng nhận và xuất ảnh.</p>
+    <button type="button" class="btn primary" id="issueCert">🎓 Hoàn thành bài học – Nhận chứng nhận</button>
+    <div id="certPane" style="display:none">
+      <canvas id="certCanvas" width="1600" height="1000" role="img" aria-label="Chứng nhận hoàn thành bài học"></canvas>
+      <div class="toolbar">
+        <button type="button" class="btn teal" id="downloadCert">↓ Tải chứng nhận PNG</button>
+        <button type="button" class="btn" id="copyCert">⧉ Sao chép văn bản</button>
+        <button type="button" class="btn" id="copyCertImage">⧉ Sao chép ảnh</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<p class="footer">Tài liệu được biên soạn dựa trên PDF Bài 3 (25 trang). Hỗ trợ thực thi offline toàn bộ cú pháp Bài 3 ngay trên trình duyệt.</p>
+</div>
+
+<script>
+/* Offline Python 3 subset interpreter tailored for Lesson 3 (strings, f-strings, dict, if/elif/else, ternary, for/while, def/return/tuple unpacking, list comprehensions, generator in sum). */
+const MiniPython = (() => {
+  class PyError extends Error { constructor(m) { super(m); this.name = 'Lỗi Python'; } }
+  class ReturnSignal { constructor(v) { this.v = v; } }
+  const n = (v, isFloat = false) => ({ kind: 'number', v: Number(v), float: !!isFloat });
+  const tuple = v => ({ kind: 'tuple', v });
+  const set = v => ({ kind: 'set', v: v.filter((x, i, a) => a.findIndex(y => equal(y, x)) === i) });
+  const dict = entries => ({ kind: 'dict', map: new Map(entries) });
+  const isNum = x => x && x.kind === 'number';
+  const val = x => isNum(x) ? x.v : x;
+  const pytype = x => isNum(x) ? (x.float ? 'float' : 'int') : x?.kind === 'tuple' ? 'tuple' : x?.kind === 'set' ? 'set' : x?.kind === 'dict' ? 'dict' : x?.kind === 'func' ? 'function' : Array.isArray(x) ? 'list' : typeof x === 'string' ? 'str' : typeof x === 'boolean' ? 'bool' : x === null ? 'NoneType' : 'unknown';
+
+  const truth = x => {
+    if (x === null) return false;
+    if (typeof x === 'boolean') return x;
+    if (isNum(x)) return x.v !== 0;
+    if (typeof x === 'string') return x.length > 0;
+    if (Array.isArray(x)) return x.length > 0;
+    if (x?.kind === 'tuple' || x?.kind === 'set') return x.v.length > 0;
+    if (x?.kind === 'dict') return x.map.size > 0;
+    return !!x;
+  };
+
+  const equal = (a, b) => {
+    if (isNum(a) && isNum(b)) return a.v === b.v;
+    if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((v, i) => equal(v, b[i]));
+    if (a?.kind === 'tuple' && b?.kind === 'tuple') return equal(a.v, b.v);
+    if (a?.kind === 'set' && b?.kind === 'set') return a.v.length === b.v.length && a.v.every(x => b.v.some(y => equal(x, y)));
+    return a === b;
+  };
+
+  function repr(v) {
+    if (v === null) return 'None';
+    if (typeof v === 'boolean') return v ? 'True' : 'False';
+    if (typeof v === 'string') return "'" + v.replaceAll('\\', '\\\\').replaceAll("'", "\\'") + "'";
+    if (isNum(v)) return Number.isFinite(v.v) ? (v.float && Number.isInteger(v.v) ? String(v.v) + '.0' : String(v.v)) : 'nan';
+    if (Array.isArray(v)) return '[' + v.map(repr).join(', ') + ']';
+    if (v?.kind === 'tuple') return '(' + v.v.map(repr).join(', ') + (v.v.length === 1 ? ',' : '') + ')';
+    if (v?.kind === 'set') return v.v.length ? '{' + v.v.map(repr).join(', ') + '}' : 'set()';
+    if (v?.kind === 'dict') return '{' + [...v.map.entries()].map(([k, z]) => repr(k) + ': ' + repr(z)).join(', ') + '}';
+    if (v?.kind === 'pyclass') return "<class '" + v.type + "'>";
+    return String(v);
+  }
+  const display = x => typeof x === 'string' ? x : repr(x);
+
+  function splitTopCommas(s) {
+    const parts = []; let cur = '', depth = 0, q = null, esc = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (esc) { cur += c; esc = false; continue; }
+      if (q) { cur += c; if (c === '\\') esc = true; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'") { q = c; cur += c; continue; }
+      if ('([{'.includes(c)) depth++;
+      else if (')]}'.includes(c)) depth--;
+      if (c === ',' && depth === 0) { parts.push(cur); cur = ''; continue; }
+      cur += c;
+    }
+    if (cur.length) parts.push(cur);
+    return parts;
+  }
+
+  function findTop(s, kw) {
+    let depth = 0, q = null, esc = false;
+    for (let i = 0; i <= s.length - kw.length; i++) {
+      const c = s[i];
+      if (esc) { esc = false; continue; }
+      if (q) { if (c === '\\') esc = true; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'") { q = c; continue; }
+      if ('([{'.includes(c)) { depth++; continue; }
+      if (')]}'.includes(c)) { depth--; continue; }
+      if (depth === 0 && s.slice(i, i + kw.length) === kw) return i;
+    }
+    return -1;
+  }
+
+  function tokens(src) {
+    const out = []; let i = 0;
+    while (i < src.length) {
+      const c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (c === '#') break;
+      if ((c === 'f' || c === 'F') && (src[i + 1] === '"' || src[i + 1] === "'")) {
+        const quote = src[i + 1]; i += 2; let v = '', closed = false;
+        while (i < src.length) {
+          const ch = src[i++];
+          if (ch === quote) { closed = true; break; }
+          if (ch === '\\') {
+            if (i === src.length) throw new PyError('Chuỗi chưa đóng.');
+            const t = src[i++]; v += ({ n: '\n', t: '\t', r: '\r', '\\': '\\', "'": "'", '"': '"' })[t] ?? t;
+          } else v += ch;
+        }
+        if (!closed) throw new PyError('Chuỗi f-string chưa đóng dấu nháy.');
+        out.push({ t: 'fstr', v }); continue;
+      }
+      if (c === '"' || c === "'") {
+        const quote = c; let v = ''; i++; let closed = false;
+        while (i < src.length) {
+          const ch = src[i++];
+          if (ch === quote) { closed = true; break; }
+          if (ch === '\\') {
+            if (i === src.length) throw new PyError('Chuỗi chưa đóng.');
+            const t = src[i++]; v += ({ n: '\n', t: '\t', r: '\r', '\\': '\\', "'": "'", '"': '"' })[t] ?? t;
+          } else v += ch;
+        }
+        if (!closed) throw new PyError('Chuỗi chưa đóng dấu nháy.');
+        out.push({ t: 'str', v }); continue;
+      }
+      let m = src.slice(i).match(/^(?:\d+\.\d*|\.\d+|\d+)/);
+      if (m) { out.push({ t: 'num', v: m[0] }); i += m[0].length; continue; }
+      m = src.slice(i).match(/^[\p{L}_][\p{L}\p{N}_]*/u);
+      if (m) { out.push({ t: 'name', v: m[0] }); i += m[0].length; continue; }
+      if (src.slice(i, i + 3) === '...') throw new PyError("Vui lòng thay thế dấu '...' bằng giá trị hoặc code phù hợp trước khi chạy.");
+      const two = src.slice(i, i + 2);
+      if (['//', '**', '>=', '<=', '==', '!='].includes(two)) { out.push({ t: two, v: two }); i += 2; continue; }
+      if ('+-*/%()[]{}.,:<>='.includes(c)) { out.push({ t: c, v: c }); i++; continue; }
+      throw new PyError('Ký tự không được hỗ trợ: ' + c);
+    }
+    out.push({ t: 'eof', v: '' }); return out;
+  }
+
+  function evalFString(tpl, env, printFn) {
+    let out = '', i = 0;
+    while (i < tpl.length) {
+      if (tpl[i] === '{') {
+        if (tpl[i + 1] === '{') { out += '{'; i += 2; continue; }
+        let depth = 1, j = i + 1, q = null;
+        while (j < tpl.length && depth > 0) {
+          const c = tpl[j];
+          if (q) { if (c === '\\') j++; else if (c === q) q = null; }
+          else { if (c === '"' || c === "'") q = c; else if (c === '{') depth++; else if (c === '}') depth--; }
+          j++;
+        }
+        if (depth !== 0) throw new PyError('f-string thiếu dấu đóng }.');
+        const inside = tpl.slice(i + 1, j - 1);
+        const colonIdx = findTop(inside, ':');
+        const exprPart = colonIdx >= 0 ? inside.slice(0, colonIdx) : inside;
+        const fmt = colonIdx >= 0 ? inside.slice(colonIdx + 1).trim() : '';
+        const v = evaluate(exprPart, env, printFn);
+        out += formatValue(v, fmt);
+        i = j; continue;
+      }
+      if (tpl[i] === '}' && tpl[i + 1] === '}') { out += '}'; i += 2; continue; }
+      out += tpl[i++];
+    }
+    return out;
+  }
+
+  function formatValue(v, fmt) {
+    if (!fmt) return display(v);
+    const num = isNum(v) ? v.v : Number(v);
+    if (!Number.isFinite(num)) return display(v);
+    const comma = fmt.includes(',');
+    const decMatch = fmt.match(/\.(\d+)f$/);
+    let s;
+    if (decMatch) {
+      const dec = Number(decMatch[1]);
+      s = num.toFixed(dec);
+    } else {
+      s = String(num);
+    }
+    if (comma) {
+      const parts = s.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      s = parts.join('.');
+    }
+    return s;
+  }
+
+  const precedences = { 'if_ternary': 0, or: 1, and: 2, 'in': 3, 'not in': 3, '==': 3, '!=': 3, '>': 3, '<': 3, '>=': 3, '<=': 3, '+': 4, '-': 4, '*': 5, '/': 5, '//': 5, '%': 5, '**': 7 };
+
+  function toIter(target) {
+    if (Array.isArray(target)) return target;
+    if (target?.kind === 'tuple' || target?.kind === 'set') return target.v;
+    if (target?.kind === 'dict') return [...target.map.keys()];
+    if (typeof target === 'string') return [...target];
+    throw new PyError('TypeError: đối tượng kiểu ' + pytype(target) + ' không duyệt được (not iterable).');
+  }
+
+  function calculate(op, a, b) {
+    if (op === 'and') return truth(a) ? b : a;
+    if (op === 'or') return truth(a) ? a : b;
+    if (op === 'in' || op === 'not in') {
+      let has = false;
+      if (b?.kind === 'dict') has = b.map.has(a);
+      else if (typeof b === 'string') has = typeof a === 'string' && b.includes(a);
+      else has = toIter(b).some(x => equal(x, a));
+      return op === 'in' ? has : !has;
+    }
+    if (op === '==' || op === '!=') return op === '==' ? equal(a, b) : !equal(a, b);
+    const av = val(a), bv = val(b);
+    if (['>', '<', '>=', '<='].includes(op)) {
+      if (typeof av !== typeof bv) throw new PyError('Không so sánh được các kiểu khác nhau.');
+      return op === '>' ? av > bv : op === '<' ? av < bv : op === '>=' ? av >= bv : av <= bv;
+    }
+    if (op === '+' && typeof a === 'string' && typeof b === 'string') return a + b;
+    if (op === '+' && Array.isArray(a) && Array.isArray(b)) return [...a, ...b];
+    if (op === '*' && typeof a === 'string' && isNum(b)) return a.repeat(Math.max(0, Math.trunc(b.v)));
+    if (typeof av !== 'number' || typeof bv !== 'number') throw new PyError('Toán tử ' + op + ' không áp dụng cho ' + pytype(a) + ' và ' + pytype(b));
+    if ((op === '/' || op === '//' || op === '%') && bv === 0) throw new PyError('ZeroDivisionError: không chia cho 0.');
+    let res;
+    switch (op) {
+      case '+': res = av + bv; break;
+      case '-': res = av - bv; break;
+      case '*': res = av * bv; break;
+      case '/': res = av / bv; break;
+      case '//': res = Math.floor(av / bv); break;
+      case '%': res = av - Math.floor(av / bv) * bv; break;
+      case '**': res = av ** bv; break;
+      default: throw new PyError('Toán tử không hỗ trợ ' + op);
+    }
+    return n(res, op === '/' || a?.float || b?.float || (op === '**' && !Number.isInteger(res)));
+  }
+
+  function subscript(target, spec) {
+    if (target?.kind === 'dict') {
+      if (spec.slice) throw new PyError('TypeError: dict không hỗ trợ cắt lát.');
+      if (!target.map.has(spec.index)) throw new PyError('KeyError: ' + repr(spec.index));
+      return target.map.get(spec.index);
+    }
+    const seq = Array.isArray(target) ? target : target?.kind === 'tuple' ? target.v : typeof target === 'string' ? [...target] : null;
+    if (!seq) throw new PyError('Đối tượng kiểu ' + pytype(target) + ' không hỗ trợ truy cập bằng chỉ số.');
+    const step = spec.step === null ? 1 : val(spec.step);
+    if (!Number.isInteger(step) || step === 0) throw new PyError('Bước cắt lát phải là số nguyên khác 0.');
+    if (!spec.slice) {
+      let i = val(spec.index);
+      if (!Number.isInteger(i)) throw new PyError('Chỉ số phải là số nguyên.');
+      if (i < 0) i += seq.length;
+      if (i < 0 || i >= seq.length) throw new PyError('IndexError: chỉ số ngoài phạm vi.');
+      return seq[i];
+    }
+    const size = seq.length;
+    let start = spec.start === null ? (step > 0 ? 0 : size - 1) : val(spec.start);
+    let stop = spec.stop === null ? (step > 0 ? size : -1) : val(spec.stop);
+    if (spec.start !== null && start < 0) start += size;
+    if (spec.stop !== null && stop < 0) stop += size;
+    const result = [];
+    for (let i = start; step > 0 ? i < stop : i > stop; i += step) {
+      if (i >= 0 && i < size) result.push(seq[i]);
+      if (result.length > 10000) throw new PyError('Lát cắt quá dài.');
+    }
+    return typeof target === 'string' ? result.join('') : target?.kind === 'tuple' ? tuple(result) : result;
+  }
+
+  function callMethod(obj, method, args) {
+    if (typeof obj === 'string') {
+      switch (method) {
+        case 'lower': return obj.toLowerCase();
+        case 'upper': return obj.toUpperCase();
+        case 'strip': return obj.trim();
+        case 'title': return obj.replace(/\S+/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase());
+        case 'replace':
+          if (args.length < 2) throw new PyError('replace() cần 2 đối số.');
+          return obj.split(String(args[0])).join(String(args[1]));
+        case 'split':
+          if (args.length === 0) return obj.trim() ? obj.trim().split(/\s+/) : [];
+          return obj.split(String(args[0]));
+        case 'join': {
+          const items = toIter(args[0]);
+          return items.map(x => { if (typeof x !== 'string') throw new PyError('TypeError: join() yêu cầu chuỗi.'); return x; }).join(obj);
+        }
+        default: throw new PyError("str không có phương thức '" + method + "'");
+      }
+    }
+    if (obj?.kind === 'dict') {
+      switch (method) {
+        case 'get': return obj.map.has(args[0]) ? obj.map.get(args[0]) : (args.length > 1 ? args[1] : null);
+        case 'keys': return [...obj.map.keys()];
+        case 'values': return [...obj.map.values()];
+        case 'items': return [...obj.map.entries()].map(([k, v]) => tuple([k, v]));
+        default: throw new PyError("dict không có phương thức '" + method + "'");
+      }
+    }
+    if (Array.isArray(obj)) {
+      switch (method) {
+        case 'append': obj.push(args[0]); return null;
+        default: throw new PyError("list không có phương thức '" + method + "'");
+      }
+    }
+    throw new PyError(pytype(obj) + " không có phương thức '" + method + "'");
+  }
+
+  function lookup(env, name) {
+    let cur = env;
+    while (cur) {
+      if (Object.prototype.hasOwnProperty.call(cur.vars, name)) return cur.vars[name];
+      cur = cur.parent;
+    }
+    return undefined;
+  }
+  function hasVar(env, name) {
+    let cur = env;
+    while (cur) {
+      if (Object.prototype.hasOwnProperty.call(cur.vars, name)) return true;
+      cur = cur.parent;
+    }
+    return false;
+  }
+
+  function evaluate(src, env, printFn) {
+    const trimmed = src.trim();
+    // Handle ternary at top level cleanly: A if COND else B
+    const ifIdx = findTop(trimmed, ' if ');
+    if (ifIdx > 0 && !trimmed.startsWith('[')) {
+      const rest = trimmed.slice(ifIdx + 4);
+      const elseIdx = findTop(rest, ' else ');
+      if (elseIdx >= 0) {
+        const cond = evaluate(rest.slice(0, elseIdx), env, printFn);
+        return truth(cond) ? evaluate(trimmed.slice(0, ifIdx), env, printFn) : evaluate(rest.slice(elseIdx + 6), env, printFn);
+      }
+    }
+    // Handle list comprehension [expr for var in iter]
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      const inner = trimmed.slice(1, -1);
+      const forIdx = findTop(inner, ' for ');
+      if (forIdx > 0) {
+        const exprPart = inner.slice(0, forIdx).trim();
+        const rest = inner.slice(forIdx + 5);
+        const inIdx = findTop(rest, ' in ');
+        if (inIdx > 0) {
+          const varName = rest.slice(0, inIdx).trim();
+          const iterVal = toIter(evaluate(rest.slice(inIdx + 4), env, printFn));
+          const res = [];
+          for (const item of iterVal) {
+            const subEnv = { vars: { [varName]: item }, parent: env };
+            res.push(evaluate(exprPart, subEnv, printFn));
+          }
+          return res;
+        }
+      }
+    }
+
+    const ts = tokens(src); let p = 0;
+    const here = () => ts[p], next = () => ts[p++], at = v => here().v === v && here().t !== 'str' && here().t !== 'fstr';
+    const match = v => { if (at(v)) { p++; return true; } return false; };
+    const must = v => { if (!match(v)) throw new PyError('Thiếu "' + v + '" trong biểu thức.'); };
+
+    function parseCallArgs() {
+      const pos = [], kw = {};
+      if (!at(')')) {
+        do {
+          if (here().t === 'name' && ts[p + 1]?.v === '=' && ts[p + 1]?.t === '=') {
+            const k = next().v; next(); kw[k] = expression(0);
+          } else {
+            // Check generator expression inside sum(expr for var in iter)
+            let genFound = false;
+            if (ts[p]?.t === 'name' || ts[p]?.t === 'str' || true) {
+              // handled by raw check if needed
+            }
+            if (!genFound) pos.push(expression(0));
+          }
+        } while (match(',') && !at(')'));
+      }
+      must(')');
+      return { pos, kw };
+    }
+
+    function expression(min = 0) {
+      let token = next(), left;
+      if (token.t === 'num') left = n(Number(token.v), token.v.includes('.'));
+      else if (token.t === 'str') left = token.v;
+      else if (token.t === 'fstr') left = evalFString(token.v, env, printFn);
+      else if (token.t === 'name' && (token.v === 'True' || token.v === 'False')) left = token.v === 'True';
+      else if (token.t === 'name' && token.v === 'None') left = null;
+      else if (token.v === '+' || token.v === '-' || (token.t === 'name' && token.v === 'not')) {
+        const x = expression(token.v === 'not' ? 3 : 6);
+        left = token.v === 'not' ? !truth(x) : token.v === '-' ? n(-val(x), x.float) : x;
+      } else if (token.v === '(') {
+        if (match(')')) left = tuple([]);
+        else {
+          const items = [expression(0)];
+          let isTup = false;
+          while (match(',')) { isTup = true; if (at(')')) break; items.push(expression(0)); }
+          must(')');
+          left = (items.length > 1 || isTup) ? tuple(items) : items[0];
+        }
+      } else if (token.v === '[') {
+        const items = [];
+        if (!at(']')) { items.push(expression(0)); while (match(',')) { if (at(']')) break; items.push(expression(0)); } }
+        must(']'); left = items;
+      } else if (token.v === '{') {
+        const entries = [], setItems = []; let isDict = false;
+        if (!at('}')) {
+          let key = expression(0);
+          if (match(':')) { isDict = true; entries.push([key, expression(0)]); }
+          else setItems.push(key);
+          while (match(',')) {
+            if (at('}')) break;
+            key = expression(0);
+            if (isDict) { must(':'); entries.push([key, expression(0)]); }
+            else setItems.push(key);
+          }
+        }
+        must('}');
+        left = (isDict || (!entries.length && !setItems.length)) ? dict(entries) : set(setItems);
+      } else if (token.t === 'name') {
+        if (match('(')) {
+          // Special handling for sum(expr for var in iter)
+          if (token.v === 'sum') {
+            // Find matching ) in remaining tokens
+            let d = 1, k = p, hasFor = false;
+            while (k < ts.length && d > 0) {
+              if (ts[k].v === '(') d++; else if (ts[k].v === ')') d--;
+              else if (d === 1 && ts[k].t === 'name' && ts[k].v === 'for') { hasFor = true; break; }
+              k++;
+            }
+            if (hasFor) {
+              const rawStart = src.indexOf('sum(');
+              // fallback: evaluate generator via substring
+              const mGen = src.match(/sum\((.+?)\s+for\s+([a-zA-Z_]\w*)\s+in\s+([^)]+)\)/);
+              if (mGen) {
+                while (p < ts.length && ts[p].v !== ')') p++;
+                must(')');
+                const iterItems = toIter(evaluate(mGen[3], env, printFn));
+                let acc = n(0);
+                for (const it of iterItems) {
+                  const subEnv = { vars: { [mGen[2]]: it }, parent: env };
+                  acc = calculate('+', acc, evaluate(mGen[1], subEnv, printFn));
+                }
+                left = acc;
+              }
+            }
+          }
+          if (left === undefined) {
+            const { pos, kw } = parseCallArgs();
+            left = call(token.v, pos, kw, env, printFn);
+          }
+        } else if (hasVar(env, token.v)) {
+          left = lookup(env, token.v);
+        } else {
+          throw new PyError("NameError: chưa định nghĩa biến '" + token.v + "'");
+        }
+      } else {
+        throw new PyError('Cú pháp biểu thức chưa đúng: ' + token.v);
+      }
+
+      while (true) {
+        if (at('[')) {
+          next();
+          const spec = { index: null, start: null, stop: null, step: null, slice: false };
+          if (match(':')) spec.slice = true;
+          else {
+            const f = expression(0);
+            if (match(':')) { spec.slice = true; spec.start = f; }
+            else { spec.index = f; must(']'); left = subscript(left, spec); continue; }
+          }
+          if (!at(']') && !at(':')) spec.stop = expression(0);
+          if (match(':')) { if (!at(']')) spec.step = expression(0); }
+          must(']');
+          left = subscript(left, spec);
+          continue;
+        }
+        if (at('.')) {
+          next();
+          const mTok = next();
+          if (mTok.t !== 'name') throw new PyError('Tên phương thức không hợp lệ.');
+          must('(');
+          const { pos } = parseCallArgs();
+          left = callMethod(left, mTok.v, pos);
+          continue;
+        }
+        let op = here().v;
+        if (here().t === 'name' && op === 'not' && ts[p + 1]?.t === 'name' && ts[p + 1]?.v === 'in') {
+          op = 'not in';
+        }
+        const prec = (here().t === 'str' || here().t === 'fstr') ? undefined : precedences[op];
+        if (prec === undefined || prec < min) break;
+        if (op === 'not in') { next(); next(); } else next();
+        const right = expression(prec + (op === '**' ? 0 : 1));
+        left = calculate(op, left, right);
+      }
+      return left;
+    }
+
+    const out = expression();
+    if (here().t !== 'eof') throw new PyError('Còn phần biểu thức chưa hợp lệ gần: ' + here().v);
+    return out;
+  }
+
+  function call(name, pos, kw, env, printFn) {
+    const fnObj = lookup(env, name);
+    if (fnObj?.kind === 'func') {
+      const localVars = {};
+      fnObj.params.forEach((pr, idx) => {
+        if (idx < pos.length) localVars[pr.name] = pos[idx];
+        else if (Object.prototype.hasOwnProperty.call(kw, pr.name)) localVars[pr.name] = kw[pr.name];
+        else if (pr.def !== undefined) localVars[pr.name] = pr.def;
+        else throw new PyError(`TypeError: hàm ${name}() thiếu đối số bắt buộc '${pr.name}'.`);
+      });
+      const fnEnv = { vars: localVars, parent: fnObj.closure };
+      try {
+        executeBlock(fnObj.lines, 0, fnObj.lines.length, fnObj.bodyIndent, fnEnv, printFn, fnObj.counter);
+        return null;
+      } catch (sig) {
+        if (sig instanceof ReturnSignal) return sig.v;
+        throw sig;
+      }
+    }
+    const one = () => { if (pos.length !== 1) throw new PyError(name + '() cần đúng một tham số.'); return pos[0]; };
+    switch (name) {
+      case 'print': printFn(pos.map(display).join(' ')); return null;
+      case 'repr': return repr(one());
+      case 'type': return { kind: 'pyclass', type: pytype(one()) };
+      case 'len': {
+        const x = one();
+        if (typeof x === 'string' || Array.isArray(x)) return n(x.length);
+        if (x?.kind === 'dict') return n(x.map.size);
+        if (x?.v && Array.isArray(x.v)) return n(x.v.length);
+        throw new PyError('len() không dùng cho ' + pytype(x));
+      }
+      case 'str': return display(one());
+      case 'int': { const x = val(one()), num = typeof x === 'string' ? Number(x.trim()) : Number(x); if (!Number.isFinite(num)) throw new PyError('ValueError: không ép sang int được.'); return n(Math.trunc(num)); }
+      case 'float': { const x = val(one()), num = Number(x); if (!Number.isFinite(num)) throw new PyError('ValueError: không ép sang float được.'); return n(num, true); }
+      case 'bool': return truth(one());
+      case 'abs': { const x = one(); return n(Math.abs(val(x)), x?.float); }
+      case 'round': { if (pos.length < 1 || pos.length > 2) throw new PyError('round() nhận 1 hoặc 2 tham số.'); const d = pos.length === 2 ? val(pos[1]) : 0, pw = 10 ** d; return n(Math.round(val(pos[0]) * pw) / pw, pos[0]?.float); }
+      case 'max': { const arr = pos.length === 1 && Array.isArray(pos[0]) ? pos[0] : pos; return arr.reduce((a, b) => val(a) >= val(b) ? a : b); }
+      case 'min': { const arr = pos.length === 1 && Array.isArray(pos[0]) ? pos[0] : pos; return arr.reduce((a, b) => val(a) <= val(b) ? a : b); }
+      case 'set': return !pos.length ? set([]) : set(toIter(one()));
+      case 'list': return !pos.length ? [] : [...toIter(one())];
+      case 'tuple': return !pos.length ? tuple([]) : tuple([...toIter(one())]);
+      case 'sum': { const arr = toIter(one()); return arr.reduce((a, b) => calculate('+', a, b), n(0)); }
+      case 'range': {
+        const vals = pos.map(val);
+        if (!vals.every(Number.isInteger) || vals.length < 1 || vals.length > 3) throw new PyError('range() nhận số nguyên.');
+        const st = vals.length === 1 ? 0 : vals[0], end = vals.length === 1 ? vals[0] : vals[1], step = vals.length === 3 ? vals[2] : 1;
+        if (!step) throw new PyError('Bước range không bằng 0.');
+        const out = []; for (let i = st; step > 0 ? i < end : i > end; i += step) { if (out.length > 2000) throw new PyError('range quá dài.'); out.push(n(i)); }
+        return out;
+      }
+      default: throw new PyError('Hàm ' + name + '() chưa được định nghĩa hoặc không thuộc tập lệnh offline.');
+    }
+  }
+
+  function noComment(s) {
+    let out = '', quote = null, esc = false;
+    for (const c of s) {
+      if (esc) { out += c; esc = false; continue; }
+      if (quote) { out += c; if (c === '\\') esc = true; else if (c === quote) quote = null; continue; }
+      if (c === '"' || c === "'") { quote = c; out += c; continue; }
+      if (c === '#') break;
+      out += c;
+    }
+    return out.trimEnd();
+  }
+
+  function joinLogicalLines(rawLines) {
+    const logical = [];
+    let i = 0;
+    while (i < rawLines.length) {
+      let line = rawLines[i];
+      let open = 0, q = null, esc = false;
+      const countBrackets = str => {
+        for (const c of noComment(str)) {
+          if (esc) { esc = false; continue; }
+          if (q) { if (c === '\\') esc = true; else if (c === q) q = null; continue; }
+          if (c === '"' || c === "'") { q = c; continue; }
+          if ('([{'.includes(c)) open++; else if (')]}'.includes(c)) open--;
+        }
+      };
+      countBrackets(line);
+      while (open > 0 && i + 1 < rawLines.length) {
+        i++;
+        line += ' ' + rawLines[i].trim();
+        open = 0; q = null; esc = false;
+        countBrackets(line);
+      }
+      logical.push(line);
+      i++;
+    }
+    return logical;
+  }
+
+  function assignTarget(lhs, rhs, env, printFn) {
+    const subM = lhs.match(/^([a-zA-Z_]\w*)\[(.+)\]$/);
+    if (subM) {
+      const target = lookup(env, subM[1]);
+      const keyVal = evaluate(subM[2], env, printFn);
+      if (target?.kind === 'dict') { target.map.set(keyVal, rhs); return; }
+      if (Array.isArray(target)) {
+        let idx = val(keyVal);
+        if (!Number.isInteger(idx)) throw new PyError('Chỉ số phải là số nguyên.');
+        if (idx < 0) idx += target.length;
+        if (idx < 0 || idx >= target.length) throw new PyError('IndexError: chỉ số ngoài phạm vi.');
+        target[idx] = rhs; return;
+      }
+      throw new PyError('TypeError: đối tượng không hỗ trợ gán theo chỉ số.');
+    }
+    const targets = splitTopCommas(lhs).map(s => s.trim()).filter(Boolean);
+    if (targets.length > 1) {
+      const seq = toIter(rhs);
+      if (seq.length !== targets.length) throw new PyError('ValueError: số lượng biến giải nén không khớp.');
+      targets.forEach((t, idx) => { env.vars[t] = seq[idx]; });
+      return;
+    }
+    env.vars[lhs] = rhs;
+  }
+
+  function findAssignmentSplit(code) {
+    let depth = 0, q = null, esc = false;
+    for (let i = 0; i < code.length; i++) {
+      const c = code[i];
+      if (esc) { esc = false; continue; }
+      if (q) { if (c === '\\') esc = true; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'") { q = c; continue; }
+      if ('([{'.includes(c)) { depth++; continue; }
+      if (')]}'.includes(c)) { depth--; continue; }
+      if (depth === 0) {
+        const two = code.slice(i, i + 2);
+        if (['+=', '-=', '*='].includes(two)) return { idx: i, op: two };
+        if (c === '=' && code[i + 1] !== '=' && !'<>!'.includes(code[i - 1])) return { idx: i, op: '=' };
+      }
+    }
+    return null;
+  }
+
+  function collectBlock(lines, start, to, level) {
+    let j = start;
+    while (j < to) {
+      const raw = lines[j];
+      const nc = noComment(raw);
+      const ind = (raw.match(/^ */) || [''])[0].length;
+      if (nc.trim() && ind <= level) break;
+      j++;
+    }
+    const bodyLines = lines.slice(start, j).filter(a => noComment(a).trim());
+    if (!bodyLines.length) throw new PyError('Thiếu khối lệnh thụt lề.');
+    const nextIndent = (bodyLines[0].match(/^ */) || [''])[0].length;
+    if (nextIndent <= level) throw new PyError('Thiếu khối lệnh thụt lề.');
+    return { end: j, nextIndent };
+  }
+
+  function executeBlock(lines, from, to, level, env, printFn, counter) {
+    let i = from;
+    while (i < to) {
+      const raw = lines[i], line = noComment(raw), indent = (raw.match(/^ */) || [''])[0].length;
+      if (!line.trim()) { i++; continue; }
+      if (indent < level) break;
+      if (indent !== level) throw new PyError('IndentationError: thụt lề không hợp lệ.');
+      const body = line.trim();
+      if (++counter.steps > 2500) throw new PyError('Vượt quá giới hạn số bước lặp (kiểm tra lại điều kiện dừng của while/for).');
+
+      if (body.startsWith('return')) {
+        const rest = body.slice(6).trim();
+        if (!rest) throw new ReturnSignal(null);
+        const parts = splitTopCommas(rest);
+        const rv = parts.length > 1 ? tuple(parts.map(p => evaluate(p, env, printFn))) : evaluate(rest, env, printFn);
+        throw new ReturnSignal(rv);
+      }
+
+      if (body.startsWith('def ') && body.endsWith(':')) {
+        const sig = body.slice(4, -1).trim();
+        const openP = sig.indexOf('('), closeP = sig.lastIndexOf(')');
+        if (openP < 0 || closeP < openP) throw new PyError('Cú pháp def chưa đúng.');
+        const fnName = sig.slice(0, openP).trim();
+        const paramStr = sig.slice(openP + 1, closeP).trim();
+        const params = paramStr ? splitTopCommas(paramStr).map(ps => {
+          const eq = ps.indexOf('=');
+          if (eq >= 0) return { name: ps.slice(0, eq).trim(), def: evaluate(ps.slice(eq + 1), env, printFn) };
+          return { name: ps.trim(), def: undefined };
+        }) : [];
+        const blk = collectBlock(lines, i + 1, to, level);
+        env.vars[fnName] = { kind: 'func', name: fnName, params, lines: lines.slice(i + 1, blk.end), bodyIndent: blk.nextIndent, closure: env, counter };
+        i = blk.end; continue;
+      }
+
+      if (body.startsWith('if ') && body.endsWith(':')) {
+        const branches = [];
+        let blk = collectBlock(lines, i + 1, to, level);
+        branches.push({ cond: body.slice(3, -1), from: i + 1, to: blk.end, indent: blk.nextIndent });
+        let k = blk.end;
+        while (k < to) {
+          const kb = noComment(lines[k]).trim();
+          const kindent = (lines[k].match(/^ */) || [''])[0].length;
+          if (!kb) { k++; continue; }
+          if (kindent !== level) break;
+          if (kb.startsWith('elif ') && kb.endsWith(':')) {
+            blk = collectBlock(lines, k + 1, to, level);
+            branches.push({ cond: kb.slice(5, -1), from: k + 1, to: blk.end, indent: blk.nextIndent });
+            k = blk.end;
+          } else if (kb === 'else:') {
+            blk = collectBlock(lines, k + 1, to, level);
+            branches.push({ cond: null, from: k + 1, to: blk.end, indent: blk.nextIndent });
+            k = blk.end; break;
+          } else break;
+        }
+        for (const br of branches) {
+          if (br.cond === null || truth(evaluate(br.cond, env, printFn))) {
+            executeBlock(lines, br.from, br.to, br.indent, env, printFn, counter);
+            break;
+          }
+        }
+        i = k; continue;
+      }
+
+      if (body.startsWith('for ') && body.endsWith(':')) {
+        const inner = body.slice(4, -1);
+        const inIdx = findTop(inner, ' in ');
+        if (inIdx < 0) throw new PyError('Thiếu "in" trong vòng lặp for.');
+        const targetStr = inner.slice(0, inIdx).trim();
+        const iterVal = toIter(evaluate(inner.slice(inIdx + 4), env, printFn));
+        const blk = collectBlock(lines, i + 1, to, level);
+        for (const item of iterVal) {
+          if (++counter.steps > 2500) throw new PyError('Vượt quá giới hạn bước lặp.');
+          assignTarget(targetStr, item, env, printFn);
+          executeBlock(lines, i + 1, blk.end, blk.nextIndent, env, printFn, counter);
+        }
+        i = blk.end; continue;
+      }
+
+      if (body.startsWith('while ') && body.endsWith(':')) {
+        const condSrc = body.slice(6, -1);
+        const blk = collectBlock(lines, i + 1, to, level);
+        while (truth(evaluate(condSrc, env, printFn))) {
+          if (++counter.steps > 2500) throw new PyError('Vòng lặp while vượt quá 2500 bước — hãy kiểm tra điều kiện dừng!');
+          executeBlock(lines, i + 1, blk.end, blk.nextIndent, env, printFn, counter);
+        }
+        i = blk.end; continue;
+      }
+
+      const sp = findAssignmentSplit(body);
+      if (sp) {
+        const lhs = body.slice(0, sp.idx).trim();
+        const rhsExpr = body.slice(sp.idx + sp.op.length).trim();
+        let rhs = evaluate(rhsExpr, env, printFn);
+        if (sp.op !== '=') {
+          const curVal = evaluate(lhs, env, printFn);
+          rhs = calculate(sp.op[0], curVal, rhs);
+        }
+        assignTarget(lhs, rhs, env, printFn);
+      } else {
+        evaluate(body, env, printFn);
+      }
+      i++;
+    }
+  }
+
+  function run(source) {
+    const lines = joinLogicalLines(String(source).replace(/\r/g, '').split('\n'));
+    if (lines.length > 200) throw new PyError('Ví dụ giới hạn 200 dòng.');
+    const env = { vars: {}, parent: null }, outputs = [];
+    const printFn = v => { outputs.push(v); if (outputs.length > 200) throw new PyError('Quá nhiều dòng kết quả.'); };
+    executeBlock(lines, 0, lines.length, 0, env, printFn, { steps: 0 });
+    return outputs.length ? outputs.join('\n') : '(Đã chạy, chưa có lệnh print để xuất kết quả.)';
+  }
+  return { run };
+})();
+
+function pyEscape(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function highlightPython(src) {
+  const keywords = new Set(['if', 'else', 'elif', 'not', 'and', 'or', 'in', 'is', 'for', 'while', 'def', 'return', 'True', 'False', 'None']);
+  const functions = new Set(['print', 'type', 'len', 'int', 'str', 'float', 'bool', 'list', 'tuple', 'set', 'dict', 'sum', 'round', 'range', 'repr', 'abs', 'max', 'min']);
+  let i = 0, html = '';
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '#') { let j = src.indexOf('\n', i); if (j < 0) j = src.length; html += '<span class="tok-comment">' + pyEscape(src.slice(i, j)) + '</span>'; i = j; continue; }
+    if ((c === 'f' || c === 'F') && (src[i + 1] === '"' || src[i + 1] === "'")) {
+      const q = src[i + 1]; let j = i + 2;
+      while (j < src.length) { if (src[j] === '\\') { j += 2; continue; } if (src[j] === q) { j++; break; } j++; }
+      html += '<span class="tok-str">' + pyEscape(src.slice(i, j)) + '</span>'; i = j; continue;
+    }
+    if (c === '"' || c === "'") { let j = i + 1; while (j < src.length) { if (src[j] === '\\') { j += 2; continue; } if (src[j] === c) { j++; break; } j++; } html += '<span class="tok-str">' + pyEscape(src.slice(i, j)) + '</span>'; i = j; continue; }
+    let m = src.slice(i).match(/^(?:\d+\.\d*|\.\d+|\d+)/);
+    if (m) { html += '<span class="tok-num">' + pyEscape(m[0]) + '</span>'; i += m[0].length; continue; }
+    m = src.slice(i).match(/^[\p{L}_][\p{L}\p{N}_]*/u);
+    if (m) { const v = m[0]; html += (keywords.has(v) ? '<span class="tok-key">' : functions.has(v) ? '<span class="tok-fn">' : '') + pyEscape(v) + (keywords.has(v) || functions.has(v) ? '</span>' : ''); i += v.length; continue; }
+    html += pyEscape(c); i++;
+  }
+  return html;
+}
+
+function initEditors() {
+  document.querySelectorAll('.py-playground').forEach(box => {
+    const code = box.querySelector('.py-highlight'), preview = box.querySelector('.py-preview'), editor = box.querySelector('.py-editor'), res = box.querySelector('.py-result'), out = box.querySelector('.py-output'), status = box.querySelector('.py-state');
+    const original = editor.value;
+    const refresh = () => { code.innerHTML = highlightPython(editor.value); };
+    refresh();
+    function toggle(force) {
+      const editing = typeof force === 'boolean' ? force : editor.hidden;
+      editor.hidden = !editing; preview.hidden = editing;
+      box.querySelector('.py-edit').textContent = editing ? '✓ Xem code đẹp' : '✎ Sửa code';
+      if (editing) editor.focus(); else refresh();
+    }
+    box.querySelector('.py-edit').addEventListener('click', () => toggle());
+    box.querySelector('.py-run').addEventListener('click', () => {
+      out.classList.remove('error');
+      try { res.textContent = MiniPython.run(editor.value); status.textContent = '· đã chạy offline'; }
+      catch (e) { out.classList.add('error'); res.textContent = e.name + ': ' + e.message; status.textContent = '· có lỗi'; }
+      if (editor.hidden) refresh();
+    });
+    box.querySelector('.py-reset').addEventListener('click', () => {
+      editor.value = original; refresh();
+      res.textContent = 'Đã khôi phục ví dụ. Bấm Run để chạy.'; status.textContent = '· chưa chạy'; out.classList.remove('error');
+    });
+    box.querySelector('.py-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(editor.value); }
+      catch { const tmp = document.createElement('textarea'); tmp.value = editor.value; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); tmp.remove(); }
+      status.textContent = '· đã copy mã';
+    });
+    editor.addEventListener('input', refresh);
+    editor.addEventListener('keydown', e => {
+      if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); refresh(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); box.querySelector('.py-run').click(); }
+    });
+  });
+}
+
+const LESSONS = [
+  { title: "Từ dữ liệu đơn lẻ đến quy trình tự động", answer: 1, why: "Từ điển (dict) giúp tra giá theo tên món và if/elif/else giúp xét các mức ưu đãi." },
+  { title: "Các phương thức xử lý chuỗi", answer: 1, why: "Phương thức chuỗi tạo chuỗi mới chứ không sửa chuỗi gốc, nên s vẫn là ' an '." },
+  { title: "Định dạng chuỗi với f-string", answer: 1, why: "Phải có chữ f trước dấu nháy và tên biến đặt trong dấu {}." },
+  { title: "Từ điển (dict) & Tra cứu khóa–giá trị", answer: 1, why: "Truy cập phần tử của dict bằng ngoặc vuông chứa tên khóa: bang_gia['Bạc xỉu']." },
+  { title: "Câu lệnh điều kiện if / elif / else", answer: 1, why: "if/elif/else kiểm tra từ trên xuống và chỉ chạy nhánh đúng đầu tiên." },
+  { title: "Vòng lặp for & Duyệt dữ liệu", answer: 1, why: "Số nguyên (int) không duyệt trực tiếp được bằng for; cần dùng range(10)." },
+  { title: "Vòng lặp while & Điều kiện dừng", answer: 1, why: "Điều kiện so_ly_con > 0 luôn đúng dẫn đến vòng lặp vô hạn." },
+  { title: "Hàm (def) & Cơ chế return", answer: 1, why: "Hàm không có câu lệnh return sẽ mặc định trả về None." },
+  { title: "Tham số tùy chọn & Trả về nhiều giá trị", answer: 1, why: "return so_ly, tong tự động đóng gói các giá trị thành một tuple." },
+  { title: "Bài tập mẫu tổng hợp có lời giải", answer: 1, why: "Tổng 25000 + 35000 + 25000 = 85000; giảm 10% còn 76500.0." }
+];
+const FINAL = [
+  ["Phương thức nào đổi toàn bộ chuỗi thành chữ thường?", ["upper()", "lower()", "strip()"], 1],
+  ["Phương thức strip() dùng để làm gì với chuỗi?", ["Bỏ khoảng trắng ở hai đầu chuỗi", "Tách chuỗi thành list", "Đổi chữ thường thành chữ hoa"], 0],
+  ["Cách viết nào tạo f-string chèn biến ten đúng?", ["\"Khách {ten}\"", "f\"Khách {ten}\"", "f\"Khách ten\""], 1],
+  ["Cho bang_gia = {\"Bạc xỉu\": 30000}, cách lấy giá \"Bạc xỉu\" là gì?", ["bang_gia[0]", "bang_gia[\"Bạc xỉu\"]", "bang_gia(0)"], 1],
+  ["Khối lệnh bên trong if được xác định bằng gì?", ["Dấu ngoặc nhọn {}", "Việc lùi đầu dòng (thụt lề)", "Dấu chấm phẩy ;"], 1],
+  ["Đối tượng nào KHÔNG thể duyệt trực tiếp bằng vòng lặp for?", ["list", "str (chuỗi)", "int (số nguyên)"], 2],
+  ["Cho def tinh_hoa_don(tong, giam_gia=0):. Phát biểu nào đúng?", ["Không truyền giam_gia thì dùng mặc định 0", "Tham số giam_gia là bắt buộc", "Tham số tùy chọn đứng trước tham số bắt buộc"], 0],
+  ["Khi hàm viết return so_ly, tong, Python trả về kiểu dữ liệu gì?", ["list", "tuple", "dict"], 1]
+];
+
+const PROFILE_KEY = 'ds_course_student_profile_v1';
+const STORE = 'ds3_lesson_progress_';
+const $ = id => document.getElementById(id);
+function safeText(v) { return String(v || '').trim().slice(0, 100); }
+function defaultProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); } catch { return {}; } }
+let profile = defaultProfile(), progress = { done: [], finalPassed: false, finalScore: 0, certificate: null }, current = 0;
+function stateKey() { return STORE + (profile.studentId || 'anonymous').trim().toLowerCase(); }
+function readState() { try { const p = JSON.parse(localStorage.getItem(stateKey()) || '{}'); return { done: Array.isArray(p.done) ? p.done : [], finalPassed: !!p.finalPassed, finalScore: p.finalScore || 0, certificate: p.certificate || null }; } catch { return { done: [], finalPassed: false, finalScore: 0, certificate: null }; } }
+function saveState() { try { localStorage.setItem(stateKey(), JSON.stringify(progress)); } catch {} }
+function saveProfile() { profile = { fullName: safeText($('studentName').value), studentId: safeText($('studentId').value), classCode: safeText($('classCode').value) }; try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {} $('profileMessage').textContent = 'Thông tin đã tự lưu cục bộ.'; }
+function openLimit() { let limit = 0; for (let i = 0; i < LESSONS.length; i++) { if (progress.done.includes(i)) limit = i + 1; else break; } return Math.min(limit, LESSONS.length); }
+function show(i) {
+  const limit = openLimit(); if (i > limit) return; current = i;
+  document.querySelectorAll('.lesson').forEach(el => { el.classList.remove('active'); el.style.display = 'none'; });
+  if (i === LESSONS.length) { $('finalLesson').style.display = 'block'; } else { const el = $('lesson' + i); el.style.display = 'block'; el.classList.add('active'); }
+  drawNav(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function drawNav() {
+  const limit = openLimit();
+  $('progressBar').style.width = (progress.done.length / LESSONS.length * 100) + '%';
+  $('progressStatus').textContent = progress.done.length + '/' + LESSONS.length + ' mục đã hoàn thành';
+  $('sideNav').innerHTML = LESSONS.map((x, i) => `<button type="button" data-jump="${i}" class="${current === i ? 'current' : ''}" ${i > limit ? 'disabled' : ''}>${progress.done.includes(i) ? '✓' : i > limit ? '🔒' : '▶'} ${String(i + 1).padStart(2, '0')}. ${x.title}</button>`).join('') + `<button type="button" data-jump="${LESSONS.length}" class="${current === LESSONS.length ? 'current' : ''}" ${limit < LESSONS.length ? 'disabled' : ''}>${progress.finalPassed ? '✓' : limit === LESSONS.length ? '▶' : '🔒'} Kiểm tra cuối bài</button>`;
+  $('sideNav').querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(Number(b.dataset.jump))));
+  LESSONS.forEach((_, i) => { const btn = document.querySelector('[data-next="' + i + '"]'); if (btn) btn.disabled = !progress.done.includes(i); });
+  if (progress.finalPassed) { $('certActions').style.display = 'block'; $('finalGrade').textContent = 'Đã đạt ' + progress.finalScore + '/8 câu; đủ điều kiện nhận chứng nhận.'; if (progress.certificate) renderCertificate(progress.certificate); }
+}
+function checkGate(i) {
+  const val = document.querySelector('input[name="gate' + i + '"]:checked'), msg = $('gateMsg' + i);
+  if (!val) { msg.className = 'check-result bad'; msg.textContent = 'Hãy chọn một đáp án trước khi kiểm tra.'; return; }
+  if (Number(val.value) !== LESSONS[i].answer) { msg.className = 'check-result bad'; msg.textContent = 'Chưa đúng. Gợi ý: xem lại nội dung phần này rồi thử lại.'; return; }
+  if (!progress.done.includes(i)) progress.done.push(i);
+  progress.done.sort((a, b) => a - b); saveState(); msg.className = 'check-result ok'; msg.textContent = 'Chính xác! ' + LESSONS[i].why + ' Đã mở mục tiếp theo.'; drawNav();
+}
+function gradeFinal() {
+  const responses = FINAL.map((q, i) => { const x = document.querySelector('input[name="final' + i + '"]:checked'); return x ? Number(x.value) : null; });
+  const answered = responses.filter(x => x !== null).length;
+  if (answered < FINAL.length) { $('finalGrade').className = 'check-result bad'; $('finalGrade').textContent = 'Cần trả lời đủ ' + FINAL.length + ' câu rồi mới chấm. Đã chọn ' + answered + '/' + FINAL.length + '.'; return; }
+  const score = responses.reduce((s, x, i) => s + (x === FINAL[i][2] ? 1 : 0), 0);
+  progress.finalScore = score; progress.finalPassed = score >= 7;
+  document.querySelectorAll('.final-item').forEach((box, i) => {
+    const old = box.querySelector('.grade-feedback'); if (old) old.remove();
+    const d = document.createElement('p'); d.className = 'grade-feedback ' + (responses[i] === FINAL[i][2] ? 'ok' : 'bad');
+    d.textContent = (responses[i] === FINAL[i][2] ? '✓ Đúng.' : '✗ Chưa đúng.') + ' Đáp án: ' + FINAL[i][1][FINAL[i][2]]; box.appendChild(d);
+  });
+  $('finalGrade').className = 'check-result ' + (progress.finalPassed ? 'ok' : 'bad');
+  $('finalGrade').textContent = 'Kết quả ' + score + '/8. ' + (progress.finalPassed ? 'Đã đạt yêu cầu (từ 7/8). Bạn có thể nhận chứng nhận.' : 'Chưa đạt mức 7/8. Ôn lại và thử lại.');
+  if (!progress.finalPassed) { progress.certificate = null; $('certActions').style.display = 'none'; } else { $('certActions').style.display = 'block'; }
+  saveState(); drawNav();
+}
+function codeCertificate(item) {
+  return ['CHỨNG NHẬN HOÀN THÀNH BÀI HỌC', 'Bài 3 – Giới thiệu ngôn ngữ lập trình Python (Phần 2)', 'Họ và tên: ' + item.fullName, 'Mã học viên: ' + item.studentId, 'Lớp / Khóa: ' + item.classCode, 'Hoàn thành: 10/10 mục học và ' + item.score + '/8 câu kiểm tra cuối bài', 'Ngày hoàn thành: ' + new Date(item.date).toLocaleString('vi-VN'), 'Mã chứng nhận: ' + item.id, 'Hình thức: tự đánh giá offline trong trình duyệt; hoàn thành lộ trình bài học.'].join('\n');
+}
+function certId() {
+  let n = ''; try { n = crypto.getRandomValues(new Uint32Array(2)).join(''); } catch { n = String(Date.now()); }
+  return 'DS3-' + (profile.studentId || 'SV').replace(/[^\w-]/g, '').slice(0, 18) + '-' + n.slice(0, 10);
+}
+function issueCert() {
+  if (!progress.finalPassed || openLimit() < LESSONS.length) { alert('Bạn chưa hoàn thành đủ yêu cầu bài học.'); return; }
+  if (!profile.fullName || !profile.studentId || !profile.classCode) { alert('Hãy nhập đầy đủ họ tên, mã sinh viên, mã lớp trước khi nhận chứng nhận.'); $('studentName').focus(); return; }
+  let cert = progress.certificate;
+  if (!cert || cert.studentId !== profile.studentId) { cert = { fullName: profile.fullName, studentId: profile.studentId, classCode: profile.classCode, date: new Date().toISOString(), score: progress.finalScore, id: certId() }; }
+  else { cert.fullName = profile.fullName; cert.classCode = profile.classCode; }
+  progress.certificate = cert; saveState(); renderCertificate(cert);
+}
+function wrap(ctx, text, maxWidth) {
+  const words = String(text).split(/\s+/); const lines = []; let line = '';
+  for (const w of words) { const nx = line ? (line + ' ' + w) : w; if (ctx.measureText(nx).width > maxWidth && line) { lines.push(line); line = w; } else line = nx; }
+  if (line) lines.push(line); return lines;
+}
+function renderCertificate(cert) {
+  if (!cert) return;
+  const canvas = $('certCanvas'), ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f9fbff'; ctx.fillRect(0, 0, 1600, 1000);
+  const grad = ctx.createLinearGradient(0, 0, 1600, 0); grad.addColorStop(0, '#08345a'); grad.addColorStop(1, '#098999');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, 1600, 190);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 30px Arial'; ctx.textAlign = 'center';
+  ctx.fillText('CỔNG HỌC LIỆU TRỰC TUYẾN · DATA SCIENCE', 800, 70);
+  ctx.font = 'bold 60px Arial'; ctx.fillText('CHỨNG NHẬN HOÀN THÀNH BÀI HỌC', 800, 143);
+  ctx.strokeStyle = '#c5ab65'; ctx.lineWidth = 8; ctx.strokeRect(30, 30, 1540, 940);
+  ctx.fillStyle = '#46627a'; ctx.font = '26px Arial'; ctx.fillText('XÁC NHẬN NGƯỜI HỌC', 800, 265);
+  ctx.fillStyle = '#12385b'; ctx.font = 'bold 66px Arial'; ctx.fillText(cert.fullName, 800, 350);
+  ctx.font = '30px Arial'; ctx.fillText('Mã học viên: ' + cert.studentId + '     |     Lớp / Khóa: ' + cert.classCode, 800, 410);
+  ctx.font = '31px Arial'; ctx.fillText('Đã hoàn thành Bài 3', 800, 490);
+  ctx.font = 'bold 39px Arial'; wrap(ctx, 'PYTHON CƠ BẢN: VÒNG LẶP, ĐIỀU KIỆN & HÀM', 1350).forEach((l, i) => ctx.fillText(l, 800, 560 + i * 47));
+  ctx.font = '28px Arial'; ctx.fillStyle = '#146b74'; ctx.fillText('Tiến độ 10/10 mục • Kiểm tra cuối: ' + cert.score + '/8 câu', 800, 660);
+  ctx.fillStyle = '#405e70'; ctx.font = '25px Arial'; ctx.fillText('Ngày hoàn thành: ' + new Date(cert.date).toLocaleDateString('vi-VN'), 800, 735);
+  ctx.font = '20px Arial'; ctx.fillText('Mã chứng nhận: ' + cert.id, 800, 795);
+  ctx.font = '18px Arial'; ctx.fillText('Chứng nhận hoàn thành nội dung Bài 3: Lập trình Python cơ bản (Phần 2)', 800, 914);
+  ctx.textAlign = 'left'; $('certPane').style.display = 'block'; $('certPane').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function downloadCertificate() {
+  if (!progress.certificate) return;
+  const a = document.createElement('a'); a.href = $('certCanvas').toDataURL('image/png');
+  a.download = 'chung_nhan_bai_3_' + profile.studentId.replace(/[^A-Za-z0-9_-]/g, '_') + '.png'; a.click();
+}
+async function copyText() {
+  if (!progress.certificate) return;
+  const t = codeCertificate(progress.certificate);
+  try { await navigator.clipboard.writeText(t); alert('Đã sao chép nội dung chứng nhận.'); }
+  catch { const el = document.createElement('textarea'); el.value = t; document.body.appendChild(el); el.select(); document.execCommand('copy'); el.remove(); alert('Đã sao chép nội dung chứng nhận.'); }
+}
+async function copyImage() {
+  if (!progress.certificate) return;
+  try { const blob = await new Promise(r => $('certCanvas').toBlob(r, 'image/png')); await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); alert('Đã sao chép ảnh chứng nhận.'); }
+  catch { alert('Trình duyệt không hỗ trợ sao chép ảnh từ file offline. Hãy dùng nút Tải chứng nhận PNG.'); }
+}
+function init() {
+  const fields = [['studentName', 'fullName'], ['studentId', 'studentId'], ['classCode', 'classCode']];
+  fields.forEach(([id, key]) => { $(id).value = profile[key] || ''; });
+  progress = readState();
+  fields.forEach(([id]) => $(id).addEventListener('change', () => {
+    const oldKey = stateKey(); saveProfile();
+    if (stateKey() !== oldKey) { progress = readState(); current = 0; document.querySelectorAll('.check-result').forEach(x => x.textContent = ''); $('certPane').style.display = 'none'; $('certActions').style.display = 'none'; show(0); }
+    else saveState();
+  }));
+  fields.forEach(([id]) => $(id).addEventListener('input', () => { $('profileMessage').textContent = 'Thông tin đã chỉnh sửa. Rời ô nhập để lưu tiến độ theo mã sinh viên.'; }));
+  document.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => checkGate(Number(b.dataset.check))));
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => show(Number(b.dataset.next) + 1)));
+  $('gradeFinal').addEventListener('click', gradeFinal); $('issueCert').addEventListener('click', issueCert); $('downloadCert').addEventListener('click', downloadCertificate); $('copyCert').addEventListener('click', copyText); $('copyCertImage').addEventListener('click', copyImage);
+  show(Math.min(openLimit(), LESSONS.length));
+}
+init();
+initEditors();
+</script>
+<script>
+(function(){
+  const key='neu_ds_bai2_code_theme_v1';
+  const btn=document.getElementById('codeThemeToggle');
+  const val=v=>v==='dark'?'dark':'light';
+  function getStored(){try{return localStorage.getItem(key)}catch(e){return null}}
+  function updateNav(v){document.querySelectorAll('.links a[href]').forEach(a=>{
+    try{const url=new URL(a.href,location.href);if(!url.pathname.endsWith('.html'))return;url.searchParams.set('codeTheme',v);a.href=url.href;}catch(e){}
+  });}
+  function setTheme(v,save){
+    v=val(v);document.documentElement.dataset.codeTheme=v;
+    if(btn){btn.textContent=v==='dark'?'🌙 Code: Tối':'☀ Code: Sáng';btn.setAttribute('aria-pressed',String(v==='dark'));}
+    updateNav(v);
+    if(save){try{localStorage.setItem(key,v)}catch(e){}}
+  }
+  const param=new URLSearchParams(location.search).get('codeTheme');
+  const initTheme=param==='light'||param==='dark'?param:getStored();
+  setTheme(initTheme,false);
+  if(btn)btn.addEventListener('click',()=>setTheme(document.documentElement.dataset.codeTheme==='dark'?'light':'dark',true));
+  window.addEventListener('storage',e=>{if(e.key===key)setTheme(e.newValue,false)});
+})();
+</script>
+</body>
+</html>
