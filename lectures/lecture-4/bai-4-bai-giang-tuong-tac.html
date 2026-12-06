@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="vi" data-code-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 4 – Bài giảng Pandas tương tác | NeuTech Coffee</title>
+<style>
+:root{--navy:#12365b;--navy2:#0c5074;--teal:#087f86;--teal-light:#e6f5f4;--orange:#eb8b39;--bg:#f3f6fa;--surface:#fff;--line:#dbe4ee;--text:#182d43;--muted:#64768b;--green:#127b54;--red:#b83e55;--shadow:0 8px 28px #17395611;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}h1,h2,h3{line-height:1.25;letter-spacing:-.025em}h1{font-size:clamp(2rem,4vw,3.1rem);margin:.3em 0}h2{font-size:clamp(1.4rem,2.4vw,2.05rem)}p{margin:0 0 14px}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #efad58;outline-offset:2px}button:disabled{opacity:.48;cursor:not-allowed}.muted{color:var(--muted)}.small{font-size:.85rem}
+.top{position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.topin{max-width:1250px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 22px}.logo{font-weight:850;color:var(--navy);text-decoration:none;white-space:nowrap}.dot{color:var(--teal)}.links{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}.links a{text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;font-size:.84rem}.links a[aria-current]{background:var(--navy);color:white}
+.container{max-width:1250px;margin:auto;padding:26px 22px 80px}.hero{background:linear-gradient(125deg,#12385f,#086c80);color:white;padding:clamp(26px,5vw,56px);border-radius:24px;box-shadow:0 18px 40px #12385f20}.hero p{max-width:770px;color:#e1eff9}.badge{display:inline-block;border-radius:10px;background:#ffffff24;padding:5px 11px;font-size:.77rem;font-weight:800;letter-spacing:.04em}.metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.metrics span{border-radius:999px;background:#ffffff1c;border:1px solid #ffffff30;padding:6px 14px;font-size:.87rem}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;margin-top:23px;align-items:start}.side{position:sticky;top:80px;background:white;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);padding:16px;max-height:calc(100vh - 96px);overflow:auto}.side h3{font-size:1.05rem;margin:5px 2px 12px}.side button{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;font-size:.87rem;color:#294962;background:transparent;margin:2px 0}.side button.current{background:var(--navy);color:white;font-weight:800}.side button:disabled{color:#899baa;opacity:1;background:#f6f8fb}.progress{width:100%;height:10px;overflow:hidden;border-radius:20px;background:#e5ecf1}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#12a2ac,#2ac899);transition:width .24s}
+.card{background:white;padding:clamp(19px,2.8vw,33px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:18px}.lead{color:var(--muted);font-size:1.07rem}.tag{display:inline-block;font-weight:850;color:#0c7380;background:#e6f5f5;border-radius:8px;padding:4px 11px;font-size:.74rem;letter-spacing:.06em}.pill{font-size:.79rem;padding:5px 10px;border:1px solid var(--line);border-radius:30px;color:#56718d}.stephead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.lesson{display:none}.lesson.active{display:block}.lesson-body p{margin:13px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:19px 0}.mini{border:1px solid var(--line);background:#f7fafc;border-radius:14px;padding:16px}.mini h3{color:#116f82;margin:0 0 7px;font-size:1rem}.mini p{margin:0}.note{background:#eff7fa;border-left:4px solid var(--teal);padding:14px 16px;border-radius:9px;margin:18px 0}
+.checkpoint{background:#f7fafa;border:1px solid #d3e5e9;border-radius:15px;margin-top:27px;padding:19px}.checkpoint h3{margin:0 0 9px}.choices{display:grid;gap:9px;margin:14px 0}.choice{display:flex;align-items:flex-start;gap:8px;cursor:pointer;border:1px solid #dae5ec;border-radius:11px;padding:10px 13px;background:#fff}.choice:hover{border-color:var(--teal)}.choice input{margin-top:6px;accent-color:var(--teal)}.choice span{flex:1}.btn{border:1px solid #c8d7e1;border-radius:11px;background:white;padding:10px 18px;font-weight:800;color:#184263}.btn.primary{color:white;background:#0a6887;border-color:#0a6887}.btn.teal{color:white;background:#078883;border-color:#078883}.btn.secondary{background:#edf5f8}.toolbar,.lesson-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}.check-result{font-weight:750;margin-top:13px;min-height:16px}.ok{color:#148352}.bad{color:#be4654}.hint{background:#fff7e8;padding:16px;border-radius:12px;margin-top:10px}.hint summary{cursor:pointer;font-weight:750}.profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.profile label{font-weight:700;color:#294a62;font-size:.88rem}.profile input{display:block;width:100%;margin-top:4px;border:1px solid #b8cddd;padding:9px 12px;border-radius:9px}.final-item{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:13px}.final-item legend{font-weight:700;padding:0 7px}.cert-actions{padding:15px;background:#f4faf7;border-radius:14px;margin-top:15px}#certCanvas{display:block;width:100%;height:auto;border-radius:9px;margin-top:16px;border:1px solid #d4e0e8}.footer{text-align:center;color:#6b7b89;margin-top:30px;font-size:.85rem}
+.theory{margin:24px 0 12px;border-top:2px solid #e2eaf2;padding-top:18px}.theory>h3{font-size:1.22rem;margin:22px 0 11px;color:var(--navy)}.theory>p{line-height:1.82;color:#29425b}.theory code:not(.py-highlight),.lesson-body code:not(.py-highlight){background:#edf3f8;border-radius:5px;padding:1px 5px;font:600 .91em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.responsive-table{overflow-x:auto;border:1px solid #dce7ef;border-radius:12px;margin:14px 0 22px}.responsive-table table,.summary-table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}.responsive-table th,.summary-table th{background:#e9f4f8;color:#173b57;text-align:left;padding:10px 12px;border-bottom:1px solid #cfe0ed}.responsive-table td,.summary-table td{padding:10px 12px;border-bottom:1px solid #e7edf2;vertical-align:top}.responsive-table tr:nth-child(even) td,.summary-table tr:nth-child(even) td{background:#fafcfe}
+.theory-tip{padding:15px 17px;background:#fffaea;border-left:4px solid #e7a32d;border-radius:9px;margin:18px 0;color:#59431d}.theory-h4{font-size:1.08rem;margin:18px 0 8px;color:var(--navy2);font-weight:750}
+.concept-box{background:#f8fbfe;border:1px solid #cce0f0;border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px;margin:16px 0}.pitfall-box{background:#fff5f5;border:1px solid #fed7d7;border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;margin:16px 0;color:#742a2a}.business-box{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:16px 0;color:#166534}.concept-box p:last-child,.pitfall-box p:last-child,.business-box p:last-child{margin-bottom:0}
+.theory-badge{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:6px;margin-right:6px}.tb-concept{background:#e1effe;color:#1e429f}.tb-deep{background:#ede9fe;color:#5b21b6}.tb-pitfall{background:#fee2e2;color:#991b1b}.tb-biz{background:#dcfce7;color:#15803d}.tb-rule{background:#fef3c7;color:#92400e}
+.reason-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0 20px}.reason-grid>div{background:#f1f8fc;border:1px solid #c8e4eb;padding:14px;border-radius:12px}.reason-grid p{margin:7px 0 0}
+.code-walkthrough{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}.code-walkthrough th{background:#e8f1f8;color:var(--navy);padding:8px 12px;border:1px solid #cfe0ed;text-align:left}.code-walkthrough td{padding:9px 12px;border:1px solid #dbe6ef;vertical-align:top}.code-walkthrough tr:nth-child(even) td{background:#fbfdfd}
+.visual-flow,.visual-pipeline,.visual-memory,.visual-hierarchy,.visual-risk{border-radius:14px;padding:18px 20px;margin:20px 0;border:1px solid #c8d9e6;background:#fdfefe;box-shadow:0 4px 16px rgba(18,54,91,.05)}
+.visual-flow-title,.pipeline-title,.memory-title,.hierarchy-title,.risk-title{font-size:.88rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px}.visual-flow-title::before,.pipeline-title::before,.memory-title::before,.hierarchy-title::before,.risk-title::before{content:"◆";color:var(--teal)}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.flow-grid.cols-4{grid-template-columns:repeat(4,1fr)}.flow-step{background:#f3f8fc;border:1px solid #d0e2ef;border-radius:11px;padding:13px}.flow-badge{display:inline-block;font-size:.72rem;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;margin-bottom:8px}.flow-name{font-weight:800;color:var(--navy2);font-size:.95rem;margin-bottom:5px}.flow-desc{font-size:.84rem;color:#35506b;line-height:1.5;margin:0}
+.pipeline-grid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pipe-node{flex:1 1 135px;background:#f7fafc;border:1px solid #d4e2ed;border-radius:12px;padding:13px 10px;text-align:center}.pipe-node.highlight{background:#eef9f6;border-color:#9fe0cb}.pipe-icon{font-size:1.45rem;margin-bottom:4px}.pipe-name{font-weight:800;font-size:.88rem;color:var(--navy)}.pipe-sub{font-size:.78rem;color:var(--muted);margin-top:3px}.pipe-arrow{color:var(--teal);font-size:1.2rem;font-weight:900;text-align:center;line-height:1.2}.pipe-arrow span{display:block;font-size:.7rem;font-weight:700;color:var(--muted)}
+.memory-grid{display:flex;flex-direction:column;gap:14px}.mem-scenario{background:#f5f9fc;border:1px solid #cfe0ee;border-radius:12px;padding:13px 16px}.mem-label{font-size:.88rem;font-weight:800;color:var(--navy);margin-bottom:10px}.mem-flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mem-tag{background:#12365b;color:#fff;padding:6px 12px;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;font-weight:700}.mem-pointer{color:var(--teal);font-weight:800;font-size:.9rem}.mem-pointer.new{color:#d97706}.mem-obj{background:#fff;border:1px solid #a8c8e1;border-radius:9px;padding:8px 14px;display:flex;flex-direction:column}.mem-addr{font-size:.73rem;color:#6e8498;font-family:ui-monospace,Consolas,monospace}.mem-gc-note{margin-top:10px;font-size:.82rem;color:#b45309;background:#fffbeb;padding:7px 11px;border-radius:7px;border:1px solid #fed7aa}
+.tier-list{display:flex;flex-direction:column;gap:10px}.tier-item{display:grid;grid-template-columns:165px 230px 1fr;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;border:1px solid #d8e5ef;background:#f9fbfd}.tier-item.t1{border-left:5px solid #087f86;background:#f0fdf9}.tier-item.t2{border-left:5px solid #2563eb;background:#f4f8fe}.tier-item.t3{border-left:5px solid #d97706;background:#fffdf5}.tier-badge{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}.tier-code{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.92rem;color:var(--navy2)}.tier-desc{font-size:.85rem;color:#35506b}
+.risk-context{font-size:.88rem;color:var(--navy2);background:#f1f7fc;padding:10px 14px;border-radius:8px;margin-bottom:12px}.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.risk-card{border-radius:11px;padding:14px;display:flex;flex-direction:column}.risk-card.bad{background:#fffaf0;border:1px solid #feebc8}.risk-card.fatal{background:#fff5f5;border:1px solid #fed7d7}.risk-card.safe{background:#f0fdf4;border:1px solid #bbf7d0}.risk-head{font-weight:800;font-size:.88rem;margin-bottom:6px}.risk-card.bad .risk-head{color:#b7791f}.risk-card.fatal .risk-head{color:#c53030}.risk-card.safe .risk-head{color:#15803d}.risk-code{font-family:ui-monospace,Consolas,monospace;background:rgba(0,0,0,.05);padding:6px 9px;border-radius:6px;font-weight:700;font-size:.86rem;margin-bottom:6px;white-space:pre-wrap}.risk-res{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.85rem;margin-bottom:6px}.risk-card.bad .risk-res{color:#b7791f}.risk-card.fatal .risk-res{color:#e53e3e}.risk-card.safe .risk-res{color:#15803d}.risk-explain{font-size:.82rem;color:#4a5568;line-height:1.45}
+
+/* Playground & Theme */
+html[data-code-theme="light"]{--py-bg:#ffffff;--py-fg:#193149;--py-toolbar:#edf4fa;--py-toolbar-fg:#244c67;--py-border:#c6d7e5;--py-button-bg:#ffffff;--py-button-fg:#184b70;--py-output-bg:#f3fafb;--py-output-fg:#174357;--py-note:#4e6880;--py-key:#8a2bb1;--py-string:#137a46;--py-number:#a44900;--py-func:#006fb7;--py-comment:#718096}
+html[data-code-theme="dark"]{--py-bg:#111e2b;--py-fg:#edf5fc;--py-toolbar:#263f56;--py-toolbar-fg:#e5f4ff;--py-border:#29475e;--py-button-bg:#3b5f78;--py-button-fg:#f5fcff;--py-output-bg:#0c1823;--py-output-fg:#effbee;--py-note:#adc2ce;--py-key:#dfadf8;--py-string:#a7e7ac;--py-number:#ffc98a;--py-func:#8bd7f7;--py-comment:#9bb6c9}
+.code-theme-toggle{flex-shrink:0;min-width:128px;border:1px solid #b8cbd9;background:#f3f9fc;color:#134563;padding:8px 12px;border-radius:10px;font-weight:760;font-size:.83rem;white-space:nowrap}
+.code-theme-toggle:hover{border-color:#078883;background:#e6f5f4}
+.py-playground{border-radius:15px;overflow:hidden;border:1px solid var(--py-border);box-shadow:0 8px 24px #183d5911;background:var(--py-bg);margin:18px 0 22px}
+.py-playground.practice{border:2px solid var(--teal);box-shadow:0 4px 18px #087f8615}
+.py-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--py-toolbar);border-bottom:1px solid var(--py-border)}
+.py-caption{color:var(--py-toolbar-fg);letter-spacing:.07em;font-size:.75rem;font-weight:800}.py-playground.practice .py-caption{color:var(--teal);font-weight:850}
+.py-actions{display:flex;gap:6px;flex-wrap:wrap}.py-actions .btn{font-size:.78rem;padding:7px 10px;border-radius:8px;color:var(--py-button-fg);background:var(--py-button-bg);border:1px solid var(--py-border)}.py-actions .py-run{background:#087f78;border-color:#087f78;color:#fff;font-weight:800}.py-actions .btn:hover{filter:brightness(1.08)}
+.py-preview,.py-editor{margin:0;padding:19px 22px;font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,Monaco,monospace;white-space:pre;overflow:auto;tab-size:4;color:var(--py-fg);min-height:85px;max-height:430px;background:var(--py-bg);width:100%;border:0;display:block;caret-color:var(--py-fg)}
+.py-editor[hidden],.py-preview[hidden]{display:none}.py-editor{resize:vertical;outline-offset:-3px;min-height:155px}
+.py-highlight .tok-key{color:var(--py-key)}.py-highlight .tok-str{color:var(--py-string)}.py-highlight .tok-num{color:var(--py-number)}.py-highlight .tok-fn{color:var(--py-func)}.py-highlight .tok-comment{color:var(--py-comment);font-style:italic}
+.py-output{border-top:1px solid var(--py-border);background:var(--py-output-bg);padding:11px 18px 13px;color:var(--py-output-fg)}.py-out-title{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--py-note);font-weight:800}.py-state{font-weight:500;color:var(--py-note);text-transform:none;letter-spacing:normal}.py-result{white-space:pre;overflow-x:auto;font:13.5px/1.66 ui-monospace,SFMono-Regular,Consolas,monospace;margin:6px 0 0;min-height:20px;color:var(--py-output-fg)}.py-output.error .py-result{color:#bc3244}
+html[data-code-theme="dark"] .py-output.error .py-result{color:#ffb8b7}
+html[data-code-theme="dark"] .concept-box{background:#162638;border-color:#2b4966;border-left-color:#60a5fa;color:#e2eaf4}
+html[data-code-theme="dark"] .pitfall-box{background:#2d181e;border-color:#5c242e;border-left-color:#f87171;color:#fecaca}
+html[data-code-theme="dark"] .business-box{background:#132a22;border-color:#1f5442;border-left-color:#34d399;color:#d1fae5}
+html[data-code-theme="dark"] .visual-flow,html[data-code-theme="dark"] .visual-pipeline,html[data-code-theme="dark"] .visual-memory,html[data-code-theme="dark"] .visual-hierarchy,html[data-code-theme="dark"] .visual-risk{background:#132232;border-color:#27415a}
+html[data-code-theme="dark"] .flow-step,html[data-code-theme="dark"] .pipe-node,html[data-code-theme="dark"] .reason-grid>div{background:#192d42;border-color:#2b4b6a;color:#dbeafe}
+html[data-code-theme="dark"] .flow-name,html[data-code-theme="dark"] .pipe-name,html[data-code-theme="dark"] .visual-flow-title,html[data-code-theme="dark"] .pipeline-title,html[data-code-theme="dark"] .memory-title,html[data-code-theme="dark"] .hierarchy-title,html[data-code-theme="dark"] .risk-title{color:#e1effa}
+html[data-code-theme="dark"] .flow-desc,html[data-code-theme="dark"] .risk-explain{color:#c4d7e8}
+html[data-code-theme="dark"] .code-walkthrough th,html[data-code-theme="dark"] .summary-table th{background:#1b2e42;color:#d6e8f7;border-color:#2e4863}
+html[data-code-theme="dark"] .code-walkthrough td,html[data-code-theme="dark"] .summary-table td{border-color:#2e4863;color:#dbe4ee}
+html[data-code-theme="dark"] .code-walkthrough tr:nth-child(even) td,html[data-code-theme="dark"] .summary-table tr:nth-child(even) td{background:#142232}
+html[data-code-theme="dark"] .theory-h4{color:#8bd7f7}
+html[data-code-theme="dark"] .tb-deep{background:#2e1065;color:#c4b5fd}
+html[data-code-theme="dark"] .mem-scenario{background:#172a3e;border-color:#294766}
+html[data-code-theme="dark"] .mem-obj{background:#122131;border-color:#2f5275;color:#e2eaf2}
+html[data-code-theme="dark"] .mem-gc-note{background:#322111;border-color:#5d3f22;color:#fbd38d}
+html[data-code-theme="dark"] .tier-item{background:#16283b;border-color:#274563}
+html[data-code-theme="dark"] .tier-item.t1{background:#0e2b2c;border-left-color:#14b8a6}
+html[data-code-theme="dark"] .tier-item.t2{background:#132742;border-left-color:#60a5fa}
+html[data-code-theme="dark"] .tier-item.t3{background:#2d2212;border-left-color:#f59e0b}
+html[data-code-theme="dark"] .tier-badge{color:#dbeafe}
+html[data-code-theme="dark"] .tier-code{color:#93c5fd}
+html[data-code-theme="dark"] .tier-desc{color:#cbd5e1}
+html[data-code-theme="dark"] .risk-context{background:#182e44;color:#bfdbfe}
+html[data-code-theme="dark"] .risk-card.bad{background:#2e2314;border-color:#5c4424}
+html[data-code-theme="dark"] .risk-card.fatal{background:#33151b;border-color:#662530}
+html[data-code-theme="dark"] .risk-card.safe{background:#132a22;border-color:#1f5442}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none}.side .navitems{display:flex;overflow:auto;gap:7px}.side button{min-width:185px}.profile,.flow-grid,.flow-grid.cols-4,.reason-grid,.risk-grid{grid-template-columns:1fr}.tier-item{grid-template-columns:1fr;gap:6px}}
+@media(max-width:530px){.container{padding:14px 11px 60px}.topin{padding:9px 13px;flex-wrap:wrap}.links{margin-left:0}.hero{padding:26px 21px}.card{padding:17px}.cards{grid-template-columns:1fr}.py-preview,.py-editor{font-size:13px;padding:13px 12px}}
+@media print{.side,.top,.checkpoint,.lesson-footer,.code-theme-toggle{display:none!important}.lesson{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="../../index.html">NEU · <span class="dot">DS</span> / Buổi 4</a><nav class="links"><a href="../../index.html">Trang chủ</a><a href="bai-4-bai-giang-tuong-tac.html" aria-current="page">Bài giảng</a><a href="bai-4-quiz-tu-cham.html">Quiz 100 điểm</a><a href="bai-4-bai-tap-tu-lam.html">Bài tập 100 điểm</a></nav><button type="button" id="codeThemeToggle" class="code-theme-toggle" aria-label="Đổi giao diện khối code sáng hoặc tối" aria-pressed="false">☀ Code: Sáng</button></div></header>
+
+<div class="container">
+<section class="hero">
+  <span class="badge">BÀI 4 · KHÓA HỌC TUẦN TỰ</span>
+  <h1>Giới thiệu thư viện Pandas</h1>
+  <p>Làm chủ cấu trúc dữ liệu bảng trong Khoa học Dữ liệu: <code>Series</code>, <code>DataFrame</code>, khám phá dữ liệu với <code>head()</code>, <code>info()</code>, <code>describe()</code>, truy xuất bằng <code>loc</code> / <code>iloc</code> và lọc đa điều kiện bằng mặt nạ Boolean. Hoàn thành câu chốt chặn mỗi mục để mở khóa phần kế tiếp.</p>
+  <div class="metrics"><span>10 mục học</span><span>10 câu mở khóa</span><span>19 khối Pandas có Run</span><span>8 bài thực hành điền chỗ trống</span><span>8 câu tổng kết</span><span>Chứng nhận PNG</span><span>Lưu tiến độ theo mã SV</span></div>
+</section>
+
+<div class="shell">
+<aside class="side">
+  <h3>Lộ trình học tập</h3>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p id="progressStatus" class="small muted">0/10 mục hoàn thành</p>
+  <div class="navitems" id="sideNav"></div>
+</aside>
+
+<main>
+<section class="card">
+  <span class="tag">Thông tin sinh viên</span>
+  <h2>Hồ sơ học tập</h2>
+  <p class="muted">Điền thông tin trước khi học. Khi đổi mã SV, tiến độ sẽ tách riêng trên cùng trình duyệt.</p>
+  <div class="profile">
+    <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+    <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+    <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+  </div>
+  <p id="profileMessage" class="small muted">Thông tin lưu tự động tại trình duyệt.</p>
+</section>
+
+<!-- MỤC 01 -->
+<section class="lesson card" id="lesson0" data-lesson="0">
+  <div class="stephead"><span class="tag">MỤC 01/10</span><span class="pill">PDF tr. 1–6</span></div>
+  <h2>Thư viện Pandas là gì &amp; Tại sao cần Pandas?</h2>
+  <p class="lead">Từ danh sách Python rời rạc đến công cụ phân tích dữ liệu bảng hàng triệu dòng</p>
+  <div class="lesson-body">
+    <p><b>Pandas</b> (viết tắt của <em>Panel Data</em>) là thư viện mã nguồn mở viết bằng Python từ năm 2008, phát triển chuyên biệt để xử lý, làm sạch và phân tích dữ liệu dạng bảng (giống như Excel hoặc SQL nhưng mạnh mẽ và tự động hơn rất nhiều).</p>
+    <div class="reason-grid">
+      <div><b>1. Xử lý dữ liệu lớn</b><p>Đọc và tính toán mượt mà trên bảng dữ liệu hàng trăm nghìn đến hàng triệu dòng giao dịch.</p></div>
+      <div><b>2. Cú pháp tinh gọn</b><p>Thay vì viết vòng lặp <code>for</code> dài dòng cho từng cột, chỉ cần 1 dòng lệnh để lọc, tính trung bình hay tổng hợp.</p></div>
+      <div><b>3. Kết nối hệ sinh thái AI/ML</b><p>Tích hợp trực tiếp với <code>NumPy</code>, <code>Matplotlib</code>, <code>Seaborn</code> và <code>Scikit-learn</code> để trực quan hóa và dự báo.</p></div>
+    </div>
+
+    <div class="theory">
+      <h3>1. Bước chuyển từ Python thuần (Buổi 2–3) sang Pandas (Buổi 4)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Tác vụ phân tích tại NeuTech Coffee</th><th>Python thuần (list / dict)</th><th>Thư viện Pandas (<code>import pandas as pd</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><b>Xem tổng quan bảng 10.000 đơn</b></td><td>Phải tự viết vòng lặp in từng dòng rất rối mắt.</td><td><code>df.head()</code>, <code>df.info()</code>, <code>df.describe()</code>.</td></tr>
+            <tr><td><b>Tính doanh thu trung bình</b></td><td>Khởi tạo biến <code>tong = 0</code>, lặp qua từng phần tử rồi chia <code>len()</code>.</td><td><code>df['Doanh_thu'].mean()</code> (tính toàn cột tức thì).</td></tr>
+            <tr><td><b>Lọc đơn hàng trên 100.000đ</b></td><td>Tạo list rỗng, lặp <code>for</code> + <code>if</code> rồi <code>append()</code>.</td><td><code>df[df['Tong'] &gt;= 100000]</code> (1 dòng duy nhất).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-flow">
+        <div class="visual-flow-title">QUY TRÌNH 4 BƯỚC LÀM VIỆC CƠ BẢN VỚI PANDAS</div>
+        <div class="flow-grid cols-4">
+          <div class="flow-step"><div class="flow-badge">BƯỚC 1</div><div class="flow-name">Tạo / Nạp bảng</div><div class="flow-desc">Tổ chức dữ liệu thành <code>Series</code> (1D) và <code>DataFrame</code> (2D).</div></div>
+          <div class="flow-step"><div class="flow-badge">BƯỚC 2</div><div class="flow-name">Khám phá (EDA)</div><div class="flow-desc">Kiểm tra mẫu, kích thước và bất thường bằng <code>head()</code>, <code>info()</code>, <code>describe()</code>.</div></div>
+          <div class="flow-step"><div class="flow-badge">BƯỚC 3</div><div class="flow-name">Truy xuất dữ liệu</div><div class="flow-desc">Lấy đúng cột/hàng mong muốn bằng <code>df[col]</code>, <code>loc</code>, <code>iloc</code>.</div></div>
+          <div class="flow-step"><div class="flow-badge">BƯỚC 4</div><div class="flow-name">Lọc theo điều kiện</div><div class="flow-desc">Tạo mặt nạ Boolean <code>True/False</code> kết hợp <code>&amp;</code>, <code>|</code>, <code>~</code>.</div></div>
+        </div>
+      </div>
+
+      <h3>2. Ví dụ khởi động (PDF tr. 6): Quy ước <code>import pandas as pd</code></h3>
+      <p>Theo chuẩn quốc tế, khi sử dụng Pandas ta luôn đặt bí danh là <code>pd</code>. Nhấn <b>▶ Run</b> để chạy trực tiếp thư viện Pandas thật trong trình duyệt (lần đầu nạp Pyodide + Pandas mất vài giây).</p>
+      <div class="py-playground" data-playground="1">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 6)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+du_lieu = {
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Bạc xỉu", "Trà đào"],
+    "Gia": [20000, 25000, 30000, 35000],
+    "Da_ban": [45, 70, 55, 40]
+}
+df = pd.DataFrame(du_lieu)
+print(df)
+print("Giá trung bình:", df["Gia"].mean())</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 01" spellcheck="false" hidden>import pandas as pd
+
+du_lieu = {
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Bạc xỉu", "Trà đào"],
+    "Gia": [20000, 25000, 30000, 35000],
+    "Da_ban": [45, 70, 55, 40]
+}
+df = pd.DataFrame(du_lieu)
+print(df)
+print("Giá trung bình:", df["Gia"].mean())</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div>
+      </div>
+
+      <h4 class="theory-h4">Bảng giải mã từng dòng mã nguồn:</h4>
+      <div class="responsive-table">
+        <table class="code-walkthrough">
+          <thead><tr><th style="width:32%">Dòng lệnh</th><th style="width:34%">Ý nghĩa kỹ thuật</th><th style="width:34%">Ý nghĩa tại NeuTech Coffee</th></tr></thead>
+          <tbody>
+            <tr><td><code>import pandas as pd</code></td><td>Nạp thư viện Pandas và đặt tên viết tắt chuẩn <code>pd</code>.</td><td>Chuẩn bị bộ công cụ phân tích dữ liệu bảng.</td></tr>
+            <tr><td><code>df = pd.DataFrame(du_lieu)</code></td><td>Chuyển từ điển các danh sách thành bảng 2 chiều <code>DataFrame</code>.</td><td>Tạo bảng thực đơn kèm đơn giá và sản lượng bán.</td></tr>
+            <tr><td><code>df["Gia"].mean()</code></td><td>Lấy cột <code>"Gia"</code> và tính trung bình cộng toàn cột bằng 1 lệnh.</td><td>Biết ngay mức giá bình quân của các món trên menu (<code>27500.0</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="theory-tip"><b>💡 Lời khuyên của giảng viên:</b> Trong bài giảng này, biến <code>df</code> luôn đại diện cho <code>DataFrame</code> (bảng dữ liệu chính). Hãy làm quen với tư duy thao tác trên cả <b>cột</b> và <b>bảng</b> thay vì xử lý từng ô đơn lẻ.</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Theo quy ước chuẩn trong Khoa học Dữ liệu, câu lệnh nào nạp thư viện Pandas đúng và ngắn gọn nhất?</p><div class="choices"><label class="choice"><input type="radio" name="gate0" value="0"><span><b>A.</b> include pandas</span></label><label class="choice"><input type="radio" name="gate0" value="1"><span><b>B.</b> import pandas as pd</span></label><label class="choice"><input type="radio" name="gate0" value="2"><span><b>C.</b> from pandas import df</span></label></div><button type="button" class="btn teal" data-check="0">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg0" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="0" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 02 -->
+<section class="lesson card" id="lesson1" data-lesson="1">
+  <div class="stephead"><span class="tag">MỤC 02/10</span><span class="pill">PDF tr. 7–10</span></div>
+  <h2>Cấu trúc 1 chiều: <code>Series</code> &amp; Nhãn chỉ mục</h2>
+  <p class="lead">Hiểu mảng 1 chiều có gắn nhãn chỉ mục (Index) — viên gạch tạo nên mỗi cột của DataFrame</p>
+  <div class="lesson-body">
+    <p>Pandas có hai cấu trúc dữ liệu chính: <b><code>Series</code></b> (mảng 1 chiều) và <b><code>DataFrame</code></b> (mảng 2 chiều). Trong đó, <b><code>Series</code></b> là một dãy các giá trị đi kèm với một trục <b>nhãn chỉ mục (index)</b>.</p>
+    <div class="theory">
+      <h3>1. So sánh <code>list</code> thuần và <code>pd.Series</code> (PDF tr. 9)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Đặc điểm</th><th><code>list</code> trong Python</th><th><code>pd.Series</code> trong Pandas</th></tr></thead>
+          <tbody>
+            <tr><td><b>Nhãn chỉ mục</b></td><td>Luôn là số nguyên <code>0, 1, 2, ...</code></td><td>Mặc định là số <code>0, 1, 2...</code> nhưng có thể <b>tùy biến bằng chuỗi</b> (tên món, mã SV).</td></tr>
+            <tr><td><b>Tính đồng nhất kiểu</b></td><td>Chứa lẫn lộn mọi kiểu tùy ý</td><td>Tối ưu kiểu dữ liệu (<code>int64</code>, <code>float64</code>, <code>object</code>) cho tính toán nhanh.</td></tr>
+            <tr><td><b>Tính toán vector hóa</b></td><td>Không thể lấy <code>list * 0.9</code> trực tiếp</td><td>Cho phép tính hàng loạt: <code>s * 0.9</code>, <code>s.mean()</code>, <code>s.sum()</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-memory">
+        <div class="memory-title">CẤU TRÚC HAI THÀNH PHẦN CỦA MỘT SERIES</div>
+        <div class="memory-grid">
+          <div class="mem-scenario">
+            <div class="mem-label"><code>s = pd.Series([20000, 25000, 30000], index=["Cà phê đen", "Cà phê sữa", "Bạc xỉu"])</code></div>
+            <div class="mem-flow">
+              <div class="mem-obj"><span class="mem-addr">index (nhãn)</span><b>"Cà phê đen"</b><b>"Cà phê sữa"</b><b>"Bạc xỉu"</b></div>
+              <span class="mem-pointer">◄── ánh xạ ──►</span>
+              <div class="mem-obj"><span class="mem-addr">values (dữ liệu)</span><b>20000</b><b>25000</b><b>30000</b></div>
+              <div class="mem-obj"><span class="mem-addr">dtype</span><b>int64</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>2. Khởi tạo Series từ <code>list</code> và từ <code>dict</code> (PDF tr. 10)</h3>
+      <div class="py-playground" data-playground="2">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 9–10)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+# Cách 1: Chỉ mục mặc định 0, 1, 2
+doanh_thu = pd.Series([1200000, 1450000, 980000])
+print("--- Series mặc định ---")
+print(doanh_thu)
+
+# Cách 2: Tùy biến chỉ mục bằng chuỗi hoặc truyền từ dict
+gia_mon = pd.Series([20000, 25000, 30000], index=["Đen", "Sữa", "Bạc xỉu"])
+print("\n--- Series có nhãn món ---")
+print(gia_mon)
+print("Giá Bạc xỉu:", gia_mon["Bạc xỉu"])
+print("Giảm 10% toàn menu:\n", gia_mon * 0.9)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 02" spellcheck="false" hidden>import pandas as pd
+
+# Cách 1: Chỉ mục mặc định 0, 1, 2
+doanh_thu = pd.Series([1200000, 1450000, 980000])
+print("--- Series mặc định ---")
+print(doanh_thu)
+
+# Cách 2: Tùy biến chỉ mục bằng chuỗi hoặc truyền từ dict
+gia_mon = pd.Series([20000, 25000, 30000], index=["Đen", "Sữa", "Bạc xỉu"])
+print("\n--- Series có nhãn món ---")
+print(gia_mon)
+print("Giá Bạc xỉu:", gia_mon["Bạc xỉu"])
+print("Giảm 10% toàn menu:\n", gia_mon * 0.9)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="3">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 01 · Tạo Series bảng giá với nhãn tên món</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+mon = ["Cà phê sữa", "Trà đào", "Matcha"]
+gia = [25000, 35000, 45000]
+
+# Thay ... để tạo Series có index là danh sách mon:
+menu = pd.Series(..., index=...)
+print("Giá Trà đào:", menu["Trà đào"])
+print("Giá cao nhất:", menu.max())
+# Kết quả mong đợi: Giá Trà đào: 35000 | Giá cao nhất: 45000</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 01" spellcheck="false" hidden>import pandas as pd
+
+mon = ["Cà phê sữa", "Trà đào", "Matcha"]
+gia = [25000, 35000, 45000]
+
+# Thay ... để tạo Series có index là danh sách mon:
+menu = pd.Series(..., index=...)
+print("Giá Trà đào:", menu["Trà đào"])
+print("Giá cao nhất:", menu.max())
+# Kết quả mong đợi: Giá Trà đào: 35000 | Giá cao nhất: 45000</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 01</summary><pre class="py-highlight">menu = pd.Series(gia, index=mon)</pre></details>
+      <div class="theory-tip"><b>💡 Mối liên hệ với DataFrame:</b> Khi bạn lấy 1 cột bất kỳ từ DataFrame (ví dụ <code>df["Gia"]</code>), đối tượng nhận được chính là một <code>Series</code>!</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Đặc điểm nào mô tả đúng cấu trúc dữ liệu <code>Series</code> trong Pandas?</p><div class="choices"><label class="choice"><input type="radio" name="gate1" value="0"><span><b>A.</b> Bảng 2 chiều gồm nhiều hàng và nhiều cột</span></label><label class="choice"><input type="radio" name="gate1" value="1"><span><b>B.</b> Mảng 1 chiều có gắn nhãn chỉ mục (mặc định là số hoặc tùy biến bằng chuỗi)</span></label><label class="choice"><input type="radio" name="gate1" value="2"><span><b>C.</b> Tập hợp không có thứ tự và không cho trùng lặp giá trị</span></label></div><button type="button" class="btn teal" data-check="1">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg1" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="1" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 03 -->
+<section class="lesson card" id="lesson2" data-lesson="2">
+  <div class="stephead"><span class="tag">MỤC 03/10</span><span class="pill">PDF tr. 8, 11–12</span></div>
+  <h2>Cấu trúc 2 chiều: <code>DataFrame</code> &amp; Ba thành phần cốt lõi</h2>
+  <p class="lead">Hiểu giải phẫu bảng dữ liệu 2D (<code>columns</code>, <code>index</code>, <code>values</code>) và khởi tạo từ <code>dict</code></p>
+  <div class="lesson-body">
+    <p><b><code>DataFrame</code></b> là cấu trúc dữ liệu trung tâm của Pandas: một bảng 2 chiều gồm các hàng và các cột, có nhãn chỉ mục ở cả hai trục. Hãy hình dung: <b>DataFrame là tập hợp các <code>Series</code> (cột) xếp cạnh nhau và dùng chung một trục chỉ mục hàng (<code>index</code>).</b></p>
+    <div class="theory">
+      <h3>1. Ba thành phần cốt lõi của DataFrame (PDF tr. 11)</h3>
+      <div class="visual-flow">
+        <div class="visual-flow-title">GIẢI PHẪU 3 THUỘC TÍNH CẤU THÀNH DATAFRAME</div>
+        <div class="flow-grid">
+          <div class="flow-step"><div class="flow-badge">TRỤC CỘT</div><div class="flow-name"><code>df.columns</code></div><div class="flow-desc">Danh sách tên các cột (biến/đặc trưng), ví dụ: <code>['Mon', 'Gia', 'So_ly']</code>.</div></div>
+          <div class="flow-step"><div class="flow-badge">TRỤC HÀNG</div><div class="flow-name"><code>df.index</code></div><div class="flow-desc">Nhãn chỉ mục từng dòng (mặc định <code>0, 1, 2...</code> hoặc mã đơn hàng).</div></div>
+          <div class="flow-step"><div class="flow-badge">PHẦN THÂN</div><div class="flow-name"><code>df.values</code></div><div class="flow-desc">Mảng dữ liệu 2 chiều (NumPy array) nằm bên trong các ô của bảng.</div></div>
+        </div>
+      </div>
+
+      <h3>2. Khởi tạo DataFrame từ <code>dict</code> (PDF tr. 12)</h3>
+      <p>Cách tạo DataFrame phổ biến nhất khi thử nghiệm trong code là truyền một từ điển Python: mỗi <b>Key</b> trở thành <b>tên cột</b>, còn <b>Value</b> là một <code>list</code> chứa các giá trị của cột đó.</p>
+      <div class="py-playground" data-playground="4">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 03 (PDF tr. 11–12)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+du_lieu = {
+    "Mon": ["Cà phê sữa", "Trà đào", "Bạc xỉu"],
+    "Gia": [25000, 35000, 30000],
+    "So_ly": [3, 2, 4]
+}
+df = pd.DataFrame(du_lieu)
+print(df)
+print("\nTên cột:", list(df.columns))
+print("Chỉ mục hàng:", list(df.index))
+print("Mảng giá trị:\n", df.values)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 03" spellcheck="false" hidden>import pandas as pd
+
+du_lieu = {
+    "Mon": ["Cà phê sữa", "Trà đào", "Bạc xỉu"],
+    "Gia": [25000, 35000, 30000],
+    "So_ly": [3, 2, 4]
+}
+df = pd.DataFrame(du_lieu)
+print(df)
+print("\nTên cột:", list(df.columns))
+print("Chỉ mục hàng:", list(df.index))
+print("Mảng giá trị:\n", df.values)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="pitfall-box"><b><span class="theory-badge tb-pitfall">Cạm bẫy ValueError</span> Độ dài các cột không bằng nhau!</b><br>Khi tạo DataFrame từ <code>dict</code>, mọi danh sách (list) ở các cột bắt buộc phải có <b>cùng số phần tử</b>. Nếu cột <code>"Mon"</code> có 3 phần tử mà cột <code>"Gia"</code> chỉ có 2 phần tử, Pandas sẽ báo lỗi <code>ValueError: All arrays must be of the same length</code>.</div>
+
+      <div class="py-playground practice" data-playground="5">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 02 · Tạo DataFrame đơn hàng &amp; kiểm tra 3 thành phần</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+du_lieu = {
+    "Chi_nhanh": ["Cầu Giấy", "Hai Bà Trưng", "Đống Đa"],
+    "Doanh_thu": [125, 160, 140]
+}
+df = pd.DataFrame(...)
+print("Số cột:", len(df. ...))
+print("Số hàng:", len(df. ...))
+# Kết quả mong đợi: Số cột: 2 | Số hàng: 3</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 02" spellcheck="false" hidden>import pandas as pd
+
+du_lieu = {
+    "Chi_nhanh": ["Cầu Giấy", "Hai Bà Trưng", "Đống Đa"],
+    "Doanh_thu": [125, 160, 140]
+}
+df = pd.DataFrame(...)
+print("Số cột:", len(df. ...))
+print("Số hàng:", len(df. ...))
+# Kết quả mong đợi: Số cột: 2 | Số hàng: 3</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 02</summary><pre class="py-highlight">df = pd.DataFrame(du_lieu)
+print("Số cột:", len(df.columns))
+print("Số hàng:", len(df.index))</pre></details>
+      <div class="theory-tip"><b>💡 Phân biệt nhanh:</b> <code>df.columns</code>, <code>df.index</code>, <code>df.values</code> là <b>thuộc tính</b> nên viết <b>không có dấu ngoặc đơn <code>()</code></b> ở cuối.</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Ba thuộc tính cốt lõi tương ứng với tên cột, nhãn hàng và dữ liệu của một <code>DataFrame</code> <code>df</code> là gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate2" value="0"><span><b>A.</b> df.keys, df.rows, df.data</span></label><label class="choice"><input type="radio" name="gate2" value="1"><span><b>B.</b> df.columns, df.index, df.values</span></label><label class="choice"><input type="radio" name="gate2" value="2"><span><b>C.</b> df.header, df.id, df.body</span></label></div><button type="button" class="btn teal" data-check="2">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg2" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="2" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 04 -->
+<section class="lesson card" id="lesson3" data-lesson="3">
+  <div class="stephead"><span class="tag">MỤC 04/10</span><span class="pill">PDF tr. 13–14</span></div>
+  <h2>Xem trước mẫu dữ liệu: <code>head()</code>, <code>tail()</code>, <code>sample()</code></h2>
+  <p class="lead">Kiểm tra nhanh dữ liệu nạp vào, cấu trúc cột và định dạng mà không cần in toàn bộ bảng</p>
+  <div class="lesson-body">
+    <p>Trong thực tế, bảng dữ liệu kinh doanh thường có hàng trăm nghìn dòng. Ta <b>không bao giờ in toàn bộ bảng</b> ra màn hình vì vừa làm chậm trình duyệt vừa khó đọc. Thay vào đó, hãy xem trước một số dòng mẫu để kiểm tra 3 điều: (1) dữ liệu nạp vào đúng chưa, (2) cấu trúc các cột, (3) định dạng giá trị.</p>
+    <div class="theory">
+      <h3>1. So sánh 3 hàm xem mẫu dữ liệu (PDF tr. 14)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Phương thức</th><th>Mặc định</th><th>Công dụng</th><th>Khi nào đặc biệt hữu ích?</th></tr></thead>
+          <tbody>
+            <tr><td><code>df.head(n)</code></td><td><code>n = 5</code></td><td>Xem <code>n</code> dòng <b>đầu tiên</b> của bảng.</td><td>Kiểm tra ngay sau khi đọc file CSV/Excel xem tên cột có bị lệch không.</td></tr>
+            <tr><td><code>df.tail(n)</code></td><td><code>n = 5</code></td><td>Xem <code>n</code> dòng <b>cuối cùng</b> của bảng.</td><td>Phát hiện các dòng "Tổng cộng" hoặc ghi chú thừa ở cuối file kế toán!</td></tr>
+            <tr><td><code>df.sample(n)</code></td><td><code>n = 1</code></td><td>Lấy <b>ngẫu nhiên</b> <code>n</code> dòng bất kỳ.</td><td>Kiểm tra khách quan khi dữ liệu bị sắp xếp theo ngày hoặc theo khu vực.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="py-playground" data-playground="6">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 04 (PDF tr. 14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Ma_don": ["D01", "D02", "D03", "D04", "D05", "D06", "D07"],
+    "Mon": ["Đen", "Sữa", "Bạc xỉu", "Trà đào", "Matcha", "Latte", "Trà vải"],
+    "Tong": [20000, 50000, 30000, 70000, 45000, 42000, 36000]
+})
+print("--- 3 dòng đầu: head(3) ---")
+print(df.head(3))
+print("\n--- 2 dòng cuối: tail(2) ---")
+print(df.tail(2))
+print("\n--- 2 dòng ngẫu nhiên cố định: sample(2, random_state=42) ---")
+print(df.sample(2, random_state=42))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 04" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Ma_don": ["D01", "D02", "D03", "D04", "D05", "D06", "D07"],
+    "Mon": ["Đen", "Sữa", "Bạc xỉu", "Trà đào", "Matcha", "Latte", "Trà vải"],
+    "Tong": [20000, 50000, 30000, 70000, 45000, 42000, 36000]
+})
+print("--- 3 dòng đầu: head(3) ---")
+print(df.head(3))
+print("\n--- 2 dòng cuối: tail(2) ---")
+print(df.tail(2))
+print("\n--- 2 dòng ngẫu nhiên cố định: sample(2, random_state=42) ---")
+print(df.sample(2, random_state=42))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="business-box"><b><span class="theory-badge tb-biz">Mẹo kiểm toán dữ liệu thực tế</span> Tại sao phải xem cả <code>tail()</code>?</b><br>Nhiều file báo cáo bán hàng xuất từ phần mềm Excel có thêm 1 dòng <em>"Tổng cộng doanh thu tháng"</em> nằm ở đáy bảng. Nếu chỉ xem <code>head()</code> mà bỏ qua <code>tail()</code>, bạn rất dễ cộng nhầm dòng tổng vào phép tính trung bình làm sai lệch gấp đôi kết quả!</div>
+
+      <div class="py-playground practice" data-playground="7">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 03 · Xem 2 dòng đầu và 2 dòng cuối của bảng</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Bạc xỉu", "Trà đào", "Matcha"],
+    "Gia": [20000, 25000, 30000, 35000, 45000]
+})
+dau = df. ...(2)
+cuoi = df. ...(2)
+print("2 dòng đầu:\n", dau)
+print("\n2 dòng cuối:\n", cuoi)</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 03" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Bạc xỉu", "Trà đào", "Matcha"],
+    "Gia": [20000, 25000, 30000, 35000, 45000]
+})
+dau = df. ...(2)
+cuoi = df. ...(2)
+print("2 dòng đầu:\n", dau)
+print("\n2 dòng cuối:\n", cuoi)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 03</summary><pre class="py-highlight">dau = df.head(2)
+cuoi = df.tail(2)</pre></details>
+      <div class="theory-tip"><b>💡 Tham số <code>random_state</code> trong <code>sample()</code>:</b> Khi viết báo cáo hoặc gửi code cho giảng viên, thêm <code>df.sample(5, random_state=42)</code> giúp mỗi lần chạy đều rút ra đúng cùng một mẫu ngẫu nhiên để dễ đối chiếu kết quả.</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Hàm nào dùng để xem ngẫu nhiên <code>n</code> dòng bất kỳ trong bảng dữ liệu <code>df</code>?</p><div class="choices"><label class="choice"><input type="radio" name="gate3" value="0"><span><b>A.</b> df.head(n)</span></label><label class="choice"><input type="radio" name="gate3" value="1"><span><b>B.</b> df.sample(n)</span></label><label class="choice"><input type="radio" name="gate3" value="2"><span><b>C.</b> df.tail(n)</span></label></div><button type="button" class="btn teal" data-check="3">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg3" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="3" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 05 -->
+<section class="lesson card" id="lesson4" data-lesson="4">
+  <div class="stephead"><span class="tag">MỤC 05/10</span><span class="pill">PDF tr. 15</span></div>
+  <h2>Kiểm tra kích thước &amp; cấu trúc bảng: <code>shape</code> và <code>info()</code></h2>
+  <p class="lead">Đo đếm số hàng/cột, phát hiện giá trị bị thiếu (<code>Non-Null</code>) và kiểm tra kiểu dữ liệu từng cột</p>
+  <div class="lesson-body">
+    <p>Sau khi xem vài dòng mẫu, bước tiếp theo là kiểm tra "hồ sơ sức khỏe" tổng thể của toàn bộ bảng dữ liệu thông qua hai công cụ trọng tâm: <b><code>df.shape</code></b> và <b><code>df.info()</code></b>.</p>
+    <div class="theory">
+      <h3>1. Giải mã thông tin từ <code>df.shape</code> và <code>df.info()</code> (PDF tr. 15)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Lệnh</th><th>Loại</th><th>Thông tin trả về</th></tr></thead>
+          <tbody>
+            <tr><td><code>df.shape</code></td><td>Thuộc tính (không có <code>()</code>)</td><td>Một <code>tuple</code> 2 số: <code>(số_hàng, số_cột)</code>. Ví dụ <code>(1200, 8)</code> nghĩa là 1.200 dòng, 8 cột.</td></tr>
+            <tr><td><code>df.info()</code></td><td>Phương thức (có <code>()</code>)</td><td>In tổng quan: số hàng, số cột, tên cột, <b><code>Non-Null Count</code></b> (số ô không trống), <b><code>Dtype</code></b> (kiểu dữ liệu) và mức tiêu hao RAM.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-risk">
+        <div class="risk-title">CẠM BẪY CÚ PHÁP: THÊM NGOẶC <code>()</code> VÀO <code>df.shape</code></div>
+        <div class="risk-context">Bối cảnh: Sinh viên muốn kiểm tra kích thước bảng <code>df</code>.</div>
+        <div class="risk-grid">
+          <div class="risk-card fatal">
+            <div class="risk-head">⛔ GỌI NHẦM NHƯ HÀM</div>
+            <div class="risk-code">print(df.shape())</div>
+            <div class="risk-res">TypeError: 'tuple' object is not callable</div>
+            <div class="risk-explain"><code>df.shape</code> là thuộc tính chứa sẵn một <code>tuple</code>, không phải hàm nên không được viết thêm cặp ngoặc tròn <code>()</code>!</div>
+          </div>
+          <div class="risk-card safe">
+            <div class="risk-head">✅ DÙNG ĐÚNG THUỘC TÍNH</div>
+            <div class="risk-code">hang, cot = df.shape</div>
+            <div class="risk-res">Giải nén được ngay số hàng &amp; số cột</div>
+            <div class="risk-explain">Viết <code>df.shape</code> không có <code>()</code> và có thể giải nén trực tiếp vào 2 biến <code>hang, cot</code>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-playground" data-playground="8">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 05 (PDF tr. 15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Khach": ["An", "Bình", "Chi", "Dũng"],
+    "Tuoi": ["22", "25", "Chưa rõ", "30"],
+    "Chi_tieu": [85000, None, 120000, 60000]
+})
+hang, cot = df.shape
+print(f"Kích thước: {hang} hàng x {cot} cột\n")
+df.info()</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 05" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Khach": ["An", "Bình", "Chi", "Dũng"],
+    "Tuoi": ["22", "25", "Chưa rõ", "30"],
+    "Chi_tieu": [85000, None, 120000, 60000]
+})
+hang, cot = df.shape
+print(f"Kích thước: {hang} hàng x {cot} cột\n")
+df.info()</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="concept-box"><b><span class="theory-badge tb-concept">Đọc vị kết quả df.info()</span></b> Hãy quan sát hai dấu hiệu cảnh báo trong kết quả Ví dụ 05 trên:<br>1. Cột <code>Chi_tieu</code> chỉ có <b><code>3 non-null</code></b> trên tổng số <b>4 hàng</b> → Có 1 giá trị bị thiếu (<code>NaN</code>)!<br>2. Cột <code>Tuoi</code> mang kiểu <b><code>object</code></b> (chuỗi/hỗn hợp) thay vì <code>int64</code> → Vì có ô chứa chữ <code>"Chưa rõ"</code>, cần làm sạch trước khi tính tuổi trung bình!</div>
+
+      <div class="py-playground practice" data-playground="9">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 04 · Lấy kích thước bảng và xem info()</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Bạc xỉu"],
+    "Gia": [20000, 25000, 30000],
+    "Ton": [40, 25, None]
+})
+so_hang, so_cot = df. ...
+print(f"Bảng có {so_hang} dòng và {so_cot} cột")
+df. ...()</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 04" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Bạc xỉu"],
+    "Gia": [20000, 25000, 30000],
+    "Ton": [40, 25, None]
+})
+so_hang, so_cot = df. ...
+print(f"Bảng có {so_hang} dòng và {so_cot} cột")
+df. ...()</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 04</summary><pre class="py-highlight">so_hang, so_cot = df.shape
+print(f"Bảng có {so_hang} dòng và {so_cot} cột")
+df.info()</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Khi chạy <code>df.info()</code> trên bảng có 100 hàng, cột <code>"Email"</code> ghi <code>92 non-null</code> và cột <code>"Do_tuoi"</code> ghi kiểu <code>object</code>. Điều đó cho biết điều gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate4" value="0"><span><b>A.</b> Bảng không có dữ liệu thiếu nào</span></label><label class="choice"><input type="radio" name="gate4" value="1"><span><b>B.</b> Cột Email bị thiếu 8 giá trị và cột Do_tuoi đang chứa giá trị không thuần số cần làm sạch</span></label><label class="choice"><input type="radio" name="gate4" value="2"><span><b>C.</b> Cột Do_tuoi có 92 số nguyên hợp lệ</span></label></div><button type="button" class="btn teal" data-check="4">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg4" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="4" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 06 -->
+<section class="lesson card" id="lesson5" data-lesson="5">
+  <div class="stephead"><span class="tag">MỤC 06/10</span><span class="pill">PDF tr. 16–17</span></div>
+  <h2>Thống kê mô tả (<code>describe()</code>) &amp; Tư duy phát hiện bất thường</h2>
+  <p class="lead">Tóm tắt 8 chỉ số định lượng và phát hiện giá trị ngoại lai (outlier) vô lý trong dữ liệu</p>
+  <div class="lesson-body">
+    <p>Hàm <b><code>df.describe()</code></b> tính toán một lượt các đại lượng thống kê mô tả cho toàn bộ các cột chứa số. Tuy nhiên, như slide bài giảng (PDF tr. 17) nhấn mạnh: <em>"Phân tích dữ liệu không chỉ gõ code thành công, mà cần hiểu ý nghĩa của kết quả!"</em></p>
+    <div class="theory">
+      <h3>1. Ý nghĩa 8 chỉ số của <code>df.describe()</code> (PDF tr. 16)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Chỉ số</th><th>Ý nghĩa thống kê</th><th>Cách đọc nhanh trong kinh doanh</th></tr></thead>
+          <tbody>
+            <tr><td><code>count</code></td><td>Số dòng hợp lệ (không trống / không <code>NaN</code>)</td><td>So với tổng số hàng để biết có thiếu dữ liệu không.</td></tr>
+            <tr><td><code>mean</code> &amp; <code>std</code></td><td>Trung bình cộng &amp; Độ lệch chuẩn</td><td><code>std</code> càng lớn, mức biến động giữa các đơn hàng càng mạnh.</td></tr>
+            <tr><td><code>min</code> &amp; <code>max</code></td><td>Giá trị nhỏ nhất &amp; lớn nhất</td><td><b>Cửa sổ phát hiện lỗi nhập liệu!</b> (ví dụ tuổi = <code>200</code> hoặc giá = <code>-5000</code>).</td></tr>
+            <tr><td><code>25%</code>, <code>50%</code>, <code>75%</code></td><td>Các điểm tứ phân vị (<code>50%</code> là trung vị)</td><td><code>50%</code> ít bị nhiễu bởi giá trị cực lớn so với <code>mean</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Tư duy phân tích dữ liệu (PDF tr. 17): Bắt lỗi bằng <code>info()</code> &amp; <code>describe()</code></h3>
+      <div class="visual-risk">
+        <div class="risk-title">HAI BẤT THƯỜNG ĐIỂN HÌNH ĐƯỢC PHÁT HIỆN NHỜ KHÁM PHÁ DỮ LIỆU</div>
+        <div class="risk-context">Bối cảnh: Kiểm tra bảng hồ sơ khách hàng NeuTech Coffee trước khi phân tích phân khúc.</div>
+        <div class="risk-grid">
+          <div class="risk-card bad">
+            <div class="risk-head">⚠️ BẤT THƯỜNG 1: Sai kiểu ở <code>df.info()</code></div>
+            <div class="risk-code">Tuoi    100 non-null   object</div>
+            <div class="risk-res">Dấu hiệu: Có chuỗi ký tự lẫn trong cột số!</div>
+            <div class="risk-explain">Cột tuổi lẽ ra phải là <code>int64</code>/<code>float64</code>. Nếu là <code>object</code> nghĩa là có dòng nhập chữ như <code>"25 tuổi"</code> hoặc <code>"N/A"</code>, cần dọn sạch rồi mới ép kiểu số.</div>
+          </div>
+          <div class="risk-card fatal">
+            <div class="risk-head">⛔ BẤT THƯỜNG 2: Ngoại lai ở <code>df.describe()</code></div>
+            <div class="risk-code">min: -5.0   |   max: 200.0</div>
+            <div class="risk-res">Dấu hiệu: Con số hợp lệ về máy tính nhưng vô lý về thực tế!</div>
+            <div class="risk-explain">Tuổi khách hàng không thể bằng <code>-5</code> hay <code>200</code>. Nếu không lọc bỏ trước, giá trị <code>200</code> sẽ kéo sai lệch tuổi trung bình của cả tập dữ liệu!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-playground" data-playground="10">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 06 (PDF tr. 16–17)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Khach": ["An", "Bình", "Chi", "Dũng", "Em"],
+    "Tuoi": [22, 24, 200, 26, 28],
+    "Chi_tieu": [50000, 65000, 70000, 80000, 95000]
+})
+print(df.describe().round(1))
+print("\nThống kê cả cột chữ với include='all':")
+print(df.describe(include="all").round(1))</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 06" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Khach": ["An", "Bình", "Chi", "Dũng", "Em"],
+    "Tuoi": [22, 24, 200, 26, 28],
+    "Chi_tieu": [50000, 65000, 70000, 80000, 95000]
+})
+print(df.describe().round(1))
+print("\nThống kê cả cột chữ với include='all':")
+print(df.describe(include="all").round(1))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="11">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 05 · Phân tích thống kê describe() &amp; đọc chỉ số</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({"Doanh_thu": [100, 120, 140, 160, 180]})
+tk = df. ...()
+print(tk)
+print("Trung bình (mean):", tk.loc["...", "Doanh_thu"])
+print("Trung vị (50%):", tk.loc["...", "Doanh_thu"])
+# Kết quả mong đợi: mean: 140.0 | 50%: 140.0</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 05" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({"Doanh_thu": [100, 120, 140, 160, 180]})
+tk = df. ...()
+print(tk)
+print("Trung bình (mean):", tk.loc["...", "Doanh_thu"])
+print("Trung vị (50%):", tk.loc["...", "Doanh_thu"])
+# Kết quả mong đợi: mean: 140.0 | 50%: 140.0</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 05</summary><pre class="py-highlight">tk = df.describe()
+print(tk)
+print("Trung bình (mean):", tk.loc["mean", "Doanh_thu"])
+print("Trung vị (50%):", tk.loc["50%", "Doanh_thu"])</pre></details>
+      <div class="theory-tip"><b>💡 Quan sát thú vị từ Ví dụ 06:</b> Chỉ cần một khách nhập nhầm tuổi là <code>200</code>, giá trị trung bình (<code>mean = 60.0</code>) bị kéo vọt lên gấp đôi trung vị (<code>50% = 26.0</code>)! Do đó luôn so sánh <code>mean</code> với <code>50%</code> và kiểm tra <code>min</code>/<code>max</code>.</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Khi chạy <code>df.describe()</code>, thấy cột <code>"Độ tuổi"</code> có <code>max = 200</code>. Hành động chuyên nghiệp đầu tiên là gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate5" value="0"><span><b>A.</b> Chấp nhận luôn vì phần mềm tự tính đúng</span></label><label class="choice"><input type="radio" name="gate5" value="1"><span><b>B.</b> Nhận diện đây là giá trị ngoại lai bất thường, kiểm tra lại dòng dữ liệu đó để làm sạch</span></label><label class="choice"><input type="radio" name="gate5" value="2"><span><b>C.</b> Xóa toàn bộ cột Độ tuổi khỏi bảng</span></label></div><button type="button" class="btn teal" data-check="5">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg5" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="5" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 07 -->
+<section class="lesson card" id="lesson6" data-lesson="6">
+  <div class="stephead"><span class="tag">MỤC 07/10</span><span class="pill">PDF tr. 18–20</span></div>
+  <h2>Chỉ mục (<code>Index</code>) &amp; Truy xuất dữ liệu theo cột</h2>
+  <p class="lead">Phân biệt hai trục chỉ mục của DataFrame và sự khác nhau giữa <code>df['Cột']</code> vs <code>df[['Cột']]</code></p>
+  <div class="lesson-body">
+    <p><b>Chỉ mục (Index)</b> là nhãn gắn dọc theo các trục dữ liệu. Nếu <code>Series</code> chỉ có 1 trục, thì <code>DataFrame</code> có <b>2 trục</b>: trục hàng (<code>df.index</code>) và trục cột (<code>df.columns</code>).</p>
+    <div class="theory">
+      <h3>1. Lấy 1 cột vs. Lấy nhiều cột (PDF tr. 20)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Cú pháp</th><th>Kiểu dữ liệu trả về</th><th>Khi nào sử dụng?</th></tr></thead>
+          <tbody>
+            <tr><td><code>df["Cột_1"]</code></td><td><code>Series</code> (1 chiều)</td><td>Khi cần tính toán thống kê trên 1 cột (<code>.mean()</code>, <code>.sum()</code>) hoặc tạo mặt nạ lọc.</td></tr>
+            <tr><td><code>df[["Cột_1"]]</code></td><td><code>DataFrame</code> (2 chiều)</td><td>Khi muốn giữ cấu trúc bảng 2D cho dù chỉ chọn 1 cột.</td></tr>
+            <tr><td><code>df[["Cột_1", "Cột_2"]]</code></td><td><code>DataFrame</code> (2 chiều)</td><td>Khi trích xuất bảng con gồm nhiều cột nghiệp vụ cùng lúc (bắt buộc 2 cặp ngoặc vuông <code>[[ ]]</code>!).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-risk">
+        <div class="risk-title">LỖI KINH ĐIỂN: QUÊN CẶP NGOẶC VUÔNG THỨ HAI KHI CHỌN NHIỀU CỘT</div>
+        <div class="risk-context">Bối cảnh: Muốn chọn 2 cột <code>"Mon"</code> và <code>"Gia"</code> từ bảng <code>df</code>.</div>
+        <div class="risk-grid">
+          <div class="risk-card fatal">
+            <div class="risk-head">⛔ CHỈ DÙNG 1 CẶP NGOẶC <code>df[...]</code></div>
+            <div class="risk-code">df["Mon", "Gia"]</div>
+            <div class="risk-res">KeyError: ('Mon', 'Gia')</div>
+            <div class="risk-explain">Pandas hiểu nhầm bạn đang tìm <b>một cột duy nhất</b> có tên là tuple <code>('Mon', 'Gia')</code> và báo lỗi không tìm thấy!</div>
+          </div>
+          <div class="risk-card safe">
+            <div class="risk-head">✅ DÙNG 2 CẶP NGOẶC <code>df[[...]]</code></div>
+            <div class="risk-code">df[["Mon", "Gia"]]</div>
+            <div class="risk-res">Trả về bảng DataFrame gồm 2 cột</div>
+            <div class="risk-explain">Ngoặc ngoài là thao tác chọn của <code>df[...]</code>; ngoặc trong là một <code>list</code> chứa danh sách tên cột <code>["Mon", "Gia"]</code>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-playground" data-playground="12">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 07 (PDF tr. 19–20)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Trà đào"],
+    "Gia": [20000, 25000, 35000],
+    "So_ly": [10, 15, 8]
+})
+cot_gia = df["Gia"]
+bang_1_cot = df[["Gia"]]
+bang_2_cot = df[["Mon", "So_ly"]]
+
+print("Kiểu df['Gia']:", type(cot_gia).__name__)
+print("Kiểu df[['Gia']]:", type(bang_1_cot).__name__)
+print("\nBảng con 2 cột:\n", bang_2_cot)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 07" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Trà đào"],
+    "Gia": [20000, 25000, 35000],
+    "So_ly": [10, 15, 8]
+})
+cot_gia = df["Gia"]
+bang_1_cot = df[["Gia"]]
+bang_2_cot = df[["Mon", "So_ly"]]
+
+print("Kiểu df['Gia']:", type(cot_gia).__name__)
+print("Kiểu df[['Gia']]:", type(bang_1_cot).__name__)
+print("\nBảng con 2 cột:\n", bang_2_cot)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="13">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 06 · Trích xuất cột &amp; bảng con 2 cột</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Bạc xỉu"],
+    "Gia": [20000, 25000, 30000],
+    "Doanh_thu": [200000, 375000, 300000]
+})
+# Lấy bảng con gồm 2 cột "Mon" và "Doanh_thu":
+bang_con = df[...]
+tong_dt = df[...].sum()
+print(bang_con)
+print("Tổng doanh thu:", tong_dt)
+# Kết quả mong đợi: Tổng doanh thu: 875000</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 06" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Bạc xỉu"],
+    "Gia": [20000, 25000, 30000],
+    "Doanh_thu": [200000, 375000, 300000]
+})
+# Lấy bảng con gồm 2 cột "Mon" và "Doanh_thu":
+bang_con = df[...]
+tong_dt = df[...].sum()
+print(bang_con)
+print("Tổng doanh thu:", tong_dt)
+# Kết quả mong đợi: Tổng doanh thu: 875000</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 06</summary><pre class="py-highlight">bang_con = df[["Mon", "Doanh_thu"]]
+tong_dt = df["Doanh_thu"].sum()</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Câu lệnh nào trích xuất đúng hai cột <code>"Mon"</code> và <code>"Gia"</code> thành một <code>DataFrame</code> mới?</p><div class="choices"><label class="choice"><input type="radio" name="gate6" value="0"><span><b>A.</b> df["Mon", "Gia"]</span></label><label class="choice"><input type="radio" name="gate6" value="1"><span><b>B.</b> df[["Mon", "Gia"]]</span></label><label class="choice"><input type="radio" name="gate6" value="2"><span><b>C.</b> df("Mon", "Gia")</span></label></div><button type="button" class="btn teal" data-check="6">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg6" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="6" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 08 -->
+<section class="lesson card" id="lesson7" data-lesson="7">
+  <div class="stephead"><span class="tag">MỤC 08/10</span><span class="pill">PDF tr. 21</span></div>
+  <h2>Truy xuất theo hàng &amp; cột: <code>df.loc</code> vs <code>df.iloc</code></h2>
+  <p class="lead">Phân biệt rõ truy xuất theo nhãn tên (<code>loc</code>) và truy xuất theo vị trí số nguyên (<code>iloc</code>)</p>
+  <div class="lesson-body">
+    <p>Để chọn đồng thời cả <b>hàng</b> và <b>cột</b> theo tọa độ 2 chiều <code>[chọn_hàng, chọn_cột]</code>, Pandas cung cấp cặp công cụ quyền năng <b><code>.loc</code></b> (location — theo nhãn) và <b><code>.iloc</code></b> (integer location — theo chỉ số nguyên).</p>
+    <div class="theory">
+      <h3>1. Bảng so sánh trực diện <code>.loc</code> và <code>.iloc</code> (PDF tr. 21)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Tiêu chí</th><th><code>df.loc[hàng, cột]</code></th><th><code>df.iloc[hàng, cột]</code></th></tr></thead>
+          <tbody>
+            <tr><td><b>Cách xác định</b></td><td>Theo <b>tên nhãn</b> (<code>"M2"</code>, <code>"Gia"</code>)</td><td>Theo <b>vị trí số nguyên</b> bắt đầu từ <code>0</code> (<code>1</code>, <code>1</code>)</td></tr>
+            <tr><td><b>Cắt lát (Slicing)</b></td><td><b>Bao gồm cả điểm cuối</b> (<code>loc['M1':'M2']</code> lấy cả M1 và M2)</td><td><b>Không gồm điểm cuối</b> (<code>iloc[0:2]</code> chỉ lấy 0 và 1)</td></tr>
+            <tr><td><b>Điều kiện lọc</b></td><td>Hỗ trợ truyền thẳng mặt nạ Boolean <code>df.loc[mask, cols]</code></td><td>Không nhận trực tiếp tên cột dạng chuỗi</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="visual-risk">
+        <div class="risk-title">ĐIỂM KHÁC BIỆT DỄ NHẦM NHẤT: CẮT LÁT VỚI <code>loc</code> VS <code>iloc</code></div>
+        <div class="risk-context">Bối cảnh: Bảng <code>df</code> có chỉ mục mặc định <code>0, 1, 2, 3</code> (4 dòng).</div>
+        <div class="risk-grid">
+          <div class="risk-card bad">
+            <div class="risk-head">📌 <code>df.loc[0:2, ["Mon", "Gia"]]</code></div>
+            <div class="risk-code">Lấy các nhãn từ 0 ĐẾN 2</div>
+            <div class="risk-res">Trả về 3 dòng (0, 1, 2)</div>
+            <div class="risk-explain"><code>.loc</code> xem <code>0</code> và <code>2</code> là tên nhãn nên <b>tính cả điểm cuối 2</b>.</div>
+          </div>
+          <div class="risk-card safe">
+            <div class="risk-head">📌 <code>df.iloc[0:2, 0:2]</code></div>
+            <div class="risk-code">Lấy vị trí 0 ĐẾN TRƯỚC 2</div>
+            <div class="risk-res">Trả về 2 dòng (0, 1) &amp; 2 cột (0, 1)</div>
+            <div class="risk-explain"><code>.iloc</code> tuân theo quy tắc slicing chuẩn của Python: <code>start</code> lấy, <code>stop</code> bỏ!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-playground" data-playground="14">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 08 (PDF tr. 21)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Bạc xỉu", "Trà đào"],
+    "Gia": [20000, 25000, 30000, 35000],
+    "So_ly": [10, 15, 12, 8]
+}, index=["M1", "M2", "M3", "M4"])
+
+print("1 ô bằng loc:", df.loc["M2", "Gia"])
+print("1 ô bằng iloc:", df.iloc[1, 1])
+print("\nCắt lát loc['M1':'M3'] (lấy cả M3):")
+print(df.loc["M1":"M3", ["Mon", "Gia"]])
+print("\nCắt lát iloc[0:2, 0:2] (chỉ lấy dòng 0, 1):")
+print(df.iloc[0:2, 0:2])</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 08" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Bạc xỉu", "Trà đào"],
+    "Gia": [20000, 25000, 30000, 35000],
+    "So_ly": [10, 15, 12, 8]
+}, index=["M1", "M2", "M3", "M4"])
+
+print("1 ô bằng loc:", df.loc["M2", "Gia"])
+print("1 ô bằng iloc:", df.iloc[1, 1])
+print("\nCắt lát loc['M1':'M3'] (lấy cả M3):")
+print(df.loc["M1":"M3", ["Mon", "Gia"]])
+print("\nCắt lát iloc[0:2, 0:2] (chỉ lấy dòng 0, 1):")
+print(df.iloc[0:2, 0:2])</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="15">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 07 · Truy xuất chính xác bằng loc và iloc</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Trà đào"],
+    "Gia": [20000, 25000, 35000]
+}, index=["A", "B", "C"])
+
+gia_c = df.loc[..., "Gia"]
+mon_dau = df.iloc[..., ...]
+print(f"Giá C: {gia_c} | Món đầu: {mon_dau}")
+# Kết quả mong đợi: Giá C: 35000 | Món đầu: Đen</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 07" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Trà đào"],
+    "Gia": [20000, 25000, 35000]
+}, index=["A", "B", "C"])
+
+gia_c = df.loc[..., "Gia"]
+mon_dau = df.iloc[..., ...]
+print(f"Giá C: {gia_c} | Món đầu: {mon_dau}")
+# Kết quả mong đợi: Giá C: 35000 | Món đầu: Đen</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 07</summary><pre class="py-highlight">gia_c = df.loc["C", "Gia"]
+mon_dau = df.iloc[0, 0]</pre></details>
+      <div class="theory-tip"><b>💡 Mẹo ghi nhớ nhanh:</b> Chữ <b><code>i</code></b> trong <code>iloc</code> là viết tắt của <b>Integer</b> (số nguyên) — chỉ làm việc với vị trí <code>0, 1, 2...</code>. Không có chữ <code>i</code> (<code>loc</code>) là làm việc với <b>nhãn tên</b>!</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Với bảng <code>df</code> có chỉ mục mặc định <code>0, 1, 2, 3</code>, biểu thức <code>df.iloc[0:2]</code> trả về bao nhiêu dòng?</p><div class="choices"><label class="choice"><input type="radio" name="gate7" value="0"><span><b>A.</b> 3 dòng (vị trí 0, 1, 2)</span></label><label class="choice"><input type="radio" name="gate7" value="1"><span><b>B.</b> 2 dòng (vị trí 0 và 1)</span></label><label class="choice"><input type="radio" name="gate7" value="2"><span><b>C.</b> 1 dòng (chỉ vị trí 2)</span></label></div><button type="button" class="btn teal" data-check="7">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg7" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="7" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 09 -->
+<section class="lesson card" id="lesson8" data-lesson="8">
+  <div class="stephead"><span class="tag">MỤC 09/10</span><span class="pill">PDF tr. 22–24</span></div>
+  <h2>Lọc dữ liệu với Mặt nạ Boolean (<code>&amp;</code>, <code>|</code>, <code>~</code>)</h2>
+  <p class="lead">Cơ chế 2 bước tạo mặt nạ True/False và quy tắc ngoặc đơn khi lọc nhiều điều kiện</p>
+  <div class="lesson-body">
+    <p>Trong thực tế phân tích, ta liên tục đặt câu hỏi kiểu: <em>"Tìm các đơn hàng Trà đào có số ly ≥ 3 ở khu vực Nội thành"</em>. Pandas thực hiện điều này bằng cơ chế <b>Mặt nạ Boolean (Boolean Masking)</b>.</p>
+    <div class="theory">
+      <h3>1. Nguyên tắc lọc 2 bước trong Pandas (PDF tr. 23)</h3>
+      <div class="visual-pipeline">
+        <div class="pipeline-title">CƠ CHẾ LỌC DỮ LIỆU 2 BƯỚC (BOOLEAN MASKING)</div>
+        <div class="pipeline-grid">
+          <div class="pipe-node"><div class="pipe-icon">📊</div><div class="pipe-name">Bảng gốc <code>df</code></div><div class="pipe-sub">Tất cả các dòng</div></div>
+          <div class="pipe-arrow"><code>df['Gia'] &gt;= 30000</code>→</div>
+          <div class="pipe-node highlight"><div class="pipe-icon">🎭</div><div class="pipe-name">Bước 1: Tạo mặt nạ</div><div class="pipe-sub"><code>[False, False, True, True]</code></div></div>
+          <div class="pipe-arrow"><code>df[mask]</code>→</div>
+          <div class="pipe-node highlight"><div class="pipe-icon">✅</div><div class="pipe-name">Bước 2: Ốp mặt nạ</div><div class="pipe-sub">Chỉ giữ lại các dòng <code>True</code></div></div>
+        </div>
+      </div>
+
+      <div class="py-playground" data-playground="16">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 09 (PDF tr. 23)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Bạc xỉu", "Trà đào"],
+    "Gia": [20000, 25000, 30000, 35000]
+})
+# Bước 1: Tạo mặt nạ True/False
+mat_na = df["Gia"] &gt;= 30000
+print("--- Mặt nạ Boolean ---")
+print(mat_na)
+
+# Bước 2: Ốp mặt nạ lên DataFrame
+print("\n--- Kết quả lọc ---")
+print(df[mat_na])</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 09" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Bạc xỉu", "Trà đào"],
+    "Gia": [20000, 25000, 30000, 35000]
+})
+# Bước 1: Tạo mặt nạ True/False
+mat_na = df["Gia"] >= 30000
+print("--- Mặt nạ Boolean ---")
+print(mat_na)
+
+# Bước 2: Ốp mặt nạ lên DataFrame
+print("\n--- Kết quả lọc ---")
+print(df[mat_na])</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Lọc nhiều điều kiện với <code>&amp;</code>, <code>|</code>, <code>~</code> (PDF tr. 24)</h3>
+      <div class="visual-hierarchy">
+        <div class="hierarchy-title">BA TOÁN TỬ KẾT HỢP MẶT NẠ TRONG PANDAS</div>
+        <div class="tier-list">
+          <div class="tier-item t1"><span class="tier-badge">VÀ (AND)</span><span class="tier-code">(đk1) &amp; (đk2)</span><span class="tier-desc">Chỉ giữ dòng thỏa mãn <b>đồng thời cả hai</b> điều kiện. Không dùng từ khóa <code>and</code>!</span></div>
+          <div class="tier-item t2"><span class="tier-badge">HOẶC (OR)</span><span class="tier-code">(đk1) | (đk2)</span><span class="tier-desc">Giữ dòng thỏa mãn <b>ít nhất một</b> trong các điều kiện. Không dùng từ khóa <code>or</code>!</span></div>
+          <div class="tier-item t3"><span class="tier-badge">PHỦ ĐỊNH (NOT)</span><span class="tier-code">~(đk1)</span><span class="tier-desc">Đảo ngược <code>True ↔ False</code> (giữ các dòng <b>không</b> thỏa điều kiện). Không dùng <code>not</code>!</span></div>
+        </div>
+      </div>
+
+      <div class="visual-risk">
+        <div class="risk-title">HAI LỖI CÚ PHÁP KINH ĐIỂN KHI LỌC ĐA ĐIỀU KIỆN</div>
+        <div class="risk-context">Bối cảnh: Lọc các đơn hàng có <code>Gia &gt;= 25000</code> VÀ <code>So_ly &gt;= 3</code>.</div>
+        <div class="risk-grid">
+          <div class="risk-card fatal">
+            <div class="risk-head">⛔ QUÊN NGOẶC ĐƠN HOẶC DÙNG <code>and</code></div>
+            <div class="risk-code">df[df['Gia'] &gt;= 25000 &amp; df['So_ly'] &gt;= 3]</div>
+            <div class="risk-res">TypeError / ValueError</div>
+            <div class="risk-explain">Toán tử <code>&amp;</code> có độ ưu tiên cao hơn <code>&gt;=</code> nên Python tính <code>25000 &amp; df['So_ly']</code> trước và gây lỗi ngay!</div>
+          </div>
+          <div class="risk-card safe">
+            <div class="risk-head">✅ BỌC NGOẶC ĐƠN TỪNG ĐIỀU KIỆN</div>
+            <div class="risk-code">df[(df['Gia'] &gt;= 25000) &amp; (df['So_ly'] &gt;= 3)]</div>
+            <div class="risk-res">Lọc chính xác các dòng thỏa cả 2</div>
+            <div class="risk-explain">Luôn nhớ: <b>Mỗi điều kiện bắt buộc bọc trong cặp ngoặc đơn <code>( )</code>!</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="py-playground" data-playground="17">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 10 (PDF tr. 24)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Trà đào", "Bạc xỉu"],
+    "Danh_muc": ["Cà phê", "Cà phê", "Trà", "Cà phê"],
+    "Gia": [20000, 25000, 35000, 30000],
+    "Trang_thai": ["Hoàn tất", "Hoàn tất", "Hủy", "Hoàn tất"]
+})
+# Điều kiện: (Danh mục là Cà phê VÀ Giá >= 25000) VÀ (KHÔNG bị Hủy)
+kq = df[(df["Danh_muc"] == "Cà phê") &amp; (df["Gia"] &gt;= 25000) &amp; ~(df["Trang_thai"] == "Hủy")]
+print(kq)</code></pre>
+        <textarea class="py-editor" aria-label="Chỉnh sửa mã Pandas ví dụ 10" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Cà phê đen", "Cà phê sữa", "Trà đào", "Bạc xỉu"],
+    "Danh_muc": ["Cà phê", "Cà phê", "Trà", "Cà phê"],
+    "Gia": [20000, 25000, 35000, 30000],
+    "Trang_thai": ["Hoàn tất", "Hoàn tất", "Hủy", "Hoàn tất"]
+})
+# Điều kiện: (Danh mục là Cà phê VÀ Giá >= 25000) VÀ (KHÔNG bị Hủy)
+kq = df[(df["Danh_muc"] == "Cà phê") & (df["Gia"] >= 25000) & ~(df["Trang_thai"] == "Hủy")]
+print(kq)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <div class="py-playground practice" data-playground="18">
+        <div class="py-toolbar"><span class="py-caption">🎯 THỰC HÀNH 08 · Lọc nhiều điều kiện bằng &amp; và |</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Trà đào", "Matcha"],
+    "Khu_vuc": ["Nội thành", "Ngoại thành", "Nội thành", "Ngoại thành"],
+    "Thanh_toan": [60000, 120000, 40000, 80000]
+})
+# Lọc đơn (ở Nội thành HOẶC Thanh_toan >= 100000):
+uu_tien = df[(df["Khu_vuc"] == "Nội thành") ... (df["Thanh_toan"] &gt;= ...)]
+print(uu_tien)
+# Kết quả mong đợi: 3 dòng (Đen, Sữa, Trà đào)</code></pre>
+        <textarea class="py-editor" aria-label="Thực hành 08" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Mon": ["Đen", "Sữa", "Trà đào", "Matcha"],
+    "Khu_vuc": ["Nội thành", "Ngoại thành", "Nội thành", "Ngoại thành"],
+    "Thanh_toan": [60000, 120000, 40000, 80000]
+})
+# Lọc đơn (ở Nội thành HOẶC Thanh_toan >= 100000):
+uu_tien = df[(df["Khu_vuc"] == "Nội thành") ... (df["Thanh_toan"] >= ...)]
+print(uu_tien)
+# Kết quả mong đợi: 3 dòng (Đen, Sữa, Trà đào)</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm "✎ Sửa code" để thay các dấu ... rồi bấm ▶ Run.</pre></div>
+      </div>
+      <details class="hint"><summary>Xem lời giải mẫu Thực hành 08</summary><pre class="py-highlight">uu_tien = df[(df["Khu_vuc"] == "Nội thành") | (df["Thanh_toan"] >= 100000)]</pre></details>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Cách viết nào lọc đúng các dòng có <code>Gia &gt;= 25000</code> VÀ <code>So_ly &gt; 2</code> trong Pandas?</p><div class="choices"><label class="choice"><input type="radio" name="gate8" value="0"><span><b>A.</b> df[df['Gia'] &gt;= 25000 and df['So_ly'] &gt; 2]</span></label><label class="choice"><input type="radio" name="gate8" value="1"><span><b>B.</b> df[(df['Gia'] &gt;= 25000) &amp; (df['So_ly'] &gt; 2)]</span></label><label class="choice"><input type="radio" name="gate8" value="2"><span><b>C.</b> df[df['Gia'] &gt;= 25000 &amp; df['So_ly'] &gt; 2]</span></label></div><button type="button" class="btn teal" data-check="8">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg8" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="8" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- MỤC 10 -->
+<section class="lesson card" id="lesson9" data-lesson="9">
+  <div class="stephead"><span class="tag">MỤC 10/10</span><span class="pill">PDF tr. 25</span></div>
+  <h2>Case study tổng hợp Pandas &amp; Tổng kết Buổi 4</h2>
+  <p class="lead">Kết hợp khám phá, phát hiện ngoại lai, truy xuất và lọc đa điều kiện trên dữ liệu NeuTech Coffee</p>
+  <div class="lesson-body">
+    <p>Mục cuối cùng kết nối toàn bộ hộp đồ nghề Pandas của Buổi 4 trên một tập dữ liệu khách hàng &amp; giao dịch giả lập tại NeuTech Coffee có chứa cả giá trị thiếu (<code>None</code>) và tuổi ngoại lai (<code>200</code>).</p>
+    <div class="theory">
+      <h3>1. Thực hành quy trình phân tích hoàn chỉnh từ đầu đến cuối</h3>
+      <div class="py-playground" data-playground="19">
+        <div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 11 (Case study tổng hợp)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div>
+        <pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    "Khach": ["An", "Bình", "Chi", "Dũng", "Em", "Giang"],
+    "Tuoi": [21, 200, 25, 29, -3, 24],
+    "Chi_tieu": [150000, 90000, 220000, None, 110000, 180000],
+    "VIP": [True, False, True, False, False, True]
+})
+
+print("1. Kích thước gốc:", df.shape)
+print("\n2. Phát hiện bất thường qua describe():")
+print(df.describe().round(1))
+
+# 3. Lọc giữ lại khách có tuổi hợp lệ (0 &lt; Tuoi &lt;= 100) và không thiếu Chi_tieu
+df_sach = df[(df["Tuoi"] &gt; 0) &amp; (df["Tuoi"] &lt;= 100) &amp; (df["Chi_tieu"].notna())]
+print("\n3. Bảng sạch (VIP &amp; hợp lệ):")
+print(df_sach.loc[df_sach["VIP"] == True, ["Khach", "Tuoi", "Chi_tieu"]])
+print("Tổng chi tiêu khách VIP hợp lệ:", int(df_sach.loc[df_sach["VIP"], "Chi_tieu"].sum()))</code></pre>
+        <textarea class="py-editor" aria-label="Case study tổng hợp Pandas" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    "Khach": ["An", "Bình", "Chi", "Dũng", "Em", "Giang"],
+    "Tuoi": [21, 200, 25, 29, -3, 24],
+    "Chi_tieu": [150000, 90000, 220000, None, 110000, 180000],
+    "VIP": [True, False, True, False, False, True]
+})
+
+print("1. Kích thước gốc:", df.shape)
+print("\n2. Phát hiện bất thường qua describe():")
+print(df.describe().round(1))
+
+# 3. Lọc giữ lại khách có tuổi hợp lệ (0 < Tuoi <= 100) và không thiếu Chi_tieu
+df_sach = df[(df["Tuoi"] > 0) & (df["Tuoi"] <= 100) & (df["Chi_tieu"].notna())]
+print("\n3. Bảng sạch (VIP & hợp lệ):")
+print(df_sach.loc[df_sach["VIP"] == True, ["Khach", "Tuoi", "Chi_tieu"]])
+print("Tổng chi tiêu khách VIP hợp lệ:", int(df_sach.loc[df_sach["VIP"], "Chi_tieu"].sum()))</textarea>
+        <div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để xem kết quả.</pre></div>
+      </div>
+
+      <h3>2. Tổng kết hộp đồ nghề Pandas Buổi 4 (PDF tr. 25)</h3>
+      <div class="responsive-table">
+        <table class="summary-table">
+          <thead><tr><th>Chuyên đề</th><th>Công cụ cốt lõi</th><th>Ghi nhớ vàng</th></tr></thead>
+          <tbody>
+            <tr><td><b>Cấu trúc dữ liệu</b></td><td><code>Series</code> (1D), <code>DataFrame</code> (2D: <code>columns</code>, <code>index</code>, <code>values</code>)</td><td>Mỗi cột của DataFrame là một Series dùng chung Index.</td></tr>
+            <tr><td><b>Khám phá dữ liệu</b></td><td><code>head()</code>, <code>tail()</code>, <code>sample()</code>, <code>shape</code>, <code>info()</code>, <code>describe()</code></td><td>Dùng <code>info()</code> bắt lỗi kiểu <code>object</code>/thiếu dữ liệu; dùng <code>describe()</code> bắt ngoại lai.</td></tr>
+            <tr><td><b>Truy xuất</b></td><td><code>df[col]</code>, <code>df[[c1, c2]]</code>, <code>loc</code>, <code>iloc</code></td><td><code>loc</code> dùng nhãn (tính điểm cuối); <code>iloc</code> dùng số nguyên (bỏ điểm cuối).</td></tr>
+            <tr><td><b>Lọc dữ liệu</b></td><td>Mặt nạ Boolean + <code>&amp;</code>, <code>|</code>, <code>~</code></td><td>Bắt buộc bọc từng điều kiện trong dấu ngoặc đơn <code>( )</code>!</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="business-box"><b><span class="theory-badge tb-biz">Bước tiếp theo</span> Kết nối sang Buổi 5 &amp; Buổi 6:</b> Khi đã thành thạo thao tác trên <code>DataFrame</code>, ở các buổi tiếp theo bạn sẽ học cách đọc/ghi hàng trăm nghìn dòng dữ liệu từ file <code>CSV</code>, <code>Excel</code>, làm sạch dữ liệu thiếu (<code>fillna</code>, <code>dropna</code>) và biến đổi/nhóm dữ liệu (<code>groupby</code>, <code>sort_values</code>).</div>
+      <div class="theory-tip"><b>🎉 Chúc mừng bạn đã hoàn thành 10 mục lý thuyết của Buổi 4!</b> Trả lời câu kiểm tra cuối để mở khóa bài tổng kết 8 câu và nhận <b>Chứng nhận Hoàn thành Buổi 4</b>.</div>
+    </div>
+  </div>
+  <div class="checkpoint"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Trong một quy trình phân tích bảng dữ liệu mới bằng Pandas, thứ tự thao tác hợp lý nhất là gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate9" value="0"><span><b>A.</b> Lọc xóa dữ liệu ngay lập tức trước khi xem bảng có những cột nào</span></label><label class="choice"><input type="radio" name="gate9" value="1"><span><b>B.</b> Xem mẫu (head/tail) → Kiểm tra cấu trúc &amp; kiểu (shape/info) → Thống kê bắt ngoại lai (describe) → Truy xuất và lọc</span></label><label class="choice"><input type="radio" name="gate9" value="2"><span><b>C.</b> In toàn bộ 1 triệu dòng ra màn hình bằng print(df)</span></label></div><button type="button" class="btn teal" data-check="9">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg9" aria-live="polite"></p></div>
+  <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="9" disabled>Tiếp tục →</button></div>
+</section>
+
+<!-- ĐÁNH GIÁ CUỐI BÀI -->
+<section id="finalLesson" class="lesson card" style="display:none">
+  <span class="tag">ĐÁNH GIÁ CUỐI BÀI</span>
+  <h2>Kiểm tra tổng kết &amp; chứng nhận</h2>
+  <p>Hoàn thành cả 10 mục trước khi làm 8 câu kiểm tra tổng kết. Cần <b>ít nhất 7/8 câu đúng</b> để nhận chứng nhận hoàn thành bài học.</p>
+  <div id="finalQuestions">
+    <fieldset class="final-item"><legend>1. Hai cấu trúc dữ liệu chính của thư viện Pandas là gì?</legend><label class="choice"><input type="radio" name="final0" value="0"><span>A. list và dict</span></label><label class="choice"><input type="radio" name="final0" value="1"><span>B. Series (1 chiều) và DataFrame (2 chiều)</span></label><label class="choice"><input type="radio" name="final0" value="2"><span>C. tuple và set</span></label></fieldset>
+    <fieldset class="final-item"><legend>2. Ba thuộc tính cốt lõi của DataFrame df gồm những gì?</legend><label class="choice"><input type="radio" name="final1" value="0"><span>A. df.columns, df.index, df.values</span></label><label class="choice"><input type="radio" name="final1" value="1"><span>B. df.head(), df.tail(), df.sample()</span></label><label class="choice"><input type="radio" name="final1" value="2"><span>C. df.loc, df.iloc, df.shape</span></label></fieldset>
+    <fieldset class="final-item"><legend>3. Lệnh nào trả về kích thước (số hàng, số cột) của DataFrame df?</legend><label class="choice"><input type="radio" name="final2" value="0"><span>A. df.shape()</span></label><label class="choice"><input type="radio" name="final2" value="1"><span>B. df.shape</span></label><label class="choice"><input type="radio" name="final2" value="2"><span>C. df.info</span></label></fieldset>
+    <fieldset class="final-item"><legend>4. Cột &quot;Độ tuổi&quot; khi chạy df.info() có dtype là object nghĩa là gì?</legend><label class="choice"><input type="radio" name="final3" value="0"><span>A. Dữ liệu cột đó thuần số nguyên</span></label><label class="choice"><input type="radio" name="final3" value="1"><span>B. Có chứa giá trị không phải số (như chuỗi), cần làm sạch và chuyển kiểu</span></label><label class="choice"><input type="radio" name="final3" value="2"><span>C. Cột đó không có dữ liệu nào</span></label></fieldset>
+    <fieldset class="final-item"><legend>5. Khi lấy một cột bằng df[&quot;Gia&quot;] vs df[[&quot;Gia&quot;]], kiểu trả về lần lượt là gì?</legend><label class="choice"><input type="radio" name="final4" value="0"><span>A. Series và DataFrame</span></label><label class="choice"><input type="radio" name="final4" value="1"><span>B. DataFrame và Series</span></label><label class="choice"><input type="radio" name="final4" value="2"><span>C. Cả hai đều là list</span></label></fieldset>
+    <fieldset class="final-item"><legend>6. Sự khác biệt giữa df.loc và df.iloc là gì?</legend><label class="choice"><input type="radio" name="final5" value="0"><span>A. loc truy xuất theo nhãn tên; iloc truy xuất theo vị trí số nguyên</span></label><label class="choice"><input type="radio" name="final5" value="1"><span>B. loc chỉ dùng cho Series; iloc chỉ dùng cho DataFrame</span></label><label class="choice"><input type="radio" name="final5" value="2"><span>C. Không có sự khác biệt nào</span></label></fieldset>
+    <fieldset class="final-item"><legend>7. Lọc đa điều kiện trong Pandas sử dụng các toán tử nào?</legend><label class="choice"><input type="radio" name="final6" value="0"><span>A. and, or, not</span></label><label class="choice"><input type="radio" name="final6" value="1"><span>B. &amp;, |, ~ (và mỗi điều kiện phải bọc trong ngoặc đơn)</span></label><label class="choice"><input type="radio" name="final6" value="2"><span>C. +, -, *</span></label></fieldset>
+    <fieldset class="final-item"><legend>8. Hàm nào giúp xem ngẫu nhiên n dòng dữ liệu để kiểm tra khách quan?</legend><label class="choice"><input type="radio" name="final7" value="0"><span>A. df.head(n)</span></label><label class="choice"><input type="radio" name="final7" value="1"><span>B. df.tail(n)</span></label><label class="choice"><input type="radio" name="final7" value="2"><span>C. df.sample(n)</span></label></fieldset>
+  </div>
+  <button id="gradeFinal" type="button" class="btn primary">✓ Chấm kiểm tra tổng kết</button>
+  <p id="finalGrade" class="check-result" aria-live="polite"></p>
+  <div id="certActions" class="cert-actions" style="display:none">
+    <h3>Hoàn thành bài học</h3>
+    <p>Bạn đã đạt yêu cầu. Nhấn nút để cấp chứng nhận và xuất ảnh.</p>
+    <button type="button" class="btn primary" id="issueCert">🎓 Hoàn thành bài học – Cấp chứng nhận</button>
+    <div id="certPane" style="display:none">
+      <canvas id="certCanvas" width="1600" height="1000" role="img" aria-label="Chứng nhận hoàn thành bài học"></canvas>
+      <div class="toolbar" style="justify-content:flex-start">
+        <button type="button" class="btn primary" id="downloadCert">↓ Tải chứng nhận PNG</button>
+        <button type="button" class="btn" id="copyCertImage">▣ Sao chép ảnh</button>
+        <button type="button" class="btn" id="renewCert">↻ Cập nhật thông tin / cấp lại</button>
+      </div>
+      <p id="certStatus" class="check-result" role="status" aria-live="polite" style="font-size:.89rem;margin:10px 0 0"></p>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<p class="footer">Tài liệu được biên soạn dựa trên PDF Bài 4 – Giới thiệu thư viện Pandas (25 trang). Hỗ trợ chạy mã Pandas thật qua Pyodide trên trình duyệt hoặc sao chép sang Google Colab.</p>
+</div>
+
+<script>
+// Pyodide WebWorker runner with real pandas package
+const PandasRunner = (() => {
+  const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+  const workerCode = String.raw`
+let pyPromise = null;
+async function getPy() {
+  if (!pyPromise) pyPromise = (async () => {
+    importScripts('${cdn}pyodide.js');
+    const py = await loadPyodide({ indexURL: '${cdn}' });
+    await py.loadPackage('pandas');
+    await py.runPythonAsync("import pandas as pd\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 1000)");
+    return py;
+  })();
+  try { return await pyPromise; } catch (err) { pyPromise = null; throw err; }
+}
+onmessage = async e => {
+  const { id, code } = e.data;
+  try {
+    const py = await getPy();
+    const prog = [
+      'import io, contextlib, json',
+      '_buf = io.StringIO()',
+      '_scope = {"__name__": "__main__"}',
+      'try:',
+      '    with contextlib.redirect_stdout(_buf):',
+      '        exec(compile(' + JSON.stringify(code) + ', "<bai_giang>", "exec"), _scope)',
+      '    _res = {"ok": True, "output": _buf.getvalue()}',
+      'except Exception as exc:',
+      '    _res = {"ok": False, "output": _buf.getvalue(), "error": type(exc).__name__ + ": " + str(exc)}',
+      'json.dumps(_res, ensure_ascii=False)'
+    ].join('\n');
+    const out = JSON.parse(await py.runPythonAsync(prog));
+    postMessage({ id, result: out });
+  } catch (err) {
+    postMessage({ id, error: String(err?.message || err) });
+  }
+};
+`;
+  let worker = null, seq = 0;
+  const pending = new Map();
+  function resetWorker() {
+    if (worker) { worker.terminate(); worker = null; }
+    for (const [, item] of pending) { clearTimeout(item.timeout); item.reject(new Error('Bộ chạy đã khởi tạo lại.')); }
+    pending.clear();
+  }
+  function getWorker() {
+    if (!worker) {
+      const blob = new Blob([workerCode], { type: 'text/javascript' }), url = URL.createObjectURL(blob);
+      worker = new Worker(url); URL.revokeObjectURL(url);
+      worker.onmessage = e => {
+        const { id, result, error } = e.data;
+        const item = pending.get(id); if (!item) return;
+        clearTimeout(item.timeout); pending.delete(id);
+        error ? item.reject(new Error(error)) : item.resolve(result);
+      };
+      worker.onerror = () => resetWorker();
+    }
+    return worker;
+  }
+  function run(code) {
+    return new Promise((resolve, reject) => {
+      const id = ++seq, w = getWorker();
+      const timeout = setTimeout(() => { resetWorker(); reject(new Error('Không kết nối được Pyodide CDN (cần Internet cho lần nạp Pandas đầu tiên). Hãy sao chép mã sang Google Colab để chạy.')); }, 85000);
+      pending.set(id, { resolve, reject, timeout });
+      w.postMessage({ id, code });
+    });
+  }
+  return { run };
+})();
+
+function pyEscape(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function highlightPython(src) {
+  const keywords = new Set(['import', 'from', 'as', 'if', 'elif', 'else', 'for', 'in', 'while', 'def', 'return', 'and', 'or', 'not', 'True', 'False', 'None', 'break', 'continue', 'is']);
+  const functions = new Set(['print', 'len', 'int', 'float', 'str', 'bool', 'list', 'tuple', 'set', 'dict', 'range', 'sum', 'round', 'min', 'max', 'type', 'Series', 'DataFrame', 'head', 'tail', 'sample', 'info', 'describe', 'mean', 'notna', 'get']);
+  let html = '', i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '#') { const nl = src.indexOf('\n', i), end = nl < 0 ? src.length : nl; html += '<span class="tok-comment">' + pyEscape(src.slice(i, end)) + '</span>'; i = end; continue; }
+    if (c === '"' || c === "'") {
+      let j = i + 1; while (j < src.length) { if (src[j] === '\\') { j += 2; continue; } if (src[j] === c) { j++; break; } j++; }
+      html += '<span class="tok-str">' + pyEscape(src.slice(i, j)) + '</span>'; i = j; continue;
+    }
+    const num = src.slice(i).match(/^\d+(\.\d+)?/);
+    if (num && (i === 0 || !/[a-zA-Z0-9_]/.test(src[i - 1]))) { html += '<span class="tok-num">' + num[0] + '</span>'; i += num[0].length; continue; }
+    const m = src.slice(i).match(/^[a-zA-Z_]\w*/);
+    if (m) { const v = m[0]; html += (keywords.has(v) ? '<span class="tok-key">' : functions.has(v) ? '<span class="tok-fn">' : '') + pyEscape(v) + (keywords.has(v) || functions.has(v) ? '</span>' : ''); i += v.length; continue; }
+    html += pyEscape(c); i++;
+  }
+  return html;
+}
+
+function initEditors() {
+  document.querySelectorAll('.py-playground').forEach(box => {
+    const code = box.querySelector('.py-highlight'), preview = box.querySelector('.py-preview'), editor = box.querySelector('.py-editor'), res = box.querySelector('.py-result'), out = box.querySelector('.py-output'), status = box.querySelector('.py-state'), runBtn = box.querySelector('.py-run');
+    const original = editor.value;
+    const refresh = () => { code.innerHTML = highlightPython(editor.value); };
+    refresh();
+    function toggle(force) {
+      const editing = typeof force === 'boolean' ? force : editor.hidden;
+      editor.hidden = !editing; preview.hidden = editing;
+      box.querySelector('.py-edit').textContent = editing ? '✓ Xem code đẹp' : '✎ Sửa code';
+      if (editing) editor.focus(); else refresh();
+    }
+    box.querySelector('.py-edit').addEventListener('click', () => toggle());
+    runBtn.addEventListener('click', async () => {
+      out.classList.remove('error');
+      runBtn.disabled = true;
+      status.textContent = '· đang nạp/chạy Pandas...';
+      res.textContent = 'Đang chạy trên Pyodide (lần đầu nạp gói pandas mất vài giây)...';
+      try {
+        const r = await PandasRunner.run(editor.value);
+        if (r.ok) {
+          res.textContent = r.output ? r.output.trimEnd() : '(Đã chạy thành công, chưa có lệnh print)';
+          status.textContent = '· đã chạy Pandas';
+        } else {
+          out.classList.add('error');
+          res.textContent = (r.output ? r.output + '\n' : '') + r.error;
+          status.textContent = '· có lỗi';
+        }
+      } catch (e) {
+        out.classList.add('error');
+        res.textContent = e.message || String(e);
+        status.textContent = '· không chạy được';
+      } finally {
+        runBtn.disabled = false;
+        if (editor.hidden) refresh();
+      }
+    });
+    box.querySelector('.py-reset').addEventListener('click', () => {
+      editor.value = original; refresh();
+      res.textContent = 'Đã khôi phục ví dụ. Bấm Run để chạy.'; status.textContent = '· chưa chạy'; out.classList.remove('error');
+    });
+    box.querySelector('.py-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(editor.value); }
+      catch { const tmp = document.createElement('textarea'); tmp.value = editor.value; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); tmp.remove(); }
+      status.textContent = '· đã copy mã';
+    });
+    editor.addEventListener('input', refresh);
+    editor.addEventListener('keydown', e => {
+      if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); refresh(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runBtn.click(); }
+    });
+  });
+}
+
+const LESSONS = [
+  { title: "Thư viện Pandas là gì?", answer: 1, why: "Quy ước chuẩn quốc tế để nạp thư viện Pandas là import pandas as pd." },
+  { title: "Cấu trúc Series 1 chiều", answer: 1, why: "Series là mảng 1 chiều có gắn nhãn chỉ mục (mặc định là số hoặc tùy biến bằng chuỗi)." },
+  { title: "Cấu trúc DataFrame 2 chiều", answer: 1, why: "Ba thành phần cốt lõi của DataFrame là df.columns, df.index và df.values." },
+  { title: "Xem trước mẫu: head, tail, sample", answer: 1, why: "df.sample(n) dùng để trích ngẫu nhiên n dòng dữ liệu bất kỳ." },
+  { title: "Kích thước & cấu trúc: shape, info", answer: 1, why: "92 non-null trên 100 hàng nghĩa là thiếu 8 giá trị; dtype object cho cột tuổi báo hiệu có dữ liệu không thuần số." },
+  { title: "Thống kê mô tả & bắt bất thường", answer: 1, why: "Tuổi max = 200 là giá trị ngoại lai vô lý cần kiểm tra và làm sạch trước khi phân tích." },
+  { title: "Index & Truy xuất theo cột", answer: 1, why: "Chọn nhiều cột bắt buộc truyền danh sách tên cột vào 2 cặp ngoặc vuông: df[['Mon', 'Gia']]." },
+  { title: "Truy xuất hàng & cột: loc vs iloc", answer: 1, why: "df.iloc[0:2] cắt theo vị trí số nguyên nên không lấy điểm cuối (chỉ lấy dòng 0 và 1)." },
+  { title: "Lọc dữ liệu với mặt nạ Boolean", answer: 1, why: "Trong Pandas dùng &, |, ~ và bắt buộc bọc từng điều kiện trong dấu ngoặc đơn ( )." },
+  { title: "Case study tổng hợp Pandas", answer: 1, why: "Cần xem mẫu (head/tail) → kiểm tra cấu trúc (shape/info) → thống kê (describe) → truy xuất & lọc." }
+];
+const FINAL = [
+  ["Hai cấu trúc dữ liệu chính của thư viện Pandas là gì?", ["list và dict", "Series (1 chiều) và DataFrame (2 chiều)", "tuple và set"], 1],
+  ["Ba thuộc tính cốt lõi của DataFrame df gồm những gì?", ["df.columns, df.index, df.values", "df.head(), df.tail(), df.sample()", "df.loc, df.iloc, df.shape"], 0],
+  ["Lệnh nào trả về kích thước (số hàng, số cột) của DataFrame df?", ["df.shape()", "df.shape", "df.info"], 1],
+  ["Cột \"Độ tuổi\" khi chạy df.info() có dtype là object nghĩa là gì?", ["Dữ liệu cột đó thuần số nguyên", "Có chứa giá trị không phải số (như chuỗi), cần làm sạch và chuyển kiểu", "Cột đó không có dữ liệu nào"], 1],
+  ["Khi lấy một cột bằng df[\"Gia\"] vs df[[\"Gia\"]], kiểu trả về lần lượt là gì?", ["Series và DataFrame", "DataFrame và Series", "Cả hai đều là list"], 0],
+  ["Sự khác biệt giữa df.loc và df.iloc là gì?", ["loc truy xuất theo nhãn tên; iloc truy xuất theo vị trí số nguyên", "loc chỉ dùng cho Series; iloc chỉ dùng cho DataFrame", "Không có sự khác biệt nào"], 0],
+  ["Lọc đa điều kiện trong Pandas sử dụng các toán tử nào?", ["and, or, not", "&, |, ~ (và mỗi điều kiện phải bọc trong ngoặc đơn)", "+, -, *"], 1],
+  ["Hàm nào giúp xem ngẫu nhiên n dòng dữ liệu để kiểm tra khách quan?", ["df.head(n)", "df.tail(n)", "df.sample(n)"], 2]
+];
+
+const PROFILE_KEY = 'ds_course_student_profile_v1';
+const STORE = 'ds4_lesson_progress_';
+const $ = id => document.getElementById(id);
+function safeText(v) { return String(v || '').trim().slice(0, 100); }
+function defaultProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); } catch { return {}; } }
+let profile = defaultProfile(), progress = { done: [], finalPassed: false, finalScore: 0, certificate: null }, current = 0;
+function stateKey() { return STORE + (profile.studentId || 'anonymous').trim().toLowerCase(); }
+function readState() { try { const p = JSON.parse(localStorage.getItem(stateKey()) || '{}'); return { done: Array.isArray(p.done) ? p.done : [], finalPassed: !!p.finalPassed, finalScore: p.finalScore || 0, certificate: p.certificate || null }; } catch { return { done: [], finalPassed: false, finalScore: 0, certificate: null }; } }
+function saveState() { try { localStorage.setItem(stateKey(), JSON.stringify(progress)); } catch {} }
+function saveProfile() { profile = { fullName: safeText($('studentName').value), studentId: safeText($('studentId').value), classCode: safeText($('classCode').value) }; try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {} $('profileMessage').textContent = 'Thông tin đã tự lưu cục bộ.'; }
+function openLimit() { let limit = 0; for (let i = 0; i < LESSONS.length; i++) { if (progress.done.includes(i)) limit = i + 1; else break; } return Math.min(limit, LESSONS.length); }
+function show(i) {
+  const limit = openLimit(); if (i > limit) return; current = i;
+  document.querySelectorAll('.lesson').forEach(el => { el.classList.remove('active'); el.style.display = 'none'; });
+  if (i === LESSONS.length) { $('finalLesson').style.display = 'block'; } else { const el = $('lesson' + i); el.style.display = 'block'; el.classList.add('active'); }
+  drawNav(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function drawNav() {
+  const limit = openLimit();
+  $('progressBar').style.width = (progress.done.length / LESSONS.length * 100) + '%';
+  $('progressStatus').textContent = progress.done.length + '/' + LESSONS.length + ' mục đã hoàn thành';
+  $('sideNav').innerHTML = LESSONS.map((x, i) => `<button type="button" data-jump="${i}" class="${current === i ? 'current' : ''}" ${i > limit ? 'disabled' : ''}>${progress.done.includes(i) ? '✓' : i > limit ? '🔒' : '▶'} ${String(i + 1).padStart(2, '0')}. ${x.title}</button>`).join('') + `<button type="button" data-jump="${LESSONS.length}" class="${current === LESSONS.length ? 'current' : ''}" ${limit < LESSONS.length ? 'disabled' : ''}>${progress.finalPassed ? '✓' : limit === LESSONS.length ? '▶' : '🔒'} Kiểm tra cuối bài</button>`;
+  $('sideNav').querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(Number(b.dataset.jump))));
+  LESSONS.forEach((_, i) => { const btn = document.querySelector('[data-next="' + i + '"]'); if (btn) btn.disabled = !progress.done.includes(i); });
+  if (progress.finalPassed) { $('certActions').style.display = 'block'; $('finalGrade').textContent = 'Đã đạt ' + progress.finalScore + '/8 câu; đủ điều kiện nhận chứng nhận.'; if (progress.certificate) renderCertificate(progress.certificate); }
+}
+function checkGate(i) {
+  const val = document.querySelector('input[name="gate' + i + '"]:checked'), msg = $('gateMsg' + i);
+  if (!val) { msg.className = 'check-result bad'; msg.textContent = 'Hãy chọn một đáp án trước khi kiểm tra.'; return; }
+  if (Number(val.value) !== LESSONS[i].answer) { msg.className = 'check-result bad'; msg.textContent = 'Chưa đúng. Gợi ý: xem lại nội dung phần này rồi thử lại.'; return; }
+  if (!progress.done.includes(i)) progress.done.push(i);
+  progress.done.sort((a, b) => a - b); saveState(); msg.className = 'check-result ok'; msg.textContent = 'Chính xác! ' + LESSONS[i].why + ' Đã mở mục tiếp theo.'; drawNav();
+}
+function gradeFinal() {
+  const responses = FINAL.map((q, i) => { const x = document.querySelector('input[name="final' + i + '"]:checked'); return x ? Number(x.value) : null; });
+  const answered = responses.filter(x => x !== null).length;
+  if (answered < FINAL.length) { $('finalGrade').className = 'check-result bad'; $('finalGrade').textContent = 'Cần trả lời đủ ' + FINAL.length + ' câu rồi mới chấm. Đã chọn ' + answered + '/' + FINAL.length + '.'; return; }
+  const score = responses.reduce((s, x, i) => s + (x === FINAL[i][2] ? 1 : 0), 0);
+  progress.finalScore = score; progress.finalPassed = score >= 7;
+  document.querySelectorAll('.final-item').forEach((box, i) => {
+    const old = box.querySelector('.grade-feedback'); if (old) old.remove();
+    const d = document.createElement('p'); d.className = 'grade-feedback ' + (responses[i] === FINAL[i][2] ? 'ok' : 'bad');
+    d.textContent = (responses[i] === FINAL[i][2] ? '✓ Đúng.' : '✗ Chưa đúng.') + ' Đáp án: ' + FINAL[i][1][FINAL[i][2]]; box.appendChild(d);
+  });
+  $('finalGrade').className = 'check-result ' + (progress.finalPassed ? 'ok' : 'bad');
+  $('finalGrade').textContent = 'Kết quả ' + score + '/8. ' + (progress.finalPassed ? 'Đã đạt yêu cầu (từ 7/8). Bạn có thể nhận chứng nhận.' : 'Chưa đạt mức 7/8. Ôn lại và thử lại.');
+  if (!progress.finalPassed) { progress.certificate = null; $('certActions').style.display = 'none'; } else { $('certActions').style.display = 'block'; }
+  saveState(); drawNav();
+}
+function codeCertificate(item) {
+  return ['CHỨNG NHẬN HOÀN THÀNH BÀI HỌC', 'Bài 4: Giới thiệu thư viện Pandas', 'Họ và tên: ' + item.fullName, 'Mã học viên: ' + item.studentId, 'Lớp / Khóa: ' + item.classCode, 'Hoàn thành: 10/10 mục học và ' + item.score + '/8 câu kiểm tra cuối bài', 'Ngày hoàn thành: ' + certificateDate(item), 'Mã chứng nhận: ' + item.id, 'Hình thức: tự đánh giá offline trong trình duyệt; hoàn thành lộ trình bài học.'].join('\n');
+}
+function certId() {
+  const bytes = new Uint8Array(7);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return 'B4-' + new Date().getFullYear() + '-' + Array.from(bytes, x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function certificateDate(item) {
+  const d = new Date(item.date);
+  return Number.isNaN(+d) ? 'Không xác định' : d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function certStatus(text, isError = false) {
+  const el = $('certStatus');
+  if (el) { el.textContent = text; el.style.color = isError ? '#be4654' : '#148352'; }
+}
+function issueCert() {
+  if (!progress.finalPassed || openLimit() < LESSONS.length) { alert('Bạn chưa hoàn thành đủ yêu cầu bài học.'); return; }
+  if (!profile.fullName || !profile.studentId || !profile.classCode) { alert('Hãy nhập đầy đủ họ tên, mã sinh viên, mã lớp trước khi nhận chứng nhận.'); $('studentName').focus(); return; }
+  let cert = progress.certificate;
+  if (!cert || cert.studentId !== profile.studentId) { cert = { fullName: profile.fullName, studentId: profile.studentId, classCode: profile.classCode, date: new Date().toISOString(), score: progress.finalScore, id: certId() }; }
+  else { cert.fullName = profile.fullName; cert.classCode = profile.classCode; cert.score = progress.finalScore; }
+  progress.certificate = cert; saveState(); renderCertificate(cert);
+  certStatus('✓ Đã tạo chứng nhận. Có thể sao chép ảnh hoặc tải file PNG.');
+}
+function renewCert() {
+  if (!progress.finalPassed || openLimit() < LESSONS.length) return;
+  if (!confirm('Cấp lại chứng nhận với họ tên, mã sinh viên và mã lớp hiện tại? Mã chứng nhận và ngày tạo cũ sẽ được thay thế trong trình duyệt này.')) return;
+  progress.certificate = null; saveState(); issueCert();
+}
+function drawCertSeal(ctx, cx, cy) {
+  ctx.save();
+  ctx.beginPath();
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2, r = i % 2 === 0 ? 42 : 36, px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.fillStyle = '#f8eed5'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#cda452'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 28, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#cda452'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#104774'; ctx.font = '800 13px "Segoe UI", Arial, sans-serif'; ctx.fillText('KHDL', cx, cy - 6);
+  ctx.fillStyle = '#b8892d'; ctx.font = '700 8px "Segoe UI", Arial, sans-serif'; ctx.fillText('HOÀN THÀNH', cx, cy + 8);
+  ctx.restore();
+}
+function renderCertificate(cert) {
+  if (!cert) return;
+  const canvas = $('certCanvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#fbfcff'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#edf5fa'; ctx.beginPath(); ctx.arc(1460, 140, 220, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#eef8fc'; ctx.beginPath(); ctx.arc(140, 860, 200, 0, 2 * Math.PI); ctx.fill();
+  const grad = ctx.createLinearGradient(0, 0, w, 0);
+  grad.addColorStop(0, '#0c2f54'); grad.addColorStop(0.35, '#1b6ea8'); grad.addColorStop(0.75, '#0b949f'); grad.addColorStop(1, '#2fb9b0');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, w, 20);
+  ctx.lineWidth = 4; ctx.strokeStyle = '#cda452'; ctx.strokeRect(36, 36, w - 72, h - 72);
+  ctx.lineWidth = 1.2; ctx.strokeStyle = '#b6cddf'; ctx.strokeRect(48, 48, w - 96, h - 98);
+  ctx.lineWidth = 1; ctx.strokeStyle = '#d8b970'; ctx.strokeRect(55, 55, w - 110, h - 112);
+  function drawCorner(x, y, dx, dy) {
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#cda452'; ctx.beginPath();
+    ctx.moveTo(x + dx * 28, y); ctx.lineTo(x, y); ctx.lineTo(x, y + dy * 28); ctx.stroke();
+  }
+  drawCorner(64, 64, 1, 1); drawCorner(w - 64, 64, -1, 1); drawCorner(64, h - 64, 1, -1); drawCorner(w - 64, h - 64, -1, -1);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  function ctext(t, y, size, color, weight = '500', max = 1370, min = 18) {
+    size = Math.min(size, 90);
+    while (size > min) { ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif'; if (ctx.measureText(t).width <= max) break; size -= 1.5; }
+    ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif';
+    let content = String(t);
+    while (ctx.measureText(content).width > max && content.length > 4) content = content.slice(0, -2) + '…';
+    ctx.fillStyle = color; ctx.fillText(content, 800, y);
+  }
+  ctext('HỌC LIỆU TƯƠNG TÁC  •  BÀI 04', 124, 28, '#214e75', '700', 1250);
+  ctx.fillStyle = '#cda452'; ctx.fillRect(660, 148, 280, 3.5);
+  ctext('CHỨNG NHẬN', 238, 78, '#0b3258', '800');
+  ctext('HOÀN THÀNH BÀI HỌC', 296, 40, '#186896', '700');
+  ctext('Trân trọng xác nhận học viên', 370, 27, '#516c81', '500');
+  ctext(cert.fullName, 452, 62, '#0d2847', '800', 1320, 30);
+  ctx.strokeStyle = '#cda452'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(320, 476); ctx.lineTo(1280, 476); ctx.stroke();
+  ctext('Mã học viên: ' + cert.studentId + '     •     Lớp / Khóa: ' + cert.classCode, 524, 27, '#2c4b69', '650', 1300, 22);
+  ctext('đã hoàn thành lộ trình tương tác của', 584, 27, '#506980', '500');
+  ctext('Bài 4: Giới thiệu thư viện Pandas', 640, 40, '#0c5283', '750', 1330, 25);
+  ctx.fillStyle = '#edf5fa'; ctx.fillRect(200, 684, 1200, 86);
+  ctx.lineWidth = 1; ctx.strokeStyle = '#c5dbec'; ctx.strokeRect(200, 684, 1200, 86);
+  ctext('10 / 10 mục hoàn thành      •      8 / 8 câu đã làm      •      ' + cert.score + ' / 8 câu đúng', 736, 28, '#12547b', '700', 1140, 20);
+  ctext('Ngày tạo: ' + certificateDate(cert) + '       •       Mã chứng nhận: ' + cert.id, 824, 24, '#48657f', '600', 1200, 18);
+  ctx.strokeStyle = '#d4e1ed'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(160, 874); ctx.lineTo(1440, 874); ctx.stroke();
+  ctext('Chứng nhận hoàn thành nội dung Bài 4: Giới thiệu thư viện Pandas', 912, 18, '#66798a', '500', 1360, 15);
+  drawCertSeal(ctx, 1425, 815);
+  ctx.textAlign = 'left'; $('certPane').style.display = 'block'; $('certPane').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function downloadCertificate() {
+  if (!progress.certificate) return;
+  renderCertificate(progress.certificate);
+  const a = document.createElement('a'); a.href = $('certCanvas').toDataURL('image/png');
+  a.download = 'chung_nhan_hoan_thanh_bai_4_' + (profile.studentId || 'sv').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 45) + '.png'; a.click();
+  certStatus('✓ Đã xuất file chứng nhận PNG.');
+}
+async function copyImage() {
+  if (!progress.certificate) return;
+  if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
+    certStatus('Trình duyệt hiện không hỗ trợ sao chép ảnh. Hãy dùng nút Tải chứng nhận PNG.', true); return;
+  }
+  try { renderCertificate(progress.certificate); const blob = await new Promise(r => $('certCanvas').toBlob(r, 'image/png')); await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); certStatus('✓ Đã sao chép ảnh chứng nhận; có thể dán vào Word hoặc ứng dụng hỗ trợ ảnh.'); }
+  catch { certStatus('Không thể sao chép ảnh trong môi trường hiện tại. Hãy tải PNG rồi chèn vào tài liệu.', true); }
+}
+function init() {
+  const fields = [['studentName', 'fullName'], ['studentId', 'studentId'], ['classCode', 'classCode']];
+  fields.forEach(([id, key]) => { $(id).value = profile[key] || ''; });
+  progress = readState();
+  fields.forEach(([id]) => $(id).addEventListener('change', () => {
+    const oldKey = stateKey(); saveProfile();
+    if (stateKey() !== oldKey) { progress = readState(); current = 0; document.querySelectorAll('.check-result').forEach(x => x.textContent = ''); $('certPane').style.display = 'none'; $('certActions').style.display = 'none'; show(0); }
+    else saveState();
+  }));
+  fields.forEach(([id]) => $(id).addEventListener('input', () => { $('profileMessage').textContent = 'Thông tin đã chỉnh sửa. Rời ô nhập để lưu tiến độ theo mã sinh viên.'; }));
+  document.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => checkGate(Number(b.dataset.check))));
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => show(Number(b.dataset.next) + 1)));
+  $('gradeFinal').addEventListener('click', gradeFinal); $('issueCert').addEventListener('click', issueCert); $('downloadCert').addEventListener('click', downloadCertificate); $('copyCertImage').addEventListener('click', copyImage); $('renewCert').addEventListener('click', renewCert);
+  show(Math.min(openLimit(), LESSONS.length));
+}
+init();
+initEditors();
+</script>
+<script>
+(function(){
+  const key='neu_ds_bai4_code_theme_v1';
+  const root=document.documentElement;
+  const btn=document.getElementById('codeThemeToggle');
+  function getStored(){try{return localStorage.getItem(key)}catch(e){return null}}
+  function setStored(v){try{localStorage.setItem(key,v)}catch(e){}}
+  function apply(theme){
+    const dark=theme==='dark';
+    root.setAttribute('data-code-theme',dark?'dark':'light');
+    if(btn){btn.textContent=dark?'☾ Code: Tối':'☀ Code: Sáng';btn.setAttribute('aria-pressed',String(dark));}
+  }
+  const param=new URLSearchParams(location.search).get('codeTheme');
+  const initTheme=param==='light'||param==='dark'?param:getStored();
+  apply(initTheme==='dark'?'dark':'light');
+  if(btn)btn.addEventListener('click',()=>{
+    const next=root.getAttribute('data-code-theme')==='dark'?'light':'dark';
+    apply(next);setStored(next);
+  });
+})();
+</script>
+</body>
+</html>

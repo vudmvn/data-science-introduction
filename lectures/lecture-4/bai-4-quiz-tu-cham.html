@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 4 – Quiz tự chấm | Khoa học dữ liệu</title>
+<meta name="description" content="30 câu hỏi trắc nghiệm tự chấm Bài 4: Giới thiệu thư viện Pandas, Series, DataFrame, head/info/describe, loc/iloc và lọc đa điều kiện.">
+<style>
+:root{--navy:#12365b;--navy2:#0c5074;--teal:#087f86;--teal-light:#e6f5f4;--orange:#eb8b39;--bg:#f3f6fa;--surface:#fff;--line:#dbe4ee;--text:#182d43;--muted:#64768b;--green:#127b54;--red:#b83e55;--shadow:0 8px 28px #17395611;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;color:var(--text);background:var(--bg);font:15.5px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}h1,h2,h3,h4{line-height:1.26;letter-spacing:-.02em}h1{font-size:clamp(2rem,3.5vw,3.2rem);margin:.3em 0}h2{font-size:clamp(1.45rem,2vw,2.05rem)}h3{font-size:1.15rem}p{margin:0 0 14px}button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f6b866;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.55}small,.small{font-size:.82rem}.muted{color:var(--muted)}.top{background:#ffffffee;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(18px)}.topin{max-width:1220px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 24px;min-height:65px}.logo{font-weight:850;letter-spacing:-.02em;color:var(--navy);text-decoration:none;white-space:nowrap}.logo .dot{color:var(--teal)}.links{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}.links a{font-size:.81rem;font-weight:750;text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:9px;background:#fff;white-space:nowrap}.links a[aria-current="page"]{background:var(--navy);color:white;border-color:var(--navy)}.shell{max-width:1210px;margin:0 auto;padding:27px 23px 70px}.hero{background:linear-gradient(125deg,#12385f,#086c80);color:#fff;padding:clamp(25px,4.2vw,49px);border-radius:24px;position:relative;overflow:hidden;margin-bottom:22px;box-shadow:0 17px 38px #12385f1c}.hero:after{content:"";width:300px;height:300px;position:absolute;border:55px solid #ffffff10;border-radius:50%;right:-120px;top:-125px;pointer-events:none}.hero>*{position:relative;z-index:1}.hero p{max-width:850px;color:#dcecf4}.kicker{letter-spacing:.13em;text-transform:uppercase;color:#88d8da;font-size:.72rem;font-weight:850}.metrics{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}.metric{background:#ffffff19;border:1px solid #ffffff36;border-radius:100px;padding:6px 12px;font-size:.8rem;font-weight:700}.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}.aside{position:sticky;top:89px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.aside h3{margin:4px 0 14px;font-size:1rem}.main{min-width:0}.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(17px,2.2vw,25px);box-shadow:var(--shadow);margin-bottom:17px;min-width:0}.card h2,.card h3{margin-top:0}.card p:last-child{margin-bottom:0}.tag{display:inline-flex;align-items:center;background:var(--teal-light);color:#146970;border-radius:100px;font-size:.72rem;font-weight:800;padding:4px 9px;margin-bottom:8px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:18px 0}.btn{border:1px solid var(--line);padding:9px 14px;border-radius:10px;background:white;color:var(--navy);font-weight:760;text-decoration:none;font-size:.87rem;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:#ecf7fa}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.primary:hover{background:var(--navy2)}.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}.btn.outline-danger{color:var(--red);border-color:#edc1cb}.btn.small{padding:6px 10px;font-size:.76rem}.pill{font-size:.75rem;border:1px solid var(--line);padding:5px 10px;border-radius:100px;color:var(--muted);white-space:nowrap}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.progress{background:#e4edf4;border-radius:20px;height:10px;overflow:hidden}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#138c91,#3cab8e);transition:width .25s}.num{font-weight:850;color:var(--navy);font-size:1.7rem;line-height:1.2}.panel{background:#f0f8fa;border:1px solid #d6e9ee;padding:16px;border-radius:12px;margin:15px 0}.panel.gold{background:#fff7eb;border-color:#f5dfbd}.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.score-grid>div{background:#f5f9fb;border:1px solid var(--line);padding:14px;border-radius:12px}.question{scroll-margin-top:95px}.qhead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}.qhead h3{margin:4px 0 0}.qnum{font-size:.71rem;letter-spacing:.08em;font-weight:850;color:var(--teal)}.choices{display:grid;gap:9px}.choice{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1px solid #d8e3ed;border-radius:11px;cursor:pointer;background:#fff;line-height:1.5}.choice:hover{background:#f5fafc;border-color:#b9d3dd}.choice:has(input:checked){border-color:#16858b;background:#eaf7f6}.choice input{accent-color:#087f86;flex:none;margin-top:5px;width:17px;height:17px}.choice.correct{border-color:#57b192;background:#ecfaf3}.choice.incorrect{border-color:#d78899;background:#fff1f2}.feedback{display:none;background:#f2f8fc;border-left:4px solid var(--teal);padding:13px 15px;border-radius:0 9px 9px 0;margin-top:14px;font-size:.91rem}.feedback.visible{display:block}.feedback.bad{border-color:var(--red);background:#fff2f3}.sticky-actions{position:sticky;bottom:0;z-index:10;background:#fffffff5;backdrop-filter:blur(13px);border:1px solid var(--line);box-shadow:0 -7px 33px #1b3c5a19;padding:12px 15px;border-radius:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.resultbox{border-top:4px solid var(--teal)}.resultbox h2{margin:0 0 10px}.footer{border-top:1px solid var(--line);color:var(--muted);margin-top:40px;padding:20px 0;text-align:center;font-size:.79rem}.hide{display:none!important}
+.student-card{border:1px solid #b8dce2;box-shadow:0 7px 27px #153f5c0e;background:linear-gradient(180deg,#ffffff,#f9fcfd)}.student-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.student-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 8px}.student-field{display:flex;flex-direction:column;gap:6px;min-width:0}.student-field label{font-weight:750;color:#1a405a;font-size:.91rem}.student-field input{display:block;width:100%;border:1px solid #b6c8d7;background:white;color:var(--text);border-radius:11px;padding:11px 13px;min-width:0}.student-form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:13px}.student-save-status{color:#18634e;font-weight:700;font-size:.84rem}.student-guidance{font-size:.84rem;color:var(--muted);margin:12px 0 0}.student-result-info{font-weight:700;border-left:4px solid #158c94;padding:10px 12px;background:#edf8f8;margin:10px 0 14px;white-space:pre-line;overflow-wrap:anywhere}
+.grade-notice{border:1px solid #a8d5d9;background:#edf9f9;border-radius:12px;padding:12px 15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0 4px}.grade-notice strong{color:#0d646c}.grade-notice.status-graded{background:#edf8f1;border-color:#b7ddc3}.grade-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.aside .nav-topic{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:.83rem;color:#3e5974;line-height:1.35;cursor:pointer}.aside .nav-topic:hover{background:#ecf7fa;color:#045f75}.aside .nav-topic.active{background:var(--navy);color:#fff!important;font-weight:700}.aside .nav-topic.active .aside-pill{background:#ffffff33;color:#fff;border-color:transparent}.aside-pill{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:100px;border:1px solid var(--line);background:#f8fafc;color:var(--muted);white-space:nowrap}.aside-pill.ok{background:#e2f6e9;color:#11643e;border-color:#b3e6c6}.aside-pill.doing{background:#e6f3fa;color:#105988;border-color:#b8daf0}
+.topic-banner{background:#edf7fa;border:1px solid #cce8ee;border-radius:12px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topic-banner h3{margin:0;font-size:1.05rem;color:var(--navy)}.topic-banner .topic-stats{font-size:.85rem;font-weight:600;color:#155e69}
+.badge-ok{display:inline-block;background:#e2f6e9;color:#11643e;border-radius:6px;font-size:.72rem;font-weight:800;padding:2px 6px;margin-left:6px}.badge-bad{display:inline-block;background:#ffeaed;color:#9d2f45;border-radius:6px;font-size:.72rem;font-weight:800;padding:2px 6px;margin-left:6px}
+code,.py-inline{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.9em;background:rgba(18,55,84,.08);color:#123754;padding:2px 6px;border-radius:4px;border:1px solid rgba(18,55,84,.15)}
+@media(max-width:970px){.layout{grid-template-columns:1fr}.aside{position:static;display:flex;gap:7px;flex-wrap:wrap;padding:10px}.aside h3{width:100%;margin:3px 5px}.shell{padding:17px 14px 60px}}
+@media(max-width:760px){.student-form-grid{grid-template-columns:1fr}.student-form-actions .btn{width:100%}}
+@media(max-width:560px){.topin{padding:10px 13px;align-items:flex-start;flex-direction:column;gap:5px}.links{margin-left:0}.hero{padding:23px}.score-grid{grid-template-columns:1fr 1fr}.qhead{flex-direction:column;gap:5px}.sticky-actions{position:static}.toolbar .btn{flex:1}}
+@media print{.top,.aside,.sticky-actions,.toolbar .btn,.links{display:none!important}.layout{display:block}.feedback{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <a class="logo" href="bai-4-bai-giang-tuong-tac.html">NEU <span class="dot">/</span> KHOA HỌC DỮ LIỆU <span style="color:#7b8ca0;font-weight:600">• BÀI 4</span></a>
+    <nav class="links" aria-label="Ba hoạt động học">
+      <a href="../../index.html">Trang chủ</a>
+      <a href="bai-4-bai-giang-tuong-tac.html">Bài giảng</a>
+      <a href="bai-4-quiz-tu-cham.html" aria-current="page">Quiz tự chấm</a>
+      <a href="bai-4-bai-tap-tu-lam.html">Bài tập tự làm</a>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="hero">
+    <div class="kicker">Khoa Khoa học dữ liệu và Trí tuệ nhân tạo · Bộ học liệu tương tác</div>
+    <h1>Quiz trắc nghiệm · Bài 4</h1>
+    <p>Tự kiểm tra kiến thức theo mục tiêu của Bài 4: thư viện Pandas, cấu trúc <code>Series</code> &amp; <code>DataFrame</code>, khám phá dữ liệu (<code>head</code>, <code>tail</code>, <code>sample</code>, <code>shape</code>, <code>info</code>, <code>describe</code>), truy xuất <code>loc</code> / <code>iloc</code> và lọc đa điều kiện bằng mặt nạ Boolean.</p>
+    <div class="metrics">
+      <span class="metric">30 câu hỏi</span>
+      <span class="metric">Chỉ chấm khi nộp</span>
+      <span class="metric">Giải thích từng đáp án</span>
+      <span class="metric">Lưu tiến độ</span>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="aside" id="quickNav">
+      <h3>Điều hướng theo nhóm</h3>
+      <div id="navLinks"></div>
+      <a href="#summary" class="nav-topic" style="margin-top:8px;border-top:1px dashed var(--line);padding-top:10px"><span>📊 Phiếu kết quả tổng</span></a>
+    </aside>
+
+    <main class="main">
+      <section id="student-info" class="card student-card" aria-labelledby="student-heading">
+        <div class="student-title-row">
+          <div><span class="tag">Thông tin người làm bài</span><h2 id="student-heading" style="margin:8px 0 0">Thông tin sinh viên</h2></div>
+          <span class="pill">Lưu trên trình duyệt</span>
+        </div>
+        <div class="student-form-grid">
+          <div class="student-field"><label for="studentFullName">Họ và tên</label><input id="studentFullName" type="text" maxlength="100" placeholder="Ví dụ: Nguyễn Văn An"></div>
+          <div class="student-field"><label for="studentId">Mã sinh viên</label><input id="studentId" type="text" maxlength="40" spellcheck="false" placeholder="Ví dụ: 1126xxxxx"></div>
+          <div class="student-field"><label for="classCode">Mã lớp</label><input id="classCode" type="text" maxlength="50" spellcheck="false" placeholder="Ví dụ: KHDL_01"></div>
+        </div>
+        <div class="student-form-actions">
+          <button type="button" id="profileSave" class="btn teal">✓ Lưu thông tin</button>
+          <button type="button" id="switchStudent" class="btn outline-danger">↺ Đổi sinh viên / Xóa bài cũ</button>
+          <span id="profileStatus" class="student-save-status" role="status" aria-live="polite">Nhập thông tin để lưu.</span>
+        </div>
+        <p class="student-guidance">Thông tin được tự lưu cục bộ và đính kèm khi xuất kết quả TXT hoặc PNG.</p>
+      </section>
+
+      <section class="card">
+        <span class="tag">Hướng dẫn kiểm tra</span>
+        <h2>Trắc nghiệm kiến thức và vận dụng Pandas</h2>
+        <p>Gồm <b>30 câu hỏi</b> (100 điểm: Nhận biết 2đ/câu, Thông hiểu 3đ/câu, Vận dụng 5đ/câu) chia thành 7 nhóm chủ đề. Bạn có thể <b>làm và chấm riêng từng nhóm</b> hoặc chấm toàn bộ một lượt.</p>
+        <div class="panel gold"><b>Chấm bài linh hoạt theo nhóm:</b> Chọn chủ đề → Trả lời câu hỏi → Bấm <b>“Chấm nhóm này”</b> để xem điểm và lời giải chi tiết ngay lập tức, hoặc bấm <b>“Chấm toàn bộ 30 câu”</b> bất kỳ lúc nào.</div>
+        <div class="toolbar">
+          <label for="filter" style="font-weight:750">Đang xem chủ đề:</label>
+          <select id="filter" class="btn" style="max-width:305px">
+            <option value="all">Toàn bộ 30 câu (Tất cả chủ đề)</option>
+            <option value="Giới thiệu & Series">1. Giới thiệu &amp; Series (4 câu · 12đ)</option>
+            <option value="Cấu trúc DataFrame">2. Cấu trúc DataFrame (4 câu · 12đ)</option>
+            <option value="Xem mẫu (head/tail/sample)">3. Xem mẫu (head/tail/sample) (3 câu · 10đ)</option>
+            <option value="Kích thước & info()">4. Kích thước &amp; info() (4 câu · 13đ)</option>
+            <option value="Thống kê describe() & Bất thường">5. Thống kê describe() &amp; Bất thường (5 câu · 18đ)</option>
+            <option value="Truy xuất cột & loc/iloc">6. Truy xuất cột &amp; loc/iloc (5 câu · 17đ)</option>
+            <option value="Lọc dữ liệu & Mặt nạ Boolean">7. Lọc dữ liệu &amp; Mặt nạ Boolean (5 câu · 18đ)</option>
+          </select>
+          <span class="pill">Đã trả lời <b id="answered">0</b>/<b id="qcount">30</b></span>
+        </div>
+        <div class="progress" aria-label="Tiến độ trả lời"><span id="bar"></span></div>
+        <div class="grade-notice" id="gradeNotice" role="status"><strong id="gradeStatus">Chưa chấm bài</strong><span id="gradeHint" class="muted">Chọn đáp án sẽ lưu lựa chọn; bấm chấm nhóm hoặc chấm toàn bộ để xem lời giải.</span></div>
+        <div class="grade-controls" id="gradeControlsTop"></div>
+      </section>
+
+      <section id="summary" class="card resultbox hide" aria-live="polite">
+        <span class="tag">Kết quả bài làm</span>
+        <h2>Phiếu kết quả tự động</h2>
+        <p id="resultStudentInfo" class="student-result-info"></p>
+        <div class="score-grid">
+          <div><div class="num" id="totalScore">0</div><small>Điểm đạt / 100 điểm</small></div>
+          <div><div class="num" id="percent">0%</div><small>Tỷ lệ câu đúng</small></div>
+          <div><div class="num" id="answeredFinal">0</div><small>Số câu đã làm</small></div>
+        </div>
+        <h3 style="margin:20px 0 12px">Kết quả theo chủ đề</h3>
+        <div id="topicResults"></div>
+        <div class="panel" id="resultAdvice"></div>
+      </section>
+
+      <div id="questions"></div>
+      <div class="sticky-actions" id="stickyActions"></div>
+    </main>
+  </div>
+
+  <footer class="footer">Từ PDF “Bài 4 – Giới thiệu thư viện Pandas” (25 trang) · Khoa Khoa học dữ liệu và Trí tuệ nhân tạo (NEU) · Bộ học liệu tương tác offline.</footer>
+</div>
+
+<script>
+const BANK = [
+  {"topic":"Giới thiệu & Series","q":"Quy ước nhập thư viện Pandas ngắn gọn và chuẩn mực nhất trong Python là gì?","options":["include pandas as pd","import pandas as pd","import pd from pandas","using pandas"],"answer":1,"why":"import pandas as pd là quy ước chuẩn quốc tế để gọi các hàm thông qua bí danh pd.","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Giới thiệu & Series","q":"Hai cấu trúc dữ liệu chính của thư viện Pandas là gì?","options":["list và tuple","Series (1 chiều) và DataFrame (2 chiều)","dict và set","int và float"],"answer":1,"why":"Pandas xây dựng xoay quanh Series (mảng 1 chiều có nhãn) và DataFrame (bảng 2 chiều).","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Cấu trúc DataFrame","q":"Ba thuộc tính cốt lõi tương ứng với tên cột, nhãn hàng và dữ liệu của `DataFrame` `df` là gì?","options":["df.keys, df.rows, df.data","df.columns, df.index, df.values","df.header, df.id, df.body","df.head, df.tail, df.info"],"answer":1,"why":"Ba thành phần cốt lõi của DataFrame gồm df.columns, df.index và df.values.","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Cấu trúc DataFrame","q":"Mối quan hệ chính xác giữa `DataFrame` và `Series` là gì?","options":["Mỗi Series gồm nhiều DataFrame","DataFrame gồm tập các cột và mỗi cột là một Series","DataFrame và Series hoàn toàn không liên quan nhau","Series là bảng 2 chiều, DataFrame là mảng 1 chiều"],"answer":1,"why":"Mỗi cột trong DataFrame là một Series dùng chung trục chỉ mục hàng.","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Xem mẫu (head/tail/sample)","q":"Khi gọi `df.head()` mà không truyền tham số, Pandas mặc định hiển thị bao nhiêu dòng đầu tiên?","options":["3 dòng","5 dòng","10 dòng","Toàn bộ bảng"],"answer":1,"why":"Hàm df.head(n=5) và df.tail(n=5) mặc định trả về 5 dòng.","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Kích thước & info()","q":"Lệnh nào trả về kích thước `(số_hàng, số_cột)` của DataFrame `df`?","options":["df.shape()","df.shape","df.size()","df.info"],"answer":1,"why":"df.shape là thuộc tính (không có ngoặc đơn) trả về tuple (số_hàng, số_cột).","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Thống kê describe() & Bất thường","q":"Hàm `df.describe()` mặc định tính các đại lượng thống kê mô tả cho nhóm cột nào?","options":["Tất cả các cột chứa chuỗi","Tất cả các cột chứa dữ liệu số","Chỉ cột đầu tiên của bảng","Chỉ các cột có giá trị thiếu"],"answer":1,"why":"Mặc định df.describe() chỉ thống kê các cột dữ liệu dạng số (count, mean, std, min, 25%, 50%, 75%, max).","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Truy xuất cột & loc/iloc","q":"Trong `DataFrame`, hai trục chỉ mục (hàng và cột) được lưu trong cặp thuộc tính nào?","options":["df.index và df.columns","df.rows và df.cols","df.x và df.y","df.keys và df.values"],"answer":0,"why":"Trục hàng là df.index và trục cột là df.columns.","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Truy xuất cột & loc/iloc","q":"Điểm khác biệt cốt lõi giữa `df.loc` và `df.iloc` là gì?","options":["loc truy xuất theo vị trí số nguyên; iloc theo nhãn tên","loc truy xuất theo nhãn tên; iloc truy xuất theo vị trí số nguyên","loc chỉ đọc được 1 dòng; iloc đọc được nhiều dòng","Cả hai hoàn toàn giống nhau"],"answer":1,"why":"loc dùng nhãn (label), còn iloc (integer location) dùng vị trí số nguyên từ 0.","level":"Nhận biết","points":2,"original":true},
+  {"topic":"Lọc dữ liệu & Mặt nạ Boolean","q":"Toán tử nào dùng cho phép VÀ (AND), HOẶC (OR), PHỦ ĐỊNH (NOT) khi lọc nhiều điều kiện trong Pandas?","options":["and, or, not","&, |, ~","&&, ||, !","+, -, *"],"answer":1,"why":"Pandas dùng toán tử bitwise &, |, ~ trên các Series Boolean.","level":"Nhận biết","points":2,"original":true},
+
+  {"topic":"Giới thiệu & Series","q":"Cho `s = pd.Series([20000, 25000, 30000], index=['Đen', 'Sữa', 'Bạc xỉu'])`. Kết quả của `s['Sữa']` là bao nhiêu?","options":["20000","25000","30000","Lỗi KeyError"],"answer":1,"why":"Nhãn 'Sữa' tương ứng với phần tử thứ hai có giá trị 25000.","level":"Thông hiểu","points":3},
+  {"topic":"Cấu trúc DataFrame","q":"Điều gì xảy ra nếu khởi tạo `pd.DataFrame({'Mon': ['Đen', 'Sữa'], 'Gia': [20000]})` với độ dài hai danh sách khác nhau?","options":["Tự động điền 0 cho phần tử thiếu","Báo lỗi ValueError: All arrays must be of the same length","Chỉ lấy 1 dòng đầu tiên","Tự động xóa cột 'Mon'"],"answer":1,"why":"Các cột trong cùng một DataFrame bắt buộc phải có số lượng hàng bằng nhau.","level":"Thông hiểu","points":3},
+  {"topic":"Xem mẫu (head/tail/sample)","q":"Tại sao khi mới nạp bảng dữ liệu kế toán từ Excel, chuyên gia thường kiểm tra thêm `df.tail()` bên cạnh `df.head()`?","options":["Vì tail() tính trung bình nhanh hơn head()","Để phát hiện các dòng tổng cộng, ghi chú thừa hoặc dòng trắng ở cuối bảng","Vì head() chỉ đọc được tối đa 2 cột","Để sắp xếp dữ liệu giảm dần"],"answer":1,"why":"Cuối file báo cáo Excel thường chứa dòng 'Tổng cộng' dễ làm sai lệch phép tính nếu không kiểm tra trước.","level":"Thông hiểu","points":3},
+  {"topic":"Kích thước & info()","q":"Trong kết quả `df.info()`, một bảng có `RangeIndex: 200 entries`, nhưng cột `'SĐT'` chỉ ghi `185 non-null`. Điều này có nghĩa là gì?","options":["Cột SĐT có 185 giá trị bị thiếu","Cột SĐT bị thiếu 15 giá trị (Null/NaN)","Bảng chỉ có 185 hàng","Cột SĐT có kiểu int64"],"answer":1,"why":"Tổng 200 dòng trừ 185 dòng có dữ liệu bằng 15 giá trị bị thiếu.","level":"Thông hiểu","points":3},
+  {"topic":"Kích thước & info()","q":"Lệnh nào bị lỗi `TypeError: 'tuple' object is not callable` khi chạy?","options":["df.info()","df.describe()","df.shape()","df.head()"],"answer":2,"why":"df.shape là thuộc tính chứ không phải phương thức, không được viết dấu ngoặc đơn ().","level":"Thông hiểu","points":3},
+  {"topic":"Thống kê describe() & Bất thường","q":"Khi chạy `df.info()`, cột `'Độ tuổi'` hiển thị kiểu dữ liệu là `object`. Nguyên nhân phổ biến nhất là gì?","options":["Vì tất cả giá trị tuổi đều là số nguyên","Vì trong cột có lẫn ký tự/chuỗi (như '25 tuổi', 'Chưa rõ'), không thuần là số","Vì tuổi có giá trị lớn hơn 18","Vì bảng có quá nhiều hàng"],"answer":1,"why":"Một cột chứa lẫn chuỗi ký tự sẽ bị Pandas nhận thành kiểu object thay vì int64/float64.","level":"Thông hiểu","points":3},
+  {"topic":"Thống kê describe() & Bất thường","q":"Trong kết quả `df.describe()`, chỉ số `50%` biểu thị đại lượng thống kê nào?","options":["Giá trị trung bình cộng (mean)","Trung vị (median) — giá trị chia đôi tập dữ liệu đã sắp xếp","Độ lệch chuẩn (std)","Tổng của 50 dòng đầu tiên"],"answer":1,"why":"Tứ phân vị thứ hai (50%) chính là trung vị (median).","level":"Thông hiểu","points":3},
+  {"topic":"Truy xuất cột & loc/iloc","q":"Khi truy xuất một cột bằng `df['Gia']` so với `df[['Gia']]`, kiểu dữ liệu trả về lần lượt là gì?","options":["DataFrame và Series","Series và DataFrame","Cả hai đều là Series","list và dict"],"answer":1,"why":"Một cặp ngoặc vuông df['Gia'] trả về Series (1D); hai cặp df[['Gia']] trả về DataFrame (2D).","level":"Thông hiểu","points":3},
+  {"topic":"Lọc dữ liệu & Mặt nạ Boolean","q":"Bước 1 của quy trình lọc dữ liệu trong Pandas (`mask = df['Gia'] >= 30000`) tạo ra đối tượng gì?","options":["Một DataFrame mới đã lọc xong","Một Series chứa các giá trị Boolean True/False tương ứng từng dòng","Một số nguyên đếm số dòng thỏa mãn","Một chuỗi JSON"],"answer":1,"why":"Mặt nạ lọc là một Series gồm True (thỏa điều kiện) và False (không thỏa).","level":"Thông hiểu","points":3},
+  {"topic":"Lọc dữ liệu & Mặt nạ Boolean","q":"Tại sao câu lệnh `df[df['Gia'] > 20000 & df['So_ly'] > 2]` gây lỗi?","options":["Vì Pandas không hỗ trợ dấu >","Vì thiếu cặp ngoặc đơn ( ) bọc quanh mỗi điều kiện","Vì phải dùng dấu + thay cho &","Vì không được dùng chữ df hai lần"],"answer":1,"why":"Toán tử & có độ ưu tiên cao hơn >, nên bắt buộc bọc từng điều kiện trong ngoặc đơn ( ).","level":"Thông hiểu","points":3},
+
+  {"topic":"Giới thiệu & Series","q":"Cho `gia = pd.Series([20000, 25000, 35000], index=['Đen', 'Sữa', 'Đào'])`. Kết quả của `(gia * 0.8)['Đào']` là bao nhiêu?","options":["28000.0","20000.0","35000.0","Lỗi TypeError"],"answer":0,"why":"Series cho phép nhân toàn bộ giá trị với 0.8: 35000 * 0.8 = 28000.0 tại nhãn 'Đào'.","level":"Vận dụng","points":5},
+  {"topic":"Cấu trúc DataFrame","q":"Cho `df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Đào'], 'Gia': [20000, 25000, 35000]})`. Lệnh `len(df.index) + len(df.columns)` trả về giá trị nào?","options":["3","5","6","2"],"answer":1,"why":"Số hàng len(df.index) = 3, số cột len(df.columns) = 2, tổng bằng 5.","level":"Vận dụng","points":5},
+  {"topic":"Xem mẫu (head/tail/sample)","q":"Cho `df` có 10 dòng có cột `'Gia'` lần lượt là `10, 20, 30, 40, 50, 60, 70, 80, 90, 100`. Kết quả của `df.tail(2)['Gia'].sum()` là bao nhiêu?","options":["30","190","100","550"],"answer":1,"why":"df.tail(2) lấy 2 dòng cuối có giá 90 và 100; tổng bằng 190.","level":"Vận dụng","points":5},
+  {"topic":"Kích thước & info()","q":"Cho `df` có `df.shape` là `(500, 6)`. Sau khi trích xuất `df_con = df[['Mon', 'Gia', 'So_ly']]`, giá trị `df_con.shape` là gì?","options":["(500, 3)","(3, 500)","(500, 6)","(497, 3)"],"answer":0,"why":"Giữ nguyên 500 dòng và chỉ chọn 3 cột nên shape là (500, 3).","level":"Vận dụng","points":5},
+  {"topic":"Thống kê describe() & Bất thường","q":"Bảng 5 khách hàng có cột Tuổi là `[22, 24, 200, 26, 28]`. Khi chạy `df.describe()`, giá trị `mean` và `50%` (trung vị) của cột Tuổi lần lượt là bao nhiêu?","options":["mean = 25.0 và 50% = 26.0","mean = 60.0 và 50% = 26.0","mean = 60.0 và 50% = 200.0","mean = 26.0 và 50% = 60.0"],"answer":1,"why":"Tổng 300 / 5 = 60.0 (bị ngoại lai 200 kéo lên); khi sắp xếp [22, 24, 26, 28, 200], số ở giữa (50%) là 26.0.","level":"Vận dụng","points":5},
+  {"topic":"Thống kê describe() & Bất thường","q":"Một bảng đơn hàng có cột `'Thanh_toan'` cho `min = -150000`, `50% = 55000`, `max = 450000`. Nhận xét hợp lý nhất là gì?","options":["Dữ liệu hoàn toàn sạch","Có dòng giá trị âm bất thường (lỗi nhập hoặc đơn hoàn tiền chưa tách riêng) cần kiểm tra lại","Cột Thanh_toan đang có kiểu object","Số lượng dòng bị thiếu là 150.000"],"answer":1,"why":"Thanh toán âm (-150000) là dấu hiệu bất thường cần đối soát (lỗi gõ dấu hoặc đơn hoàn tiền).","level":"Vận dụng","points":5},
+  {"topic":"Truy xuất cột & loc/iloc","q":"Cho `df` có 4 dòng với `index = ['M1', 'M2', 'M3', 'M4']`. Số dòng mà `df.loc['M1':'M3']` và `df.iloc[0:2]` trả về lần lượt là bao nhiêu?","options":["3 dòng và 2 dòng","2 dòng và 2 dòng","3 dòng và 3 dòng","2 dòng và 3 dòng"],"answer":0,"why":"loc['M1':'M3'] tính cả điểm cuối nên gồm M1, M2, M3 (3 dòng); iloc[0:2] bỏ điểm cuối nên gồm dòng 0, 1 (2 dòng).","level":"Vận dụng","points":5},
+  {"topic":"Truy xuất cột & loc/iloc","q":"Cho `df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Đào'], 'Gia': [20000, 25000, 35000]}, index=['A', 'B', 'C'])`. Biểu thức nào lấy đúng giá trị `35000`?","options":["df.loc['C', 'Gia']","df.iloc[2, 0]","df.loc[2, 'Gia']","df.iloc['C', 1]"],"answer":0,"why":"Nhãn hàng là 'C' và nhãn cột là 'Gia' nên dùng df.loc['C', 'Gia']; hoặc df.iloc[2, 1].","level":"Vận dụng","points":5},
+  {"topic":"Lọc dữ liệu & Mặt nạ Boolean","q":"Cho `df` gồm 4 đơn có `(Khu_vuc, Tong)`: `('Nội thành', 60000)`, `('Ngoại thành', 120000)`, `('Ngoại thành', 50000)`, `('Nội thành', 80000)`. Câu lệnh `len(df[(df['Khu_vuc'] == 'Nội thành') | (df['Tong'] >= 100000)])` trả về bao nhiêu?","options":["1","2","3","4"],"answer":2,"why":"Dòng 1 (Nội thành), dòng 2 (Tong 120000) và dòng 4 (Nội thành) thỏa mãn toán tử HOẶC (|) -> 3 dòng.","level":"Vận dụng","points":5},
+  {"topic":"Lọc dữ liệu & Mặt nạ Boolean","q":"Muốn lọc giữ lại các đơn hàng có `Trang_thai` KHÔNG PHẢI `'Hủy'` VÀ có `Gia >= 30000`, câu lệnh nào viết đúng chuẩn Pandas?","options":["df[~(df['Trang_thai'] == 'Hủy') & (df['Gia'] >= 30000)]","df[not (df['Trang_thai'] == 'Hủy') and (df['Gia'] >= 30000)]","df[~df['Trang_thai'] == 'Hủy' & df['Gia'] >= 30000]","df[(df['Trang_thai'] != 'Hủy') and (df['Gia'] >= 30000)]"],"answer":0,"why":"Dùng toán tử phủ định ~ và toán tử &, đồng thời bọc mỗi điều kiện trong cặp ngoặc đơn ( ).","level":"Vận dụng","points":5}
+];
+
+const STORE = 'ds4_quiz_v1';
+const PROFILE_STORE = 'ds_student_profile_v1';
+const ALL_TOPICS = ['Giới thiệu & Series', 'Cấu trúc DataFrame', 'Xem mẫu (head/tail/sample)', 'Kích thước & info()', 'Thống kê describe() & Bất thường', 'Truy xuất cột & loc/iloc', 'Lọc dữ liệu & Mặt nạ Boolean'];
+
+const $ = id => document.getElementById(id);
+const pySafe = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function formatCode(value) {
+  const src = String(value);
+  if (src.includes('`')) {
+    return src.replace(/`([^`]+)`/g, (_, code) => '<code class="py-inline">' + pySafe(code) + '</code>');
+  }
+  return pySafe(src);
+}
+
+function load() { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } }
+const old = load();
+let answers = old.answers || {};
+let gradedTopics = old.gradedTopics || {};
+let student = cleanStudent(hasStudent(old.student || {}) ? old.student : readSharedProfile());
+
+const isTopicGraded = t => !!gradedTopics[t];
+const isQuestionGraded = i => !!(BANK[i] && gradedTopics[BANK[i].topic]);
+const isAllGraded = () => ALL_TOPICS.every(t => gradedTopics[t]);
+const anyTopicGraded = () => ALL_TOPICS.some(t => gradedTopics[t]);
+
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify({
+      answers, gradedTopics, graded: isAllGraded(), student,
+      topic: $('filter')?.value || old.topic || 'all', date: new Date().toISOString()
+    }));
+  } catch {}
+}
+function cleanStudent(source) { return { fullName: String(source?.fullName || '').slice(0, 100), studentId: String(source?.studentId || '').slice(0, 40), classCode: String(source?.classCode || '').slice(0, 50) }; }
+function readSharedProfile() { try { return cleanStudent(JSON.parse(localStorage.getItem(PROFILE_STORE) || '{}')); } catch { return cleanStudent({}); } }
+function hasStudent(v) { return !!(v.fullName || v.studentId || v.classCode); }
+function getStudentLines() { return ['Họ và tên: ' + (student.fullName.trim() || '(chưa nhập)'), 'Mã sinh viên: ' + (student.studentId.trim() || '(chưa nhập)'), 'Mã lớp: ' + (student.classCode.trim() || '(chưa nhập)')]; }
+function studentFileSuffix() { const cleanId = student.studentId.trim().replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40); return cleanId ? '_' + cleanId : ''; }
+function refreshStudentResult() { const el = $('resultStudentInfo'); if (el) el.textContent = getStudentLines().join('  |  '); }
+function persistStudent(announce) {
+  student = cleanStudent({ fullName: $('studentFullName').value, studentId: $('studentId').value, classCode: $('classCode').value });
+  save(); try { localStorage.setItem(PROFILE_STORE, JSON.stringify(student)); } catch {}
+  $('profileStatus').textContent = hasStudent(student) ? (announce ? '✓ Đã lưu thông tin sinh viên.' : '✓ Đã tự lưu thông tin.') : 'Chưa nhập thông tin sinh viên.';
+  refreshStudentResult();
+}
+function setupStudentForm() {
+  [['studentFullName', 'fullName'], ['studentId', 'studentId'], ['classCode', 'classCode']].forEach(([id, key]) => {
+    $(id).value = student[key];
+    $(id).addEventListener('input', () => persistStudent(false));
+  });
+  $('profileSave').addEventListener('click', () => persistStudent(true));
+  $('switchStudent').addEventListener('click', switchStudent);
+  $('profileStatus').textContent = hasStudent(student) ? '✓ Đã khôi phục thông tin đã lưu.' : 'Nhập thông tin để lưu.';
+  refreshStudentResult();
+}
+function switchStudent() {
+  if (!confirm('Đổi sinh viên sẽ xóa thông tin sinh viên hiện tại, mọi câu trả lời và kết quả quiz trên thiết bị này. Bạn có muốn tiếp tục?')) return;
+  answers = {}; gradedTopics = {}; student = cleanStudent({});
+  try { localStorage.removeItem(PROFILE_STORE); } catch {}
+  save(); $('studentFullName').value = ''; $('studentId').value = ''; $('classCode').value = ''; refreshStudentResult(); render();
+  $('profileStatus').textContent = 'Đã xóa thông tin và bài làm. Mời sinh viên mới nhập thông tin.'; $('studentFullName').focus();
+}
+
+function selectTopics() {
+  const q = $('filter').value;
+  return q === 'all' ? BANK.map((_, i) => i) : BANK.map((x, i) => x.topic === q ? i : -1).filter(i => i >= 0);
+}
+function setTopic(topic) { $('filter').value = topic; save(); render(); const qEl = $('questions'); if (qEl) qEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function getNextTopic(current) { const idx = ALL_TOPICS.indexOf(current); return (idx >= 0 && idx < ALL_TOPICS.length - 1) ? ALL_TOPICS[idx + 1] : 'all'; }
+
+function render() {
+  const currentTopic = $('filter').value;
+  const indices = selectTopics();
+  $('qcount').textContent = indices.length;
+  const doneInSelection = indices.filter(i => Number.isInteger(answers[i])).length;
+  $('answered').textContent = doneInSelection;
+  $('bar').style.width = (indices.length ? doneInSelection / indices.length * 100 : 0) + '%';
+
+  let bannerHtml = '';
+  if (currentTopic !== 'all') {
+    const isG = isTopicGraded(currentTopic);
+    const qs = BANK.filter(q => q.topic === currentTopic);
+    const mx = qs.reduce((s, q) => s + q.points, 0);
+    const c = BANK.map((q, i) => ({ q, i })).filter(x => x.q.topic === currentTopic).reduce((s, x) => s + (answers[x.i] === x.q.answer ? x.q.points : 0), 0);
+    bannerHtml = `<div class="topic-banner"><div><span class="tag">Nhóm chủ đề</span><h3>${pySafe(currentTopic)}</h3><div class="topic-stats">${qs.length} câu hỏi · Tổng ${mx} điểm · ${isG ? `Đã chấm: <b style="color:#11643e">${c}/${mx} điểm</b>` : `Đã làm: ${doneInSelection}/${qs.length} câu`}</div></div><div>${isG ? `<button type="button" class="btn small outline-danger" onclick="resetTopic('${pySafe(currentTopic)}')">↺ Làm lại nhóm này</button>` : `<button type="button" class="btn small teal" onclick="gradeTopic('${pySafe(currentTopic)}')">✓ Chấm nhóm ${pySafe(currentTopic)}</button>`}</div></div>`;
+  }
+
+  $('questions').innerHTML = bannerHtml + indices.map(i => {
+    const q = BANK[i], v = answers[i], did = isQuestionGraded(i), correct = v === q.answer;
+    const opts = q.options.map((o, j) => {
+      const isCorrectChoice = did && j === q.answer;
+      const isWrongChoice = did && v === j && !correct;
+      return `<label class="choice ${isCorrectChoice ? 'correct' : ''} ${isWrongChoice ? 'incorrect' : ''}"><input type="radio" name="q${i}" value="${j}" ${v === j ? 'checked' : ''} ${did ? 'disabled' : ''} data-qi="${i}"><span><b>${String.fromCharCode(65 + j)}.</b> ${formatCode(o)}</span></label>`;
+    }).join('');
+    const statusBadge = did ? (correct ? '<span class="badge-ok">✓ Đúng</span>' : '<span class="badge-bad">✗ Chưa đúng</span>') : '';
+    return `<article id="q${i + 1}" class="card question" data-topic="${pySafe(q.topic)}"><div class="qhead"><div><div class="qnum">CÂU ${i + 1} • ${pySafe(q.topic)} ${q.original ? '• Câu hỏi từ PDF' : ''} ${statusBadge}</div><h3>${formatCode(q.q)}</h3></div><span class="pill">${q.points} điểm · ${pySafe(q.level)}</span></div><div class="choices">${opts}</div><div class="feedback ${did ? 'visible' : ''} ${did && !correct ? 'bad' : ''}"><b>${correct ? '✓ Chính xác' : `✗ ${Number.isInteger(v) ? 'Chưa chính xác' : 'Chưa trả lời'}`}</b> · Đáp án: <b>${String.fromCharCode(65 + q.answer)}. ${formatCode(q.options[q.answer])}</b><div>${formatCode(q.why)}</div></div></article>`;
+  }).join('');
+
+  $('questions').querySelectorAll('input[type=radio]').forEach(el => {
+    el.addEventListener('change', e => {
+      answers[e.target.dataset.qi] = Number(e.target.value);
+      save(); updateProgressOnly(); updateAsideBadges();
+    });
+  });
+
+  updateControls(currentTopic);
+  updateAsideBadges();
+  if (anyTopicGraded()) showResults(); else $('summary').classList.add('hide');
+}
+
+function updateProgressOnly() {
+  const idx = selectTopics();
+  const n = idx.filter(i => Number.isInteger(answers[i])).length;
+  $('answered').textContent = n;
+  $('bar').style.width = (idx.length ? n / idx.length * 100 : 0) + '%';
+}
+
+function updateAsideBadges() {
+  const navContainer = $('navLinks'); if (!navContainer) return;
+  const current = $('filter').value;
+  let html = `<a href="#questions" class="nav-topic ${current === 'all' ? 'active' : ''}" onclick="setTopic('all')"><span>Toàn bộ 30 câu</span><span class="aside-pill ${isAllGraded() ? 'ok' : ''}">${isAllGraded() ? '✓ Đã chấm' : BANK.filter((_, i) => Number.isInteger(answers[i])).length + '/30'}</span></a>`;
+  ALL_TOPICS.forEach((t, idx) => {
+    const qs = BANK.map((q, i) => ({ q, i })).filter(x => x.q.topic === t);
+    const isG = isTopicGraded(t);
+    const ansCount = qs.filter(x => Number.isInteger(answers[x.i])).length;
+    let pillHtml = '';
+    if (isG) {
+      const c = qs.reduce((s, x) => s + (answers[x.i] === x.q.answer ? x.q.points : 0), 0);
+      const mx = qs.reduce((s, x) => s + x.q.points, 0);
+      pillHtml = `<span class="aside-pill ok">✓ ${c}/${mx}đ</span>`;
+    } else if (ansCount > 0) pillHtml = `<span class="aside-pill doing">${ansCount}/${qs.length}</span>`;
+    else pillHtml = `<span class="aside-pill">${qs.length} câu</span>`;
+    html += `<a href="#questions" class="nav-topic ${current === t ? 'active' : ''}" onclick="setTopic('${pySafe(t)}')"><span>${idx + 1}. ${pySafe(t)}</span>${pillHtml}</a>`;
+  });
+  navContainer.innerHTML = html;
+}
+
+function updateControls(currentTopic) {
+  const notice = $('gradeNotice'), status = $('gradeStatus'), hint = $('gradeHint'), topControls = $('gradeControlsTop'), stickyActions = $('stickyActions');
+  const isG = currentTopic === 'all' ? isAllGraded() : isTopicGraded(currentTopic), anyG = anyTopicGraded();
+
+  if (currentTopic !== 'all') {
+    const qs = BANK.filter(q => q.topic === currentTopic);
+    const mx = qs.reduce((s, q) => s + q.points, 0);
+    const c = BANK.map((q, i) => ({ q, i })).filter(x => x.q.topic === currentTopic).reduce((s, x) => s + (answers[x.i] === x.q.answer ? x.q.points : 0), 0);
+    const correctCount = BANK.map((q, i) => ({ q, i })).filter(x => x.q.topic === currentTopic && answers[x.i] === x.q.answer).length;
+    notice.classList.toggle('status-graded', isG);
+    if (isG) { status.textContent = `✓ Đã chấm nhóm: ${currentTopic}`; hint.textContent = `Điểm nhóm: ${c}/${mx} điểm (${correctCount}/${qs.length} câu đúng).`; }
+    else { status.textContent = `Chưa chấm nhóm: ${currentTopic}`; hint.textContent = `Chọn đáp án cho các câu trong nhóm ${currentTopic}, sau đó bấm “Chấm nhóm này”.`; }
+    const nextT = getNextTopic(currentTopic);
+    let topBtns = isG
+      ? `<button type="button" class="btn outline-danger" onclick="resetTopic('${pySafe(currentTopic)}')">↺ Làm lại nhóm này</button>` + (nextT !== 'all' ? `<button type="button" class="btn primary" onclick="setTopic('${pySafe(nextT)}')">Tiếp tục: Sang nhóm ${pySafe(nextT)} →</button>` : `<button type="button" class="btn primary" onclick="setTopic('all')">Xem toàn bộ 30 câu →</button>`) + (!isAllGraded() ? `<button type="button" class="btn teal" onclick="gradeAll()">✓ Chấm toàn bộ 30 câu</button>` : '')
+      : `<button type="button" class="btn primary" onclick="gradeTopic('${pySafe(currentTopic)}')">✓ Chấm nhóm ${pySafe(currentTopic)} (${qs.length} câu)</button><button type="button" class="btn teal" onclick="gradeAll()">✓ Chấm toàn bộ 30 câu</button>`;
+    if (topControls) topControls.innerHTML = topBtns;
+    let stickyBtns = topBtns + `<button class="btn" type="button" onclick="downloadReport()" ${anyG ? '' : 'disabled'}>↓ Xuất TXT</button><button class="btn" type="button" onclick="downloadImageReport()" ${anyG ? '' : 'disabled'}>🖼 Xuất PNG</button><button class="btn outline-danger" type="button" onclick="resetAll()">↺ Làm lại từ đầu</button>`;
+    if (stickyActions) stickyActions.innerHTML = stickyBtns;
+  } else {
+    const allG = isAllGraded(), gradedCount = ALL_TOPICS.filter(t => gradedTopics[t]).length;
+    const totalPts = BANK.reduce((s, q, i) => s + (isQuestionGraded(i) && answers[i] === q.answer ? q.points : 0), 0);
+    notice.classList.toggle('status-graded', allG);
+    if (allG) { status.textContent = '✓ Đã chấm toàn bộ bài thi (30/30 câu)'; hint.textContent = `Tổng điểm: ${totalPts}/100 điểm.`; }
+    else if (anyG) { status.textContent = `Đang làm: Đã chấm ${gradedCount}/${ALL_TOPICS.length} nhóm chủ đề`; hint.textContent = `Điểm tạm tính: ${totalPts}/100 điểm.`; }
+    else { status.textContent = 'Chưa chấm bài'; hint.textContent = 'Bạn có thể chọn lọc từng chủ đề để chấm riêng, hoặc làm hết rồi bấm “Chấm toàn bộ 30 câu”.'; }
+    if (topControls) topControls.innerHTML = `<button type="button" class="btn primary" onclick="gradeAll()" ${allG ? 'disabled' : ''}>✓ Chấm toàn bộ 30 câu</button>` + (anyG ? `<button type="button" class="btn outline-danger" onclick="resetAll()">↺ Làm lại toàn bộ</button>` : '');
+    if (stickyActions) stickyActions.innerHTML = `<button type="button" class="btn primary" onclick="gradeAll()" ${allG ? 'disabled' : ''}>✓ Chấm toàn bộ 30 câu</button><button class="btn" type="button" onclick="downloadReport()" ${anyG ? '' : 'disabled'}>↓ Xuất TXT</button><button class="btn" type="button" onclick="downloadImageReport()" ${anyG ? '' : 'disabled'}>🖼 Xuất PNG</button><button class="btn outline-danger" type="button" onclick="resetAll()">↺ Làm lại từ đầu</button>`;
+  }
+}
+
+function gradeTopic(topicName) {
+  const qs = BANK.map((q, i) => ({ q, i })).filter(x => x.q.topic === topicName);
+  const doneCount = qs.filter(x => Number.isInteger(answers[x.i])).length;
+  if (doneCount === 0) { alert(`Bạn chưa chọn câu trả lời nào trong nhóm "${topicName}".`); return; }
+  if (doneCount < qs.length && !confirm(`Bạn mới trả lời ${doneCount}/${qs.length} câu trong nhóm "${topicName}". Bạn vẫn muốn chấm nhóm này?`)) return;
+  gradedTopics[topicName] = true; save(); render(); $('gradeNotice').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function resetTopic(topicName) {
+  if (!confirm(`Xóa câu trả lời và điểm của riêng nhóm "${topicName}" để làm lại?`)) return;
+  BANK.forEach((q, i) => { if (q.topic === topicName) delete answers[i]; });
+  delete gradedTopics[topicName]; save(); render();
+}
+function gradeAll() {
+  const count = BANK.filter((_, i) => Number.isInteger(answers[i])).length;
+  if (!count) { alert('Bạn chưa chọn đáp án nào.'); return; }
+  if (count < BANK.length && !confirm(`Bạn mới trả lời ${count}/${BANK.length} câu. Bạn vẫn muốn chấm toàn bộ?`)) return;
+  ALL_TOPICS.forEach(t => { gradedTopics[t] = true; }); save(); render(); $('summary').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function resetAll() {
+  if (!confirm('Xóa toàn bộ câu trả lời và điểm để bắt đầu lại từ đầu?')) return;
+  answers = {}; gradedTopics = {}; save(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showResults() {
+  $('summary').classList.remove('hide');
+  const gradedIndices = BANK.map((_, i) => i).filter(i => isQuestionGraded(i));
+  const correctCount = gradedIndices.filter(i => answers[i] === BANK[i].answer).length;
+  const weighted = gradedIndices.reduce((s, i) => s + (answers[i] === BANK[i].answer ? BANK[i].points : 0), 0);
+  const answeredTotal = BANK.filter((_, i) => Number.isInteger(answers[i])).length;
+  $('totalScore').textContent = weighted + '/100';
+  $('percent').textContent = gradedIndices.length ? (100 * correctCount / gradedIndices.length).toFixed(0) + '%' : '0%';
+  $('answeredFinal').textContent = answeredTotal + '/30';
+  $('topicResults').innerHTML = ALL_TOPICS.map(t => {
+    const qs = BANK.map((q, i) => ({ q, i })).filter(x => x.q.topic === t);
+    const mx = qs.reduce((s, x) => s + x.q.points, 0);
+    const isG = isTopicGraded(t);
+    const c = qs.reduce((s, x) => s + (isG && answers[x.i] === x.q.answer ? x.q.points : 0), 0);
+    const ansCount = qs.filter(x => Number.isInteger(answers[x.i])).length;
+    return `<div class="row" style="margin:8px 0;align-items:center"><b style="min-width:210px;cursor:pointer" onclick="setTopic('${pySafe(t)}')">${pySafe(t)} ${isG ? '<span style="color:#127b54;font-size:.78rem">✓</span>' : ''}</b><div class="progress" style="flex:1;min-width:90px"><span style="width:${isG ? 100 * c / mx : 100 * ansCount / qs.length}%;background:${isG ? 'linear-gradient(90deg,#138c91,#3cab8e)' : '#9bb3c7'}"></span></div><small style="min-width:110px;text-align:right">${isG ? `<b>${c}/${mx}đ</b>` : `<span class="muted">${ansCount}/${qs.length} câu</span>`}</small></div>`;
+  }).join('');
+  $('resultAdvice').innerHTML = isAllGraded()
+    ? (correctCount === BANK.length ? 'Xuất sắc! Bạn đã trả lời đúng tất cả 30 câu hỏi của Bài 4.' : (weighted >= 80 ? 'Nắm rất vững cấu trúc Series, DataFrame, khám phá dữ liệu, loc/iloc và lọc Boolean trong Pandas.' : 'Nên làm lại các nhóm có điểm thấp để củng cố kiến thức.'))
+    : `Đã chấm <b>${ALL_TOPICS.filter(t => gradedTopics[t]).length}/${ALL_TOPICS.length} nhóm chủ đề</b> (Điểm tạm tính: <b>${weighted}/100</b>).`;
+}
+
+function downloadImageReport() {
+  if (!anyTopicGraded()) { alert('Hãy chấm ít nhất một nhóm chủ đề trước khi xuất phiếu điểm ảnh.'); return; }
+  const gradedIndices = BANK.map((_, i) => i).filter(i => isQuestionGraded(i));
+  const nCorrect = gradedIndices.filter(i => answers[i] === BANK[i].answer).length;
+  const nDone = BANK.filter((_, i) => Number.isInteger(answers[i])).length;
+  const weighted = gradedIndices.reduce((s, i) => s + (answers[i] === BANK[i].answer ? BANK[i].points : 0), 0);
+  const topics = ALL_TOPICS.map(name => {
+    const subset = BANK.map((q, i) => i).filter(i => BANK[i].topic === name);
+    const isG = isTopicGraded(name);
+    return { name, isG, got: isG ? subset.reduce((s, i) => s + (answers[i] === BANK[i].answer ? BANK[i].points : 0), 0) : 0, max: subset.reduce((s, i) => s + BANK[i].points, 0) };
+  });
+  const tY = 512, topicStep = 29, tH = 96 + topics.length * topicStep;
+  const dY = tY + tH + 22, dH = 650;
+  const W = 1600, H = dY + dH + 54, left = 70, inner = W - 140;
+  const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f1f6fb'; ctx.fillRect(0, 0, W, H);
+  function block(x, y, w, h, fill, r = 20) { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+  function line(text, x, y, size = 22, color = '#163c56', weight = '400', maxWidth) {
+    ctx.font = `${weight} ${size}px Arial, sans-serif`; ctx.fillStyle = color; let shown = String(text);
+    if (maxWidth) { while (ctx.measureText(shown).width > maxWidth && shown.length > 3) shown = shown.slice(0, -2); if (shown !== String(text)) shown = shown.replace(/\s+$/, '') + '…'; }
+    ctx.fillText(shown, x, y);
+  }
+  block(left, 38, inner, 164, '#123754', 24);
+  line('PHIẾU ĐIỂM TỔNG KẾT · QUIZ BÀI 4', left + 34, 100, 41, '#ffffff', '700', inner - 68);
+  line('Bài 4 · Giới thiệu thư viện Pandas (Series, DataFrame, EDA, loc/iloc & Lọc dữ liệu)', left + 34, 144, 23, '#d9f1ff');
+  line('Thời điểm xuất: ' + new Date().toLocaleString('vi-VN'), left + 34, 179, 20, '#e2eef7');
+  block(left, 220, inner, 138, '#ffffff');
+  line('THÔNG TIN SINH VIÊN', left + 30, 260, 22, '#16516d', '700');
+  [['Họ và tên', student.fullName.trim()], ['Mã sinh viên', student.studentId.trim()], ['Mã lớp', student.classCode.trim()]].forEach(([k, v], i) => {
+    const x = left + 30 + i * 480; line(k, x, 297, 17, '#597489', '700'); line(v || '(chưa nhập)', x, 327, 24, '#163c56', '700', 445);
+  });
+  const stats = [['Tổng điểm', weighted + '/100'], ['Câu đúng', nCorrect + '/' + gradedIndices.length], ['Đã trả lời', nDone + '/' + BANK.length], ['Nhóm đã chấm', ALL_TOPICS.filter(t => gradedTopics[t]).length + '/' + ALL_TOPICS.length + ' nhóm']];
+  const cardY = 378, cardGap = 18, cardW = (inner - cardGap * 3) / 4, tileColors = ['#e3f3ff', '#e7f7f1', '#fff1da', '#f0ecff'];
+  stats.forEach(([label, value], i) => { const x = left + i * (cardW + cardGap); block(x, cardY, cardW, 112, tileColors[i], 17); line(label, x + 22, 422, 19, '#526b7f', '700', cardW - 40); line(value, x + 22, 467, 32, '#123e59', '700', cardW - 40); });
+  block(left, tY, inner, tH, '#ffffff'); line('ĐIỂM THEO CHỦ ĐỀ', left + 30, tY + 45, 25, '#154969', '700');
+  topics.forEach((t, i) => {
+    const y = tY + 86 + i * topicStep; line(t.name, left + 34, y, 19, '#2b546d', '600', 280);
+    block(left + 320, y - 16, 840, 14, '#e5edf2', 7);
+    if (t.isG && t.got > 0) block(left + 320, y - 16, 840 * t.got / t.max, 14, '#28a9a1', 7);
+    line(t.isG ? t.got + '/' + t.max + ' điểm' : 'Chưa chấm', left + 1210, y, 20, t.isG ? '#164c68' : '#7e94a5', '700');
+  });
+  block(left, dY, inner, dH, '#ffffff'); line('ĐIỂM CHI TIẾT THEO CÂU', left + 30, dY + 44, 25, '#154969', '700');
+  const colW = 676, colGap = 24, rowH = 36, start = dY + 88;
+  BANK.forEach((q, i) => {
+    const col = i < 15 ? 0 : 1, row = col === 0 ? i : i - 15, x = left + 30 + col * (colW + colGap), y = start + row * rowH;
+    block(x, y - 22, colW, 29, row % 2 === 0 ? '#f0f6fa' : '#f8fbfd', 8);
+    line('Câu ' + (i + 1), x + 11, y - 2, 18, '#224b65', '700'); line(q.topic, x + 120, y - 2, 17, '#667f93', '400', 370);
+    if (isQuestionGraded(i)) { const pts = answers[i] === q.answer ? q.points : 0; line(pts + '/' + q.points, x + colW - 70, y - 2, 19, pts === q.points ? '#14795d' : '#ad4942', '700'); }
+    else line('—/' + q.points, x + colW - 70, y - 2, 19, '#8fa4b4', '700');
+  });
+  line('Phiếu điểm tự động từ bài trắc nghiệm HTML chạy offline · Hỗ trợ chấm từng nhóm chủ đề.', left, H - 24, 17, '#657f92');
+  const a = document.createElement('a'); a.href = canvas.toDataURL('image/png'); a.download = 'phieu_diem_quiz_bai_4' + studentFileSuffix() + '.png'; a.click();
+}
+
+function downloadReport() {
+  if (!anyTopicGraded()) { alert('Hãy chấm ít nhất một nhóm câu hỏi trước khi xuất kết quả.'); return; }
+  const gradedIndices = BANK.map((_, i) => i).filter(i => isQuestionGraded(i));
+  const c = gradedIndices.filter(i => answers[i] === BANK[i].answer).length;
+  const totalScore = gradedIndices.reduce((s, i) => s + (answers[i] === BANK[i].answer ? BANK[i].points : 0), 0);
+  const txt = [
+    'BÀI 4 — QUIZ TỰ CHẤM PANDAS',
+    ...getStudentLines(),
+    'Ngày xuất: ' + new Date().toLocaleString('vi-VN'),
+    `Điểm đạt: ${totalScore}/100; Số câu đúng: ${c}/${gradedIndices.length}`,
+    '',
+    ...BANK.map((q, i) => {
+      if (isQuestionGraded(i)) {
+        const ok = answers[i] === q.answer;
+        return `Câu ${i + 1} [${q.topic}]: ${q.q}\nĐiểm: ${ok ? q.points : 0}/${q.points}\nTrả lời: ${Number.isInteger(answers[i]) ? q.options[answers[i]] : '(bỏ trống)'}\nĐáp án: ${q.options[q.answer]}\nGiải thích: ${q.why}\n`;
+      }
+      return `Câu ${i + 1} [${q.topic}]: Chưa chấm\n`;
+    })
+  ].join('\n');
+  const b = new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' }), u = URL.createObjectURL(b), a = document.createElement('a');
+  a.href = u; a.download = 'ket_qua_quiz_bai_4' + studentFileSuffix() + '.txt'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1500);
+}
+
+setupStudentForm();
+$('filter').value = [...$('filter').options].some(o => o.value === old.topic) ? old.topic : 'all';
+$('filter').addEventListener('change', () => { save(); render(); });
+render();
+</script>
+</body>
+</html>

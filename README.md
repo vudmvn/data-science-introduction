@@ -39,6 +39,15 @@ Cổng thông tin môn học, lộ trình 10 tuần, đề cương tương tác 
     - `bai-3-quiz-tu-cham.html`: Bài 3 – Quiz tự chấm trắc nghiệm (HTML).
     - `bai-3-quiz-tu-cham.md`: Bài 3 – Đề trắc nghiệm tự luyện không đáp án (.md).
     - `bai-3-quiz-dap-an.md`: Bài 3 – Ngân hàng trắc nghiệm kèm đáp án & giải thích (.md).
+  - `lecture-4/`:
+    - `bai-4-bai-giang-tuong-tac.html`: Bài 4 – Bài giảng Pandas (Series & DataFrame) tương tác & bài tập mẫu (HTML).
+    - `bai-4-bai-giang-tuong-tac.md`: Bài 4 – Nội dung toàn bộ bài giảng lý thuyết & thực hành Pandas (.md).
+    - `bai-4-bai-tap-tu-lam.html`: Bài 4 – Bài tập tự làm Pandas (chấm tự động, 10 bài tổng hợp 100đ).
+    - `bai-4-bai-tap-tu-lam.md`: Bài 4 – Đề bài tập tự làm tự luyện không đáp án (.md).
+    - `bai-4-bai-tap-dap-an.md`: Bài 4 – Ngân hàng bài tập tự làm kèm đáp án & lời giải (.md).
+    - `bai-4-quiz-tu-cham.html`: Bài 4 – Quiz tự chấm trắc nghiệm Pandas (HTML).
+    - `bai-4-quiz-tu-cham.md`: Bài 4 – Đề trắc nghiệm tự luyện không đáp án (.md).
+    - `bai-4-quiz-dap-an.md`: Bài 4 – Ngân hàng trắc nghiệm kèm đáp án & giải thích (.md).
 
 ## 🚀 Trực tuyến qua GitHub Pages
 

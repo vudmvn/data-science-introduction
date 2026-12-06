@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12365b">
+<title>Bài 4 · Bài tập tự làm Pandas (10 bài tổng hợp)</title>
+<style>
+:root{--navy:#12365b;--navy2:#075e74;--teal:#087f86;--bg:#f3f6fa;--ink:#19334d;--muted:#577085;--line:#d6e3ed;--soft:#edf8f7;--shadow:0 6px 24px #19365112}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--navy2)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ebad59;outline-offset:2px}
+h1,h2,h3,h4{line-height:1.32}h1{font-size:clamp(1.85rem,3vw,2.8rem);margin:9px 0 12px}h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}h3{font-size:1.18rem;margin:10px 0 12px}.muted{color:var(--muted)}
+nav.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 3px 15px #153b5010}
+.topinner{max-width:1230px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}.brand{color:var(--navy);text-decoration:none;font-weight:850;margin-right:auto}.toplinks{display:flex;gap:7px;flex-wrap:wrap}.toplinks a{text-decoration:none;border-radius:9px;border:1px solid var(--line);padding:6px 12px;font-weight:700;font-size:.83rem;color:var(--navy)}.toplinks a.here{background:var(--navy);color:#fff}
+.wrapper{max-width:1230px;margin:26px auto 70px;padding:0 20px}.hero{background:linear-gradient(120deg,#12365b,#087a84);border-radius:20px;color:#fff;padding:35px 42px}.hero p{color:#e1f1f5;max-width:800px}.hero .metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hero .metrics span{border:1px solid #ffffff3d;background:#ffffff20;border-radius:30px;padding:5px 13px;font-size:.85rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}.sidebar{position:sticky;top:82px;border:1px solid var(--line);background:white;border-radius:14px;padding:17px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow)}.sidebar h3{margin:3px 0 12px;font-size:1rem}.sidebar a{display:block;text-decoration:none;border-radius:8px;padding:7px 9px;font-size:.88rem;color:#315776}.sidebar a:hover{background:var(--soft)}.sidebar hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.3vw,29px);box-shadow:var(--shadow);margin-bottom:17px;scroll-margin-top:85px}.eyebrow{font-size:.75rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#087c80}
+.tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.tag{border-radius:7px;background:#e8f5f4;color:#077070;font-size:.79rem;font-weight:800;padding:3px 9px}.tag.level{background:#eff4fa;color:#536d83}
+.codehead{background:#e8f2fa;padding:10px 15px;color:#1a536e;font-size:.85rem;font-weight:850;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.outhead{background:#f1f8fa;padding:8px 17px;border-top:1px solid #dae8ef;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;color:#226075}.outhead span{color:#637b8a}.out{background:#f7fbfb;color:#164555;padding:13px 20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,Consolas,monospace;min-height:32px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.case-panel{background:#f8fbfe;border:1px solid #e0eaf0;border-radius:10px;padding:16px 18px;min-width:0}.case-panel h4{margin:0 0 8px}.case-panel ol{margin:0;padding-left:19px}.case-panel li{margin:5px 0;line-height:1.7}.case-panel pre{font:13px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;tab-size:4;background:#edf5fa;padding:13px;border-radius:9px;border:1px solid #d6e5ef;color:#1e4b6a}
+.sectionlabel{background:linear-gradient(120deg,#12365b,#076c7b);border-radius:16px;color:#fff;padding:23px 28px;margin:30px 0 18px}.sectionlabel h2{color:white;margin:5px 0}.sectionlabel p{margin:4px 0;color:#e2f0f5}.footer{font-size:.86rem;color:#587187;padding:20px;text-align:center}
+.student-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.student-grid label{font-weight:750;font-size:.86rem}.student-grid input{display:block;width:100%;margin-top:7px;border:1px solid #b3c8d7;padding:11px;border-radius:9px;background:#fff}
+.actions2{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}.action{font-size:.86rem;font-weight:750;padding:8px 14px;border-radius:8px;border:1px solid #bbd2df;background:white;color:#245370}.action.good{background:#087f86;color:white;border-color:#087f86}.action:disabled{opacity:.6;cursor:wait}
+.score-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.score-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f5f9fc}.score-card strong{font-size:1.75rem;color:var(--navy);display:block}.score-card small{color:var(--muted)}
+.prog{height:11px;background:#e3edf1;border-radius:99px;overflow:hidden}.prog>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#098b91,#23b992);transition:width .3s}
+.practice-card{scroll-margin-top:87px}.work-editor{display:block;width:100%;min-height:185px;max-height:460px;resize:vertical;padding:17px 19px;color:#183f59;background:white;border:0;font:14px/1.7 ui-monospace,Consolas,monospace;tab-size:4;outline-offset:-3px}.work-card{border:1px solid #bdd2e0;border-radius:12px;overflow:hidden;margin:18px 0}.work-status{background:#edf9f8;border-left:4px solid #078883;border-radius:0 8px 8px 0;padding:12px 15px;margin:15px 0}.work-status.warn{border-left-color:#c26a3a;background:#fff6ee}
+.grade-detail{border-radius:11px;background:#f4f9fb;border:1px solid #dce9ee;padding:12px 15px;margin-top:12px}.grade-detail table{border-collapse:collapse;width:100%;font-size:.85rem}.grade-detail td,.grade-detail th{text-align:left;border-bottom:1px solid #d9e5ec;padding:9px 6px;vertical-align:top}.grade-detail th{font-weight:800;color:#1b536c}.pass{color:#16845b;font-weight:800}.fail{color:#ae4b5b;font-weight:800}.taskscore{background:#eef3f8;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.85rem}
+.solution{background:#f7fafc;border:1px solid #d7e5ed;border-radius:11px;padding:12px 15px;margin-top:14px}.solution summary{cursor:pointer;font-weight:800;color:#1a6075}.solution pre{background:#fff;color:#163e55;border:1px solid #c7d9e4;border-radius:9px;font:13px/1.7 ui-monospace,Consolas,monospace;overflow:auto;padding:16px}
+.side-score{background:#f2f8f8;border:1px solid #d3e7e8;border-radius:10px;padding:12px;margin-top:15px}.side-score strong{font-size:1.3rem;display:block}.mutedtext{color:#58748a;font-size:.84rem}.emptyout{color:#6d8899;font-style:italic}.outputbox{min-height:50px}.pill{display:inline-flex;align-items:center;background:#ebf5f5;border-radius:100px;padding:4px 10px;font-size:.79rem;font-weight:750;color:#22696c}.initial-result{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.sidebar .side-links{display:flex;flex-wrap:wrap;gap:5px}.sidebar a{border:1px solid #dce6ea;font-size:.78rem}.case-grid{grid-template-columns:1fr}}
+@media(max-width:750px){.student-grid{grid-template-columns:1fr}.score-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrapper{padding:0 10px;margin:13px auto}.hero{padding:25px 22px}.card{padding:17px}.topinner{padding:9px}.work-editor,.out{font-size:12px;padding:12px}}
+@media print{nav.top,.sidebar,.actions2{display:none!important}.layout{display:block}.card{break-inside:auto;box-shadow:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="topinner"><a class="brand" href="../../index.html">NEU / KHOA HỌC DỮ LIỆU · BÀI 4</a><div class="toplinks"><a href="../../index.html">Trang chủ</a><a href="bai-4-bai-giang-tuong-tac.html">Bài giảng</a><a href="bai-4-quiz-tu-cham.html">Quiz tự chấm</a><a class="here" href="#dau">Bài tập tự làm</a></div></div></nav>
+
+<div class="wrapper">
+<header class="hero" id="dau">
+  <small>HỌC LIỆU TƯƠNG TÁC · THƯ VIỆN PANDAS</small>
+  <h1>Bài tập tự làm · 10 tình huống dữ liệu kinh doanh</h1>
+  <p>5 bài đầu định dạng điền vào chỗ trống (<code>...</code>), 5 bài sau tự viết mã xử lý <code>Series</code>, <code>DataFrame</code>, khám phá <code>describe()</code>, truy xuất <code>loc/iloc</code> và lọc đa điều kiện. Chấm tự động trên 3 bộ dữ liệu bằng Pyodide + Pandas.</p>
+  <div class="metrics"><span>10 bài tổng hợp</span><span>5 bài điền chỗ trống (...)</span><span>5 bài tự viết theo yêu cầu</span><span>Chấm tối đa 100 điểm</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3>Điều hướng nhanh</h3>
+  <div class="side-links" id="sideLinks"></div>
+  <hr>
+  <div class="side-score"><span class="mutedtext">Điểm hiện tại</span><strong id="sideScore">0 / 100</strong><small class="mutedtext" id="sideDone">0/10 bài đã chấm</small><div class="prog"><span id="sideBar"></span></div></div>
+</aside>
+
+<main>
+  <section class="card" id="hoso">
+    <span class="eyebrow">Thông tin sinh viên</span>
+    <h2>Hồ sơ học tập</h2>
+    <p>Điền thông tin để lưu bài làm riêng cho từng mã sinh viên trên trình duyệt và đưa vào phiếu kết quả.</p>
+    <div class="student-grid">
+      <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+      <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+      <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+    </div>
+    <div class="actions2"><button type="button" id="saveProfile" class="action good">Lưu hồ sơ</button><button type="button" id="switchStudent" class="action">Đổi sinh viên</button><span class="mutedtext" id="profileMsg"></span></div>
+  </section>
+
+  <section class="card" id="tongket">
+    <span class="eyebrow">Chấm tự động</span>
+    <h2>Bảng điểm và tiến độ</h2>
+    <p>Mỗi bài tối đa 10 điểm. <b>Chạy thử</b> chạy mã với dữ liệu mẫu; <b>Chấm bài</b> thay phần dữ liệu mẫu bằng 3 bộ dữ liệu kiểm thử để chấm biến kết quả và đầu ra trên Pandas thật.</p>
+    <div class="score-cards">
+      <div class="score-card"><strong id="scoreNow">0/100</strong><small>Tổng điểm</small></div>
+      <div class="score-card"><strong id="doneNow">0/10</strong><small>Bài đã chấm</small></div>
+      <div class="score-card"><strong id="perfectNow">0/10</strong><small>Bài đạt tối đa</small></div>
+    </div>
+    <div class="prog" style="margin-top:17px"><span id="globalBar"></span></div>
+    <p class="mutedtext" id="progressMsg" style="margin-top:12px">Bạn chưa chấm bài nào.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllTop">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportTop">↓ Xuất kết quả TXT</button><button type="button" class="action" id="imageTop">▣ Xuất phiếu điểm PNG</button><button type="button" class="action" id="clearGrades">↺ Xóa điểm đã chấm</button></div>
+  </section>
+
+  <div class="sectionlabel">
+    <h2>10 bài tập tổng hợp</h2>
+    <p><b>5 bài đầu:</b> Điền vào chỗ trống (<code>...</code>). <b>5 bài sau:</b> Tự viết thao tác Pandas (<code>loc/iloc</code>, mặt nạ Boolean <code>&amp; | ~</code>, lọc ngoại lai). Giữ nguyên dòng <code># === KẾT THÚC DỮ LIỆU MẪU ===</code> để hệ thống chấm tự động.</p>
+  </div>
+
+  <div id="tasksContainer"></div>
+
+  <section class="card">
+    <h2>Hoàn thành bài tập</h2>
+    <p>Kiểm tra lại các bài còn thiếu và xuất phiếu kết quả TXT hoặc ảnh PNG.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllBottom">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportBottom">↓ Xuất bài làm &amp; điểm</button><button type="button" class="action" id="imageBottom">▣ Phiếu điểm PNG</button></div>
+  </section>
+</main>
+</div>
+
+<footer class="footer">NEU · Bộ học liệu giới thiệu thư viện Pandas (Bài 4) · Dữ liệu kinh doanh giả lập phục vụ giảng dạy.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TASKS = [
+  {
+    id: 'p01', group: 'Cấu trúc Series', mode: 'Điền chỗ trống (...)',
+    title: 'Khởi tạo Series bảng giá có nhãn tên món',
+    desc: 'NeuTech Coffee muốn lưu bảng giá bằng cấu trúc 1 chiều Series với nhãn chỉ mục là tên món để tra cứu nhanh theo tên.',
+    reqs: ['Tạo Series gia_series từ gia_list với index=ten_mon.', 'Tra giá của mon_can_tra và ép sang int lưu vào gia_bac_xiu.', 'In đúng mẫu: Số món: 4 | Giá Bạc xỉu: 30000đ'],
+    sampleOut: 'Số món: 4 | Giá Bạc xỉu: 30000đ',
+    hint: 'Dùng pd.Series(gia_list, index=ten_mon) và truy cập gia_series[mon_can_tra].',
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+ten_mon = ['Cà phê đen', 'Cà phê sữa', 'Bạc xỉu', 'Trà đào']
+gia_list = [20000, 25000, 30000, 35000]
+mon_can_tra = 'Bạc xỉu'
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)
+gia_series = pd.Series(..., index=...)
+gia_bac_xiu = int(gia_series[...])
+print(f"Số món: {len(gia_series)} | Giá {mon_can_tra}: {gia_bac_xiu}đ")`,
+    solution: `gia_series = pd.Series(gia_list, index=ten_mon)\ngia_bac_xiu = int(gia_series[mon_can_tra])\nprint(f"Số món: {len(gia_series)} | Giá {mon_can_tra}: {gia_bac_xiu}đ")`,
+    criteria: [
+      { field: 'gia_bac_xiu', label: 'Giá tra được (gia_bac_xiu)', points: 5 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 5 }
+    ],
+    testcases: [
+      { setup: "ten_mon = ['Cà phê đen', 'Cà phê sữa', 'Bạc xỉu', 'Trà đào']\ngia_list = [20000, 25000, 30000, 35000]\nmon_can_tra = 'Bạc xỉu'", expected: { gia_bac_xiu: 30000, __output__: 'Số món: 4 | Giá Bạc xỉu: 30000đ' } },
+      { setup: "ten_mon = ['Espresso', 'Latte', 'Matcha']\ngia_list = [28000, 42000, 45000]\nmon_can_tra = 'Matcha'", expected: { gia_bac_xiu: 45000, __output__: 'Số món: 3 | Giá Matcha: 45000đ' } },
+      { setup: "ten_mon = ['Trà vải', 'Trà sen']\ngia_list = [36000, 38000]\nmon_can_tra = 'Trà vải'", expected: { gia_bac_xiu: 36000, __output__: 'Số món: 2 | Giá Trà vải: 36000đ' } }
+    ]
+  },
+  {
+    id: 'p02', group: 'Cấu trúc DataFrame', mode: 'Điền chỗ trống (...)',
+    title: 'Tạo DataFrame từ dict & kiểm tra shape, columns',
+    desc: 'Chuyển đổi từ điển dữ liệu bán hàng thành bảng DataFrame, sau đó giải nén kích thước và lấy danh sách tên cột.',
+    reqs: ['Tạo df = pd.DataFrame(du_lieu).', 'Giải nén df.shape vào so_hang, so_cot.', 'Lưu list(df.columns) vào biến ten_cac_cot.', 'In đúng mẫu: Kích thước: 3 hàng x 3 cột | Cột: [...]'],
+    sampleOut: "Kích thước: 3 hàng x 3 cột | Cột: ['Mon', 'Gia', 'So_ly']",
+    hint: 'Nhớ df.shape và df.columns là thuộc tính nên viết không có dấu ().',
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+du_lieu = {'Mon': ['Cà phê sữa', 'Trà đào', 'Bạc xỉu'], 'Gia': [25000, 35000, 30000], 'So_ly': [4, 2, 3]}
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)
+df = pd.DataFrame(...)
+so_hang, so_cot = df. ...
+ten_cac_cot = list(df. ...)
+print(f"Kích thước: {so_hang} hàng x {so_cot} cột | Cột: {ten_cac_cot}")`,
+    solution: `df = pd.DataFrame(du_lieu)\nso_hang, so_cot = df.shape\nten_cac_cot = list(df.columns)\nprint(f"Kích thước: {so_hang} hàng x {so_cot} cột | Cột: {ten_cac_cot}")`,
+    criteria: [
+      { field: 'so_hang', label: 'Số hàng (so_hang)', points: 2 },
+      { field: 'so_cot', label: 'Số cột (so_cot)', points: 2 },
+      { field: 'ten_cac_cot', label: 'Danh sách cột (ten_cac_cot)', points: 3 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 3 }
+    ],
+    testcases: [
+      { setup: "du_lieu = {'Mon': ['Cà phê sữa', 'Trà đào', 'Bạc xỉu'], 'Gia': [25000, 35000, 30000], 'So_ly': [4, 2, 3]}", expected: { so_hang: 3, so_cot: 3, ten_cac_cot: ['Mon', 'Gia', 'So_ly'], __output__: "Kích thước: 3 hàng x 3 cột | Cột: ['Mon', 'Gia', 'So_ly']" } },
+      { setup: "du_lieu = {'Ma': ['HD1', 'HD2'], 'Tong': [85000, 120000]}", expected: { so_hang: 2, so_cot: 2, ten_cac_cot: ['Ma', 'Tong'], __output__: "Kích thước: 2 hàng x 2 cột | Cột: ['Ma', 'Tong']" } },
+      { setup: "du_lieu = {'Cua_hang': ['HN', 'HCM', 'DN', 'HP'], 'Doanh_thu': [120, 180, 95, 80], 'Khach': [400, 580, 310, 250], 'Dat_KPI': [True, True, False, False]}", expected: { so_hang: 4, so_cot: 4, ten_cac_cot: ['Cua_hang', 'Doanh_thu', 'Khach', 'Dat_KPI'], __output__: "Kích thước: 4 hàng x 4 cột | Cột: ['Cua_hang', 'Doanh_thu', 'Khach', 'Dat_KPI']" } }
+    ]
+  },
+  {
+    id: 'p03', group: 'Khám phá dữ liệu', mode: 'Điền chỗ trống (...)',
+    title: 'Xem trước dòng đầu/cuối với head() và tail()',
+    desc: 'Trích xuất 2 dòng đầu tiên và 2 dòng cuối cùng của bảng thực đơn để kiểm tra tính toàn vẹn của dữ liệu.',
+    reqs: ['Dùng df.head(2) lưu vào dau_bang và df.tail(2) lưu vào cuoi_bang.', 'Tính so_dong_dau = len(dau_bang) và tong_gia_cuoi = int(cuoi_bang["Gia"].sum()).', 'In đúng mẫu: Đầu: 2 dòng | Tổng giá 2 dòng cuối: 80000đ'],
+    sampleOut: 'Đầu: 2 dòng | Tổng giá 2 dòng cuối: 80000đ',
+    hint: 'head(2) lấy 2 dòng đầu, tail(2) lấy 2 dòng cuối.',
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Bạc xỉu', 'Trà đào', 'Matcha'], 'Gia': [20000, 25000, 30000, 35000, 45000]})
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)
+dau_bang = df. ...(2)
+cuoi_bang = df. ...(2)
+so_dong_dau = len(dau_bang)
+tong_gia_cuoi = int(cuoi_bang['Gia'].sum())
+print(f"Đầu: {so_dong_dau} dòng | Tổng giá 2 dòng cuối: {tong_gia_cuoi}đ")`,
+    solution: `dau_bang = df.head(2)\ncuoi_bang = df.tail(2)\nso_dong_dau = len(dau_bang)\ntong_gia_cuoi = int(cuoi_bang['Gia'].sum())\nprint(f"Đầu: {so_dong_dau} dòng | Tổng giá 2 dòng cuối: {tong_gia_cuoi}đ")`,
+    criteria: [
+      { field: 'so_dong_dau', label: 'Số dòng đầu (so_dong_dau)', points: 3 },
+      { field: 'tong_gia_cuoi', label: 'Tổng giá 2 dòng cuối', points: 4 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 3 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Bạc xỉu', 'Trà đào', 'Matcha'], 'Gia': [20000, 25000, 30000, 35000, 45000]})", expected: { so_dong_dau: 2, tong_gia_cuoi: 80000, __output__: 'Đầu: 2 dòng | Tổng giá 2 dòng cuối: 80000đ' } },
+      { setup: "df = pd.DataFrame({'Mon': ['A', 'B', 'C', 'D'], 'Gia': [10000, 15000, 22000, 28000]})", expected: { so_dong_dau: 2, tong_gia_cuoi: 50000, __output__: 'Đầu: 2 dòng | Tổng giá 2 dòng cuối: 50000đ' } },
+      { setup: "df = pd.DataFrame({'Mon': ['X', 'Y', 'Z'], 'Gia': [50000, 30000, 40000]})", expected: { so_dong_dau: 2, tong_gia_cuoi: 70000, __output__: 'Đầu: 2 dòng | Tổng giá 2 dòng cuối: 70000đ' } }
+    ]
+  },
+  {
+    id: 'p04', group: 'Thống kê mô tả', mode: 'Điền chỗ trống (...)',
+    title: 'Đọc bảng thống kê mô tả describe()',
+    desc: 'Sử dụng df.describe() để trích xuất nhanh giá trị trung bình (mean), trung vị (50%) và giá trị lớn nhất (max) của cột Doanh_thu.',
+    reqs: ['Gọi df.describe() lưu vào bang_thong_ke.', 'Lấy mean (làm tròn 1 chữ số), max và 50% từ bang_thong_ke.', 'In đúng mẫu: TB: 140.0 | Trung vị: 140.0 | Max: 180.0'],
+    sampleOut: 'TB: 140.0 | Trung vị: 140.0 | Max: 180.0',
+    hint: "Truy xuất các hàng trong bang_thong_ke bằng .loc['mean', 'Doanh_thu'], .loc['max', ...], .loc['50%', ...].",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({'Doanh_thu': [100.0, 120.0, 140.0, 160.0, 180.0]})
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)
+bang_thong_ke = df. ...()
+gia_trung_binh = round(float(bang_thong_ke.loc['...', 'Doanh_thu']), 1)
+gia_lon_nhat = float(bang_thong_ke.loc['...', 'Doanh_thu'])
+trung_vi = float(bang_thong_ke.loc['...', 'Doanh_thu'])
+print(f"TB: {gia_trung_binh} | Trung vị: {trung_vi} | Max: {gia_lon_nhat}")`,
+    solution: `bang_thong_ke = df.describe()\ngia_trung_binh = round(float(bang_thong_ke.loc['mean', 'Doanh_thu']), 1)\ngia_lon_nhat = float(bang_thong_ke.loc['max', 'Doanh_thu'])\ntrung_vi = float(bang_thong_ke.loc['50%', 'Doanh_thu'])\nprint(f"TB: {gia_trung_binh} | Trung vị: {trung_vi} | Max: {gia_lon_nhat}")`,
+    criteria: [
+      { field: 'gia_trung_binh', label: 'Trung bình (gia_trung_binh)', points: 3 },
+      { field: 'trung_vi', label: 'Trung vị 50% (trung_vi)', points: 3 },
+      { field: 'gia_lon_nhat', label: 'Giá trị max (gia_lon_nhat)', points: 2 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 2 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Doanh_thu': [100.0, 120.0, 140.0, 160.0, 180.0]})", expected: { gia_trung_binh: 140.0, gia_lon_nhat: 180.0, trung_vi: 140.0, __output__: 'TB: 140.0 | Trung vị: 140.0 | Max: 180.0' } },
+      { setup: "df = pd.DataFrame({'Doanh_thu': [50.0, 60.0, 70.0, 200.0]})", expected: { gia_trung_binh: 95.0, gia_lon_nhat: 200.0, trung_vi: 65.0, __output__: 'TB: 95.0 | Trung vị: 65.0 | Max: 200.0' } },
+      { setup: "df = pd.DataFrame({'Doanh_thu': [10.0, 20.0, 30.0]})", expected: { gia_trung_binh: 20.0, gia_lon_nhat: 30.0, trung_vi: 20.0, __output__: 'TB: 20.0 | Trung vị: 20.0 | Max: 30.0' } }
+    ]
+  },
+  {
+    id: 'p05', group: 'Truy xuất cột', mode: 'Điền chỗ trống (...)',
+    title: 'Phân biệt trích xuất 1 cột (Series) và bảng con (DataFrame)',
+    desc: 'Trích xuất riêng cột Gia dạng Series, bảng con 2 cột Mon & Doanh_thu dạng DataFrame, và tính tổng doanh thu.',
+    reqs: ["Lấy cot_gia = df['Gia'].", "Lấy bang_con = df[['Mon', 'Doanh_thu']].", "Tính tong_doanh_thu = int(bang_con['Doanh_thu'].sum()).", 'In đúng mẫu: Kiểu 1 cột: Series | Kiểu bảng con: DataFrame | Tổng DT: 855000đ'],
+    sampleOut: 'Kiểu 1 cột: Series | Kiểu bảng con: DataFrame | Tổng DT: 855000đ',
+    hint: "Chọn nhiều cột bắt buộc dùng 2 cặp ngoặc vuông df[['Mon', 'Doanh_thu']].",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Đào'], 'Gia': [20000, 25000, 35000], 'Doanh_thu': [200000, 375000, 280000]})
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP (ĐIỀN VÀO CHỖ TRỐNG ...)
+cot_gia = df[...]
+bang_con = df[...]
+tong_doanh_thu = int(bang_con['Doanh_thu'].sum())
+print(f"Kiểu 1 cột: {type(cot_gia).__name__} | Kiểu bảng con: {type(bang_con).__name__} | Tổng DT: {tong_doanh_thu}đ")`,
+    solution: `cot_gia = df['Gia']\nbang_con = df[['Mon', 'Doanh_thu']]\ntong_doanh_thu = int(bang_con['Doanh_thu'].sum())\nprint(f"Kiểu 1 cột: {type(cot_gia).__name__} | Kiểu bảng con: {type(bang_con).__name__} | Tổng DT: {tong_doanh_thu}đ")`,
+    criteria: [
+      { field: 'tong_doanh_thu', label: 'Tổng doanh thu (tong_doanh_thu)', points: 5 },
+      { field: '__output__', label: 'Đầu ra & kiểu đối tượng đúng mẫu', points: 5 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Đào'], 'Gia': [20000, 25000, 35000], 'Doanh_thu': [200000, 375000, 280000]})", expected: { tong_doanh_thu: 855000, __output__: 'Kiểu 1 cột: Series | Kiểu bảng con: DataFrame | Tổng DT: 855000đ' } },
+      { setup: "df = pd.DataFrame({'Mon': ['A', 'B'], 'Gia': [30000, 40000], 'Doanh_thu': [150000, 160000]})", expected: { tong_doanh_thu: 310000, __output__: 'Kiểu 1 cột: Series | Kiểu bảng con: DataFrame | Tổng DT: 310000đ' } },
+      { setup: "df = pd.DataFrame({'Mon': ['X', 'Y', 'Z'], 'Gia': [10000, 20000, 30000], 'Doanh_thu': [50000, 60000, 90000]})", expected: { tong_doanh_thu: 200000, __output__: 'Kiểu 1 cột: Series | Kiểu bảng con: DataFrame | Tổng DT: 200000đ' } }
+    ]
+  },
+  {
+    id: 'p06', group: 'Truy xuất loc & iloc', mode: 'Tự viết mã',
+    title: 'Truy xuất theo nhãn (loc) và vị trí số (iloc)',
+    desc: 'Bảng df có chỉ mục hàng dạng chuỗi (ví dụ M1, M2, M3). Hãy kết hợp df.loc và df.iloc để lấy giá trị ô và cắt lát 2 dòng đầu.',
+    reqs: ["Dùng df.loc[nhan_hang, 'Gia'] lấy giá trị số nguyên lưu vào gia_loc.", 'Dùng df.iloc[0, 0] lấy tên món ở dòng đầu lưu vào ten_iloc.', 'Dùng df.iloc[0:2, :] cắt 2 dòng đầu lưu vào lat_cat_iloc và lấy len(...) vào so_hang_cat.', 'In đúng mẫu: loc: 25000đ | iloc[0,0]: Cà phê đen | Số dòng iloc[0:2]: 2'],
+    sampleOut: 'loc: 25000đ | iloc[0,0]: Cà phê đen | Số dòng iloc[0:2]: 2',
+    hint: "df.loc[nhãn_hàng, 'tên_cột'] còn df.iloc[vị_trí_hàng, vị_trí_cột].",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({'Mon': ['Cà phê đen', 'Cà phê sữa', 'Trà đào'], 'Gia': [20000, 25000, 35000]}, index=['M1', 'M2', 'M3'])
+nhan_hang = 'M2'
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP
+`,
+    solution: `gia_loc = int(df.loc[nhan_hang, 'Gia'])\nten_iloc = str(df.iloc[0, 0])\nlat_cat_iloc = df.iloc[0:2, :]\nso_hang_cat = len(lat_cat_iloc)\nprint(f"loc: {gia_loc}đ | iloc[0,0]: {ten_iloc} | Số dòng iloc[0:2]: {so_hang_cat}")`,
+    criteria: [
+      { field: 'gia_loc', label: 'Giá lấy bằng loc (gia_loc)', points: 3 },
+      { field: 'ten_iloc', label: 'Tên lấy bằng iloc (ten_iloc)', points: 2 },
+      { field: 'so_hang_cat', label: 'Số dòng cắt iloc[0:2]', points: 2 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 3 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Mon': ['Cà phê đen', 'Cà phê sữa', 'Trà đào'], 'Gia': [20000, 25000, 35000]}, index=['M1', 'M2', 'M3'])\nnhan_hang = 'M2'", expected: { gia_loc: 25000, ten_iloc: 'Cà phê đen', so_hang_cat: 2, __output__: 'loc: 25000đ | iloc[0,0]: Cà phê đen | Số dòng iloc[0:2]: 2' } },
+      { setup: "df = pd.DataFrame({'Mon': ['Bạc xỉu', 'Matcha', 'Latte'], 'Gia': [30000, 45000, 42000]}, index=['A', 'B', 'C'])\nnhan_hang = 'C'", expected: { gia_loc: 42000, ten_iloc: 'Bạc xỉu', so_hang_cat: 2, __output__: 'loc: 42000đ | iloc[0,0]: Bạc xỉu | Số dòng iloc[0:2]: 2' } },
+      { setup: "df = pd.DataFrame({'Mon': ['Trà vải', 'Trà sen'], 'Gia': [36000, 38000]}, index=['T1', 'T2'])\nnhan_hang = 'T1'", expected: { gia_loc: 36000, ten_iloc: 'Trà vải', so_hang_cat: 2, __output__: 'loc: 36000đ | iloc[0,0]: Trà vải | Số dòng iloc[0:2]: 2' } }
+    ]
+  },
+  {
+    id: 'p07', group: 'Lọc dữ liệu 1 điều kiện', mode: 'Tự viết mã',
+    title: 'Tạo mặt nạ Boolean lọc món theo ngưỡng giá',
+    desc: 'Áp dụng quy trình lọc 2 bước: tạo mặt nạ True/False cho các món có giá >= nguong_gia, sau đó ốp lên df để thống kê.',
+    reqs: ["Tạo mat_na = df['Gia'] >= nguong_gia và lọc df_cao_cap = df[mat_na].", 'Tính so_mon_loc = len(df_cao_cap) và tong_gia_loc = int(df_cao_cap["Gia"].sum()).', 'In đúng mẫu: Số món >= 30000đ: 3 | Tổng giá: 110000đ'],
+    sampleOut: 'Số món >= 30000đ: 3 | Tổng giá: 110000đ',
+    hint: "Bước 1: mat_na = df['Gia'] >= nguong_gia; Bước 2: df_cao_cap = df[mat_na].",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Bạc xỉu', 'Trà đào', 'Matcha'], 'Gia': [20000, 25000, 30000, 35000, 45000]})
+nguong_gia = 30000
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP
+`,
+    solution: `mat_na = df['Gia'] >= nguong_gia\ndf_cao_cap = df[mat_na]\nso_mon_loc = len(df_cao_cap)\ntong_gia_loc = int(df_cao_cap['Gia'].sum())\nprint(f"Số món >= {nguong_gia}đ: {so_mon_loc} | Tổng giá: {tong_gia_loc}đ")`,
+    criteria: [
+      { field: 'so_mon_loc', label: 'Số món thỏa điều kiện (so_mon_loc)', points: 4 },
+      { field: 'tong_gia_loc', label: 'Tổng giá các món lọc (tong_gia_loc)', points: 3 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 3 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Mon': ['Đen', 'Sữa', 'Bạc xỉu', 'Trà đào', 'Matcha'], 'Gia': [20000, 25000, 30000, 35000, 45000]})\nnguong_gia = 30000", expected: { so_mon_loc: 3, tong_gia_loc: 110000, __output__: 'Số món >= 30000đ: 3 | Tổng giá: 110000đ' } },
+      { setup: "df = pd.DataFrame({'Mon': ['A', 'B', 'C'], 'Gia': [15000, 25000, 40000]})\nnguong_gia = 25000", expected: { so_mon_loc: 2, tong_gia_loc: 65000, __output__: 'Số món >= 25000đ: 2 | Tổng giá: 65000đ' } },
+      { setup: "df = pd.DataFrame({'Mon': ['X', 'Y'], 'Gia': [18000, 22000]})\nnguong_gia = 30000", expected: { so_mon_loc: 0, tong_gia_loc: 0, __output__: 'Số món >= 30000đ: 0 | Tổng giá: 0đ' } }
+    ]
+  },
+  {
+    id: 'p08', group: 'Lọc đa điều kiện', mode: 'Tự viết mã',
+    title: 'Lọc kết hợp nhiều điều kiện bằng toán tử &',
+    desc: 'Tìm các đơn hàng thuộc danh mục muc_chon VÀ có số ly >= min_ly để thưởng cho ca bán hàng.',
+    reqs: ["Tạo điều kiện kết hợp & (bọc từng điều kiện trong dấu ngoặc đơn ()).", "Lọc ket_qua = df[dieu_kien], tính so_don_dat và tong_ly_dat.", 'In đúng mẫu: Đơn thỏa điều kiện: 1 | Tổng số ly: 5'],
+    sampleOut: 'Đơn thỏa điều kiện: 1 | Tổng số ly: 5',
+    hint: "Viết: (df['Danh_muc'] == muc_chon) & (df['So_ly'] >= min_ly).",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({'Danh_muc': ['Trà', 'Cà phê', 'Trà', 'Cà phê'], 'So_ly': [5, 8, 2, 3]})
+muc_chon = 'Trà'
+min_ly = 4
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP
+`,
+    solution: `dieu_kien = (df['Danh_muc'] == muc_chon) & (df['So_ly'] >= min_ly)\nket_qua = df[dieu_kien]\nso_don_dat = len(ket_qua)\ntong_ly_dat = int(ket_qua['So_ly'].sum())\nprint(f"Đơn thỏa điều kiện: {so_don_dat} | Tổng số ly: {tong_ly_dat}")`,
+    criteria: [
+      { field: 'so_don_dat', label: 'Số đơn đạt điều kiện (so_don_dat)', points: 4 },
+      { field: 'tong_ly_dat', label: 'Tổng số ly đạt (tong_ly_dat)', points: 3 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 3 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Danh_muc': ['Trà', 'Cà phê', 'Trà', 'Cà phê'], 'So_ly': [5, 8, 2, 3]})\nmuc_chon = 'Trà'\nmin_ly = 4", expected: { so_don_dat: 1, tong_ly_dat: 5, __output__: 'Đơn thỏa điều kiện: 1 | Tổng số ly: 5' } },
+      { setup: "df = pd.DataFrame({'Danh_muc': ['Cà phê', 'Cà phê', 'Trà', 'Cà phê'], 'So_ly': [10, 2, 7, 6]})\nmuc_chon = 'Cà phê'\nmin_ly = 5", expected: { so_don_dat: 2, tong_ly_dat: 16, __output__: 'Đơn thỏa điều kiện: 2 | Tổng số ly: 16' } },
+      { setup: "df = pd.DataFrame({'Danh_muc': ['Trà', 'Trà'], 'So_ly': [3, 6]})\nmuc_chon = 'Trà'\nmin_ly = 3", expected: { so_don_dat: 2, tong_ly_dat: 9, __output__: 'Đơn thỏa điều kiện: 2 | Tổng số ly: 9' } }
+    ]
+  },
+  {
+    id: 'p09', group: 'Lọc đa điều kiện', mode: 'Tự viết mã',
+    title: 'Lọc phức hợp dùng | (HOẶC), ~ (PHỦ ĐỊNH) & .loc',
+    desc: "NeuTech Coffee cần lọc danh sách đơn hợp lệ: KHÔNG phải trạng thái 'Hủy', đồng thời ở 'Nội thành' HOẶC có Thanh_toan >= 100000.",
+    reqs: ["Dùng | cho điều kiện Khu_vuc == 'Nội thành' hoặc Thanh_toan >= 100000.", "Kết hợp ~(df['Trang_thai'] == 'Hủy') & (...) và trích 2 cột ['Ma_don', 'Thanh_toan'] bằng .loc.", 'Tính so_don_hop_le, tong_tien_hop_le và in đúng mẫu: Hợp lệ: 2 đơn | Tổng tiền: 180000đ'],
+    sampleOut: 'Hợp lệ: 2 đơn | Tổng tiền: 180000đ',
+    hint: "Dùng df.loc[~(df['Trang_thai'] == 'Hủy') & ((df['Khu_vuc'] == 'Nội thành') | (df['Thanh_toan'] >= 100000)), ['Ma_don', 'Thanh_toan']].",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({
+    'Ma_don': ['D1', 'D2', 'D3', 'D4'],
+    'Khu_vuc': ['Nội thành', 'Ngoại thành', 'Ngoại thành', 'Nội thành'],
+    'Thanh_toan': [60000, 120000, 50000, 80000],
+    'Trang_thai': ['Hoàn tất', 'Hoàn tất', 'Hoàn tất', 'Hủy']
+})
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP
+`,
+    solution: `dieu_kien = (df['Khu_vuc'] == 'Nội thành') | (df['Thanh_toan'] >= 100000)\ndon_uu_tien = df.loc[~(df['Trang_thai'] == 'Hủy') & dieu_kien, ['Ma_don', 'Thanh_toan']]\nso_don_hop_le = len(don_uu_tien)\ntong_tien_hop_le = int(don_uu_tien['Thanh_toan'].sum())\nprint(f"Hợp lệ: {so_don_hop_le} đơn | Tổng tiền: {tong_tien_hop_le}đ")`,
+    criteria: [
+      { field: 'so_don_hop_le', label: 'Số đơn hợp lệ (so_don_hop_le)', points: 4 },
+      { field: 'tong_tien_hop_le', label: 'Tổng tiền hợp lệ (tong_tien_hop_le)', points: 3 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 3 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Ma_don': ['D1', 'D2', 'D3', 'D4'], 'Khu_vuc': ['Nội thành', 'Ngoại thành', 'Ngoại thành', 'Nội thành'], 'Thanh_toan': [60000, 120000, 50000, 80000], 'Trang_thai': ['Hoàn tất', 'Hoàn tất', 'Hoàn tất', 'Hủy']})", expected: { so_don_hop_le: 2, tong_tien_hop_le: 180000, __output__: 'Hợp lệ: 2 đơn | Tổng tiền: 180000đ' } },
+      { setup: "df = pd.DataFrame({'Ma_don': ['A1', 'A2', 'A3'], 'Khu_vuc': ['Ngoại thành', 'Nội thành', 'Ngoại thành'], 'Thanh_toan': [95000, 45000, 150000], 'Trang_thai': ['Hoàn tất', 'Hoàn tất', 'Hủy']})", expected: { so_don_hop_le: 1, tong_tien_hop_le: 45000, __output__: 'Hợp lệ: 1 đơn | Tổng tiền: 45000đ' } },
+      { setup: "df = pd.DataFrame({'Ma_don': ['B1', 'B2'], 'Khu_vuc': ['Nội thành', 'Ngoại thành'], 'Thanh_toan': [30000, 110000], 'Trang_thai': ['Hoàn tất', 'Hoàn tất']})", expected: { so_don_hop_le: 2, tong_tien_hop_le: 140000, __output__: 'Hợp lệ: 2 đơn | Tổng tiền: 140000đ' } }
+    ]
+  },
+  {
+    id: 'p10', group: 'Tư duy phân tích tổng hợp', mode: 'Tự viết mã',
+    title: 'Làm sạch ngoại lai tuổi & thống kê chi tiêu VIP',
+    desc: 'Bảng khách hàng bị lẫn giá trị tuổi ngoại lai (<= 0 hoặc > 100). Hãy lọc giữ lại các dòng tuổi hợp lệ (0 < Tuoi <= 100), tính tuổi trung bình và tổng chi tiêu của nhóm khách VIP.',
+    reqs: ["Lọc df_sach với điều kiện (df['Tuoi'] > 0) & (df['Tuoi'] <= 100).", 'Tính tuoi_tb = round(float(df_sach["Tuoi"].mean()), 1) và so_dong_sach = len(df_sach).', "Tính tong_chi_tieu_vip = int(df_sach.loc[df_sach['La_VIP'] == True, 'Chi_tieu'].sum()).", 'In đúng mẫu: Hợp lệ: 3 KH | Tuổi TB: 26.0 | Chi tiêu VIP: 370000đ'],
+    sampleOut: 'Hợp lệ: 3 KH | Tuổi TB: 26.0 | Chi tiêu VIP: 370000đ',
+    hint: "Lọc tuổi hợp lệ trước bằng (df['Tuoi'] > 0) & (df['Tuoi'] <= 100), rồi tiếp tục dùng .loc trên df_sach.",
+    starter: `# DỮ LIỆU ĐẦU VÀO MẪU (ĐÃ CHO)
+import pandas as pd
+df = pd.DataFrame({
+    'Khach': ['An', 'Bình', 'Chi', 'Dũng', 'Em'],
+    'Tuoi': [22, 200, 30, -5, 26],
+    'Chi_tieu': [150000, 500000, 220000, 90000, 100000],
+    'La_VIP': [True, True, True, False, False]
+})
+# === KẾT THÚC DỮ LIỆU MẪU ===
+
+# PHẦN SINH VIÊN VIẾT TIẾP
+`,
+    solution: `df_sach = df[(df['Tuoi'] > 0) & (df['Tuoi'] <= 100)]\ntuoi_tb = round(float(df_sach['Tuoi'].mean()), 1)\nso_dong_sach = len(df_sach)\ntong_chi_tieu_vip = int(df_sach.loc[df_sach['La_VIP'] == True, 'Chi_tieu'].sum())\nprint(f"Hợp lệ: {so_dong_sach} KH | Tuổi TB: {tuoi_tb} | Chi tiêu VIP: {tong_chi_tieu_vip}đ")`,
+    criteria: [
+      { field: 'so_dong_sach', label: 'Số KH hợp lệ (so_dong_sach)', points: 2 },
+      { field: 'tuoi_tb', label: 'Tuổi trung bình (tuoi_tb)', points: 3 },
+      { field: 'tong_chi_tieu_vip', label: 'Tổng chi tiêu VIP (tong_chi_tieu_vip)', points: 3 },
+      { field: '__output__', label: 'Đầu ra đúng mẫu', points: 2 }
+    ],
+    testcases: [
+      { setup: "df = pd.DataFrame({'Khach': ['An', 'Bình', 'Chi', 'Dũng', 'Em'], 'Tuoi': [22, 200, 30, -5, 26], 'Chi_tieu': [150000, 500000, 220000, 90000, 100000], 'La_VIP': [True, True, True, False, False]})", expected: { so_dong_sach: 3, tuoi_tb: 26.0, tong_chi_tieu_vip: 370000, __output__: 'Hợp lệ: 3 KH | Tuổi TB: 26.0 | Chi tiêu VIP: 370000đ' } },
+      { setup: "df = pd.DataFrame({'Khach': ['A', 'B', 'C'], 'Tuoi': [20, 40, 150], 'Chi_tieu': [100000, 300000, 200000], 'La_VIP': [False, True, True]})", expected: { so_dong_sach: 2, tuoi_tb: 30.0, tong_chi_tieu_vip: 300000, __output__: 'Hợp lệ: 2 KH | Tuổi TB: 30.0 | Chi tiêu VIP: 300000đ' } },
+      { setup: "df = pd.DataFrame({'Khach': ['X', 'Y', 'Z'], 'Tuoi': [18, 25, 32], 'Chi_tieu': [80000, 120000, 200000], 'La_VIP': [True, False, True]})", expected: { so_dong_sach: 3, tuoi_tb: 25.0, tong_chi_tieu_vip: 280000, __output__: 'Hợp lệ: 3 KH | Tuổi TB: 25.0 | Chi tiêu VIP: 280000đ' } }
+    ]
+  }
+];
+
+const $ = id => document.getElementById(id);
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+$('sideLinks').innerHTML = `<a href="#hoso">Hồ sơ sinh viên</a><a href="#tongket">Bảng điểm</a>` + TASKS.map((t, i) => `<a href="#${t.id}">${String(i + 1).padStart(2, '0')}. ${escapeHtml(t.title)}</a>`).join('');
+
+$('tasksContainer').innerHTML = TASKS.map((t, i) => `
+<article class="card practice-card" id="${t.id}" data-task="${i}">
+  <div class="tags"><span class="tag">BÀI ${String(i + 1).padStart(2, '0')}</span><span class="tag level">${escapeHtml(t.group)}</span><span class="mutedtext">${escapeHtml(t.mode)}</span><span class="taskscore" data-points>10 điểm</span></div>
+  <h2>${escapeHtml(t.title)}</h2><p>${escapeHtml(t.desc)}</p>
+  <div class="case-grid">
+    <div class="case-panel"><h4>Yêu cầu thực hiện</h4><ol>${t.reqs.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ol></div>
+    <div class="case-panel"><h4>Đầu ra mẫu cần đạt</h4><pre>${escapeHtml(t.sampleOut)}</pre></div>
+  </div>
+  <div class="work-card">
+    <div class="codehead"><span>PYTHON + PANDAS · Dữ liệu mẫu + bài làm</span><span class="pill">${escapeHtml(t.mode)}</span></div>
+    <textarea class="work-editor" data-editor aria-label="Viết mã Pandas cho bài ${i + 1}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">${escapeHtml(t.starter)}</textarea>
+    <div class="outhead"><b>Đầu ra</b><span data-status>Chưa chạy</span></div>
+    <pre class="out outputbox" data-output><span class="emptyout">Nhấn “Chạy thử” để xem kết quả từ mã của bạn.</span></pre>
+  </div>
+  <p class="mutedtext">Giữ nguyên dòng <code># === KẾT THÚC DỮ LIỆU MẪU ===</code> để hệ thống tách phần dữ liệu và chấm tự động trên 3 bộ kiểm thử.</p>
+  <div class="actions2"><button type="button" class="action good" data-run>▶ Chạy thử</button><button type="button" class="action good" data-grade>✓ Chấm bài</button><button type="button" class="action" data-hint>Gợi ý</button><button type="button" class="action" data-reset>↺ Khôi phục dữ liệu mẫu</button><button type="button" class="action" data-copy>⧉ Sao chép mã</button></div>
+  <div class="work-status initial-result" data-feedback role="status" aria-live="polite"></div>
+  <div class="grade-detail initial-result" data-details></div>
+  <details class="solution"><summary>Xem lời giải mẫu và giải thích</summary><p><b>Hướng giải:</b> ${escapeHtml(t.hint)}</p><pre><code>${escapeHtml(t.solution)}</code></pre></details>
+</article>`).join('');
+
+const cards = [...document.querySelectorAll('[data-task]')];
+const profileKey = 'neu_bai4_practice_profile_v1';
+const baseKey = 'neu_bai4_practice_v1_';
+const END_MARKER = '# === KẾT THÚC DỮ LIỆU MẪU ===';
+let profile = { fullName: '', studentId: '', classCode: '' };
+let state = {};
+let worker = null; let pending = new Map(); let seq = 0; let busy = false;
+const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const workerCode = String.raw`
+let runtimePromise=null;
+async function runtime(){
+ if(!runtimePromise) runtimePromise=(async()=>{
+  importScripts('${cdn}pyodide.js');
+  const py = await loadPyodide({indexURL:'${cdn}'});
+  await py.loadPackage('pandas');
+  return py;
+ })();
+ try{return await runtimePromise}catch(err){runtimePromise=null;throw err}
+}
+function escapedPythonString(v){return JSON.stringify(v)}
+async function run(source,setup,names,verify){
+ const py=await runtime();
+ const program=[
+ 'import io,contextlib,json,math',
+ 'import pandas as pd',
+ 'pd.set_option("display.max_columns", None)',
+ 'pd.set_option("display.width", 1000)',
+ '_scope={"__name__":"__main__","pd":pd}',
+ '_buf=io.StringIO()',
+ 'def _safe(v):',
+ '    if v is None: return None',
+ '    if isinstance(v,(bool,int,str)): return v',
+ '    if isinstance(v,float): return None if (math.isnan(v) or math.isinf(v)) else v',
+ '    if hasattr(v,"item") and not isinstance(v,(bytes,bytearray)): return _safe(v.item())',
+ '    if isinstance(v,pd.Series): return [_safe(x) for x in v.tolist()]',
+ '    if isinstance(v,pd.Index): return [_safe(x) for x in v.tolist()]',
+ '    if isinstance(v,pd.DataFrame): return v.where(pd.notna(v), None).to_dict(orient="records")',
+ '    if isinstance(v,(list,tuple)): return [_safe(x) for x in v]',
+ '    if isinstance(v,(set,frozenset)): return sorted((_safe(x) for x in v),key=str)',
+ '    if isinstance(v,dict): return {str(k):_safe(x) for k,x in v.items()}',
+ '    return repr(v)',
+ 'try:',
+ '    exec(compile('+escapedPythonString(setup)+',"<du_lieu>","exec"),_scope)',
+ '    with contextlib.redirect_stdout(_buf):',
+ '        exec(compile('+escapedPythonString(source)+',"<bai_lam>","exec"),_scope)',
+ '    if '+escapedPythonString(verify||'')+':',
+ '        exec(compile('+escapedPythonString(verify||'')+',"<kiem_thu>","exec"),_scope)',
+ '    _result={"ok":True,"output":_buf.getvalue(),"values":{k:_safe(_scope[k]) if k in _scope else None for k in '+JSON.stringify(names)+'}}',
+ 'except Exception as exc:',
+ '    _result={"ok":False,"output":_buf.getvalue(),"error":type(exc).__name__+": "+str(exc)}',
+ 'json.dumps(_result,ensure_ascii=False,allow_nan=False)'
+ ].join('\n');
+ return JSON.parse(await py.runPythonAsync(program));
+}
+onmessage=async e=>{
+ const {id,code,setup,names,verify}=e.data;
+ try{postMessage({id,result:await run(code,setup,names,verify)})}
+ catch(err){postMessage({id,error:String(err?.message||err)})}
+};
+`;
+
+const storage = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function key() { return baseKey + (profile.studentId.trim() || 'guest').replace(/[^0-9a-zA-Z_-]/g, '_'); }
+function restore() { try { return JSON.parse(storage.get(key()) || '{}') || {}; } catch { return {}; } }
+function save() { storage.set(key(), JSON.stringify(state)); }
+function resetWorker() { if (worker) { worker.terminate(); worker = null; } for (const [, item] of pending) { clearTimeout(item.timeout); item.reject(new Error('Bộ chạy đã được khởi tạo lại.')); } pending.clear(); }
+function getWorker() {
+  if (!worker) {
+    const blob = new Blob([workerCode], { type: 'text/javascript' }), url = URL.createObjectURL(blob);
+    worker = new Worker(url); URL.revokeObjectURL(url);
+    worker.onmessage = e => { const { id, result, error } = e.data; const item = pending.get(id); if (!item) return; clearTimeout(item.timeout); pending.delete(id); error ? item.reject(new Error(error)) : item.resolve(result); };
+    worker.onerror = () => resetWorker();
+  }
+  return worker;
+}
+function callPython(code, setup, names, verify = '') {
+  return new Promise((resolve, reject) => {
+    const id = ++seq, w = getWorker();
+    const timeout = setTimeout(() => { resetWorker(); reject(new Error('Chương trình chạy quá lâu hoặc chưa kết nối được Pyodide CDN.')); }, 85000);
+    pending.set(id, { resolve, reject, timeout });
+    w.postMessage({ id, code, setup, names, verify });
+  });
+}
+const normalOutput = s => String(s ?? '').replace(/\r\n/g, '\n').trimEnd();
+function equal(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function current(i) { return state[TASKS[i].id] || { code: TASKS[i].starter, grade: null }; }
+function solutionPart(fullCode) {
+  const lines = String(fullCode).replace(/\r\n/g, '\n').split('\n');
+  const index = lines.findIndex(line => line.trim() === END_MARKER);
+  if (index < 0) throw new Error('Không tìm thấy dòng kết thúc dữ liệu mẫu.');
+  return lines.slice(index + 1).join('\n');
+}
+function message(card, contents, warning) { const el = card.querySelector('[data-feedback]'); el.classList.remove('initial-result'); el.classList.toggle('warn', !!warning); el.textContent = contents; }
+function showGradeDetails(card, grade) {
+  const lines = grade.items.map(item => `<tr><td>${escapeHtml(item.label)}</td><td class="${item.ok ? 'pass' : 'fail'}">${item.ok ? 'Đạt' : 'Chưa đạt'}</td><td>${item.points}/${item.max}</td><td>${escapeHtml(item.note || '')}</td></tr>`);
+  const d = card.querySelector('[data-details]'); d.classList.remove('initial-result');
+  d.innerHTML = '<b>Chi tiết chấm trên 3 bộ dữ liệu</b><table><thead><tr><th>Tiêu chí</th><th>Kết quả</th><th>Điểm</th><th>Nhận xét</th></tr></thead><tbody>' + lines.join('') + '</tbody></table>';
+}
+function renderTotals() {
+  let score = 0, done = 0, perfect = 0;
+  TASKS.forEach(t => { const entry = state[t.id] || {}; if (entry.grade && entry.grade.signature === entry.code) { score += entry.grade.points; done++; if (entry.grade.points === 10) perfect++; } });
+  $('scoreNow').textContent = score + '/100'; $('doneNow').textContent = done + '/10'; $('perfectNow').textContent = perfect + '/10';
+  $('sideScore').textContent = score + ' / 100'; $('sideDone').textContent = done + '/10 bài đã chấm';
+  $('sideBar').style.width = (done * 10) + '%'; $('globalBar').style.width = (done * 10) + '%';
+  $('progressMsg').textContent = done === 10 ? 'Đã chấm đủ 10 bài. Tổng điểm: ' + score + '/100.' : 'Đã chấm ' + done + '/10 bài; còn ' + (10 - done) + ' bài chưa chấm.';
+  cards.forEach((card, i) => { const entry = current(i); card.querySelector('[data-points]').textContent = entry.grade && entry.grade.signature === entry.code ? entry.grade.points + '/10 điểm' : '10 điểm'; });
+}
+function loadProfile() {
+  try { profile = JSON.parse(storage.get(profileKey) || '{}') || {}; } catch { profile = {}; }
+  profile = { fullName: profile.fullName || '', studentId: profile.studentId || '', classCode: profile.classCode || '' };
+  $('studentName').value = profile.fullName; $('studentId').value = profile.studentId; $('classCode').value = profile.classCode;
+}
+function saveProfile() {
+  profile = { fullName: $('studentName').value.trim(), studentId: $('studentId').value.trim(), classCode: $('classCode').value.trim() };
+  storage.set(profileKey, JSON.stringify(profile)); state = restore(); populate();
+  $('profileMsg').textContent = 'Đã lưu và mở bài làm của ' + (profile.studentId || 'khách') + '.';
+}
+function populate() {
+  cards.forEach((card, i) => {
+    const entry = current(i);
+    card.querySelector('[data-editor]').value = typeof entry.code === 'string' ? entry.code : TASKS[i].starter;
+    card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.';
+    card.querySelector('[data-status]').textContent = 'Chưa chạy';
+    card.querySelector('[data-feedback]').classList.add('initial-result');
+    card.querySelector('[data-details]').classList.add('initial-result');
+    if (entry.grade && entry.grade.signature === entry.code) { message(card, 'Lần chấm gần nhất: ' + entry.grade.points + '/10 điểm.'); showGradeDetails(card, entry.grade); }
+  });
+  renderTotals();
+}
+async function withBusy(cb) {
+  if (busy) return; busy = true;
+  document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = true);
+  try { await cb(); } finally { busy = false; document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = false); }
+}
+async function runOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chạy'; o.textContent = 'Đang chuẩn bị Pyodide + Pandas…';
+  try {
+    const res = await callPython(code, '', t.criteria.filter(c => c.field !== '__output__').map(c => c.field));
+    o.textContent = res.output || '(Không có lệnh in kết quả)';
+    if (!res.ok) { o.textContent += (res.output ? '\n' : '') + res.error; card.querySelector('[data-status]').textContent = 'Lỗi trong chương trình'; message(card, 'Cần sửa lỗi rồi chạy lại: ' + res.error, true); }
+    else { card.querySelector('[data-status]').textContent = 'Đã chạy'; message(card, 'Chương trình đã chạy. Dùng “Chấm bài” để kiểm tra trên 3 bộ dữ liệu.', false); }
+  } catch (err) { o.textContent = String(err.message || err); card.querySelector('[data-status]').textContent = 'Không chạy được'; message(card, 'Không thực thi được mã lúc này (cần Internet cho Pyodide CDN).', true); }
+}
+async function gradeOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chấm'; message(card, 'Đang kiểm tra chương trình trên 3 bộ dữ liệu...', false);
+  const names = t.criteria.filter(c => c.field !== '__output__').map(c => c.field);
+  const out = [];
+  try {
+    const solution = solutionPart(code);
+    for (const test of t.testcases) out.push(await callPython(solution, test.setup, names, test.verify || ''));
+  } catch (err) { message(card, 'Chưa thể chấm bài: ' + String(err.message || err), true); card.querySelector('[data-status]').textContent = 'Chưa chấm'; return false; }
+  o.textContent = out[0].output || '(Không có lệnh in kết quả)';
+  if (!out[0].ok) o.textContent += (out[0].output ? '\n' : '') + out[0].error;
+  const items = t.criteria.map(c => {
+    let passed = 0;
+    for (let j = 0; j < t.testcases.length; j++) {
+      const result = out[j], expected = t.testcases[j].expected[c.field];
+      if (!result.ok) continue;
+      const got = c.field === '__output__' ? normalOutput(result.output) : (result.values || {})[c.field];
+      if (c.field === '__output__' ? normalOutput(got) === normalOutput(expected) : equal(got, expected)) passed++;
+    }
+    return { label: c.label, ok: passed === t.testcases.length, points: passed === t.testcases.length ? c.points : 0, max: c.points, note: passed + '/3 bộ dữ liệu đạt' };
+  });
+  const points = items.reduce((a, x) => a + x.points, 0);
+  const grade = { points, items, signature: code, gradedAt: new Date().toISOString() };
+  state[t.id] = { code, grade }; save(); showGradeDetails(card, grade);
+  message(card, 'Kết quả: ' + points + '/10 điểm · ' + items.filter(x => x.ok).length + '/' + items.length + ' tiêu chí đạt.', points < 10);
+  card.querySelector('[data-status]').textContent = 'Đã chấm'; renderTotals(); return true;
+}
+
+function bind() {
+  $('saveProfile').addEventListener('click', saveProfile);
+  $('switchStudent').addEventListener('click', () => { $('studentName').value = ''; $('studentId').value = ''; $('classCode').value = ''; saveProfile(); });
+  cards.forEach((card, i) => {
+    const editor = card.querySelector('[data-editor]');
+    editor.addEventListener('input', () => { state[TASKS[i].id] = { code: editor.value, grade: null }; save(); card.querySelector('[data-feedback]').classList.add('initial-result'); card.querySelector('[data-details]').classList.add('initial-result'); card.querySelector('[data-status]').textContent = 'Mã đã sửa'; renderTotals(); });
+    editor.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); editor.dispatchEvent(new Event('input')); } });
+    card.querySelector('[data-run]').addEventListener('click', () => withBusy(() => runOne(i)));
+    card.querySelector('[data-grade]').addEventListener('click', () => withBusy(() => gradeOne(i)));
+    card.querySelector('[data-hint]').addEventListener('click', () => message(card, 'Gợi ý: ' + TASKS[i].hint, false));
+    card.querySelector('[data-reset]').addEventListener('click', () => { if (!confirm('Khôi phục phần dữ liệu mẫu và xóa mã đã viết?')) return; editor.value = TASKS[i].starter; editor.dispatchEvent(new Event('input')); card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.'; });
+    card.querySelector('[data-copy]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(editor.value); message(card, 'Đã sao chép mã.'); } catch { editor.focus(); editor.select(); message(card, 'Đã chọn mã để bạn sao chép.'); } });
+  });
+  const gradeAll = () => withBusy(async () => { for (let i = 0; i < TASKS.length; i++) { const did = await gradeOne(i); if (!did) break; } $('tongket').scrollIntoView({ behavior: 'smooth' }); });
+  $('gradeAllTop').addEventListener('click', gradeAll); $('gradeAllBottom').addEventListener('click', gradeAll);
+  $('clearGrades').addEventListener('click', () => { if (!confirm('Xóa điểm đã chấm của sinh viên này?')) return; Object.keys(state).forEach(k => { if (state[k]) state[k].grade = null; }); save(); populate(); });
+  $('exportTop').addEventListener('click', exportTxt); $('exportBottom').addEventListener('click', exportTxt);
+  $('imageTop').addEventListener('click', exportPNG); $('imageBottom').addEventListener('click', exportPNG);
+}
+
+function makeReport() {
+  const lines = ['BÀI 4 - BÀI TẬP TỰ LÀM PANDAS', 'Họ và tên: ' + profile.fullName, 'Mã sinh viên: ' + profile.studentId, 'Mã lớp: ' + profile.classCode, 'Ngày xuất: ' + new Date().toLocaleString('vi-VN'), ''];
+  let total = 0;
+  TASKS.forEach((t, i) => { const e = current(i), valid = e.grade && e.grade.signature === e.code, p = valid ? e.grade.points : 0; total += p; lines.push('BÀI ' + String(i + 1).padStart(2, '0') + ': ' + t.title + ' | ' + (valid ? p + '/10' : 'Chưa chấm')); lines.push(e.code || t.starter); lines.push(''); });
+  lines.splice(6, 0, 'TỔNG ĐIỂM: ' + total + '/100'); return lines.join('\n');
+}
+function downloadBlob(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); }
+function exportTxt() { downloadBlob(new Blob(['\ufeff' + makeReport()], { type: 'text/plain;charset=utf-8' }), 'bai4_bai_tap_tu_lam_' + (profile.studentId || 'guest') + '.txt'); }
+function exportPNG() {
+  const rows = TASKS.map((t, i) => {
+    const e = current(i), isGraded = !!(e.grade && e.grade.signature === e.code);
+    return { title: t.title, isGraded, pts: isGraded ? e.grade.points : 0, max: 10 };
+  });
+  const doneCount = rows.filter(r => r.isGraded).length;
+  if (!doneCount) { alert('Hãy chấm ít nhất một bài trước khi xuất phiếu điểm ảnh.'); return; }
+  const got = rows.reduce((s, r) => s + r.pts, 0);
+  const perfectCount = rows.filter(r => r.isGraded && r.pts === r.max).length;
+  const heading = 'PHIẾU ĐIỂM TỔNG KẾT · BÀI TẬP BÀI 4';
+  const stats = [
+    ['Tổng điểm', got + '/100'],
+    ['Đã chấm', doneCount + '/' + TASKS.length + ' bài'],
+    ['Đạt tối đa', perfectCount + '/' + TASKS.length + ' bài'],
+    ['Trạng thái', doneCount === TASKS.length ? 'Hoàn thành' : 'Đang làm']
+  ];
+  const tableY = 514, rowStep = 46, tableH = 128 + TASKS.length * rowStep;
+  const H = tableY + tableH + 58;
+  const W = 1600, left = 70, inner = W - 140;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f1f6fb'; ctx.fillRect(0, 0, W, H);
+  function block(x, y, w, h, fill, r = 20) { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+  function line(text, x, y, size = 22, color = '#163c56', weight = '400', maxWidth) {
+    ctx.font = `${weight} ${size}px Arial, sans-serif`; ctx.fillStyle = color;
+    let shown = String(text);
+    if (maxWidth) { while (ctx.measureText(shown).width > maxWidth && shown.length > 3) shown = shown.slice(0, -2); if (shown !== String(text)) shown = shown.replace(/\s+$/, '') + '…'; }
+    ctx.fillText(shown, x, y);
+  }
+  block(left, 38, inner, 164, '#123754', 24);
+  line(heading, left + 34, 100, 41, '#ffffff', '700', inner - 68);
+  line('Bài 4 · Giới thiệu thư viện Pandas (Series, DataFrame, EDA, loc/iloc & Lọc dữ liệu)', left + 34, 144, 23, '#d9f1ff');
+  line('Thời điểm xuất: ' + new Date().toLocaleString('vi-VN'), left + 34, 179, 20, '#e2eef7');
+  block(left, 220, inner, 138, '#ffffff');
+  line('THÔNG TIN SINH VIÊN', left + 30, 260, 22, '#16516d', '700');
+  const fields = [['Họ và tên', (profile.fullName || '').trim()], ['Mã sinh viên', (profile.studentId || '').trim()], ['Mã lớp', (profile.classCode || '').trim()]];
+  fields.forEach(([key, value], i) => {
+    const x = left + 30 + i * 480;
+    line(key, x, 297, 17, '#597489', '700');
+    line(value || '(chưa nhập)', x, 327, 24, '#163c56', '700', 445);
+  });
+  const cardY = 378, cardGap = 18, cardW = (inner - cardGap * 3) / 4;
+  const tileColors = ['#e3f3ff', '#e7f7f1', '#fff1da', '#f0ecff'];
+  stats.forEach(([label, value], i) => {
+    const x = left + i * (cardW + cardGap);
+    block(x, cardY, cardW, 112, tileColors[i], 17);
+    line(label, x + 22, 422, 19, '#526b7f', '700', cardW - 40);
+    line(value, x + 22, 467, 32, '#123e59', '700', cardW - 40);
+  });
+
+  block(left, tableY, inner, tableH, '#ffffff');
+  line('ĐIỂM CHI TIẾT THEO BÀI TẬP', left + 30, tableY + 43, 25, '#154969', '700');
+  const headings = [['Bài tập', left + 30], ['Đã đạt', left + 990], ['Tối đa', left + 1120], ['Trạng thái', left + 1240]];
+  headings.forEach(([t, x]) => line(t, x, tableY + 85, 18, '#61778b', '700'));
+  rows.forEach((r, i) => {
+    const y = tableY + 118 + i * rowStep;
+    block(left + 20, y - 22, inner - 40, 35, i % 2 === 0 ? '#f0f6fa' : '#f8fbfd', 9);
+    line(String(i + 1).padStart(2, '0') + '. ' + r.title, left + 32, y + 2, 18, '#214963', '600', 910);
+    line(r.isGraded ? String(r.pts) : '—', left + 1000, y + 2, 20, r.isGraded ? '#14795d' : '#687e90', '700');
+    line(String(r.max), left + 1130, y + 2, 20, '#164e6a', '700');
+    line(r.isGraded ? 'Đã chấm' : 'Chưa chấm', left + 1240, y + 2, 18, r.isGraded ? '#14795d' : '#986a21', '700', 170);
+  });
+  line('Phiếu điểm tự động từ bài tập thực hành HTML · Chấm tự động theo tiêu chí; bài chưa chấm hiển thị dấu —.', left, H - 25, 18, '#4f6a80');
+  const cleanId = (profile.studentId || '').trim().replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40);
+  const suffix = cleanId ? '_' + cleanId : '';
+  c.toBlob(blob => { if (blob) downloadBlob(blob, 'phieu_diem_bai_tap_bai_4' + suffix + '.png'); }, 'image/png');
+}
+
+loadProfile(); state = restore(); populate(); bind();
+})();
+</script>
+</body>
+</html>
