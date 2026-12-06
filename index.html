@@ -453,7 +453,17 @@
     .category-badge[data-cat="python"] { background: #e0f2fe; color: #0369a1; }
     .category-badge[data-cat="data"] { background: #fef3c7; color: #b45309; }
     .category-badge[data-cat="viz"] { background: #f3e8ff; color: #7e22ce; }
+    .category-badge[data-cat="ml"] { background: #e0e7ff; color: #4338ca; }
     .category-badge[data-cat="review"] { background: #fee2e2; color: #b91c1c; }
+    .exam-pill-badge {
+      font-size: 10px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 8px;
+      border-radius: 12px;
+      border: 1px solid #fde68a;
+    }
 
     .week-title {
       font-size: 17px;
@@ -688,8 +698,8 @@
         </nav>
 
         <div class="nav-actions">
-          <a href="lectures/lecture-2/bai-2-bai-giang-tuong-tac.html" class="btn btn-primary">
-            Học Bài 2 ↗
+          <a href="lectures/lecture-4/bai-4-bai-giang-tuong-tac.html" class="btn btn-primary">
+            Học Bài 4 ↗
           </a>
           <button class="mobile-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
         </div>
@@ -770,11 +780,12 @@
       <div class="roadmap-toolbar">
         <div class="pill-group" id="filterPills">
           <button class="pill active" data-filter="all">Tất cả (10)</button>
-          <button class="pill ready-pill" data-filter="ready">★ Đã có học liệu (3)</button>
-          <button class="pill" data-filter="python">Lập trình Python (4)</button>
-          <button class="pill" data-filter="data">Xử lý dữ liệu (4)</button>
+          <button class="pill ready-pill" data-filter="ready">★ Đã có học liệu (4)</button>
+          <button class="pill" data-filter="python">Nhập môn & Python (3)</button>
+          <button class="pill" data-filter="data">Pandas & Xử lý dữ liệu (4)</button>
           <button class="pill" data-filter="viz">Trực quan hóa (1)</button>
-          <button class="pill" data-filter="review">Ôn tập & Thi (1)</button>
+          <button class="pill" data-filter="ml">Học máy (1)</button>
+          <button class="pill" data-filter="review">Ôn tập & Luyện tập (1)</button>
         </div>
 
         <div class="search-box">
@@ -821,20 +832,20 @@
     (() => {
       'use strict';
 
-      // 10 Weeks Curriculum Data
+      // 10 Weeks Curriculum Data (đồng bộ theo lộ trình LMS & học liệu)
       const weeksData = [
         {
           week: 1,
           category: 'python',
-          catLabel: 'Lập trình Python',
-          title: 'Giới thiệu Khoa học Dữ liệu',
-          summary: 'Tìm hiểu vai trò của KHDL trong kinh tế, vòng đời dự án và thiết lập môi trường Python cơ bản.',
+          catLabel: 'Nhập môn & Python',
+          title: 'Bài 1: Giới thiệu về Khoa học Dữ liệu',
+          summary: 'Tìm hiểu các khái niệm cốt lõi của Khoa học dữ liệu, phân biệt phân tích dữ liệu với KHDL trong kinh doanh và làm quen môi trường Python.',
           topics: [
             '1.1. Các khái niệm cơ bản về khoa học dữ liệu',
             '1.2. Phân tích dữ liệu và khoa học dữ liệu trong kinh doanh',
             '1.3. Giới thiệu ngôn ngữ lập trình Python và Google Colab'
           ],
-          activity: 'Luyện tập trắc nghiệm 1 & Thảo luận diễn đàn',
+          activity: 'Luyện tập trắc nghiệm 1 & 10 bài thực hành tự chấm',
           clos: 'CLO 1.1–1.5',
           hasMaterials: true,
           materials: [
@@ -846,15 +857,15 @@
         {
           week: 2,
           category: 'python',
-          catLabel: 'Lập trình Python',
-          title: 'Python Cơ bản: Kiểu dữ liệu & Biến (Phần 1)',
-          summary: 'Khai báo biến số, kiểu dữ liệu nguyên thủy và cấu trúc tuần tự: List, Tuple, Dictionary.',
+          catLabel: 'Nhập môn & Python',
+          title: 'Bài 2: Giới thiệu ngôn ngữ lập trình Python (B1)',
+          summary: 'Khai báo biến số, kiểu dữ liệu nguyên thủy và cấu trúc dữ liệu tuần tự: List, Tuple, Set, Dictionary.',
           topics: [
             '2.1. Giới thiệu về biến trong Python',
             '2.2. Kiểu dữ liệu, vector và đối tượng có tính tuần tự',
             '2.3. Thực hành thao tác với biến và tập hợp tuần tự'
           ],
-          activity: 'Luyện tập trắc nghiệm 2 & Bài tập mã hóa',
+          activity: 'Luyện tập trắc nghiệm 2 & 10 bài thực hành tự chấm',
           clos: 'CLO 2.1, 2.4–2.5',
           hasMaterials: true,
           materials: [
@@ -866,16 +877,16 @@
         {
           week: 3,
           category: 'python',
-          catLabel: 'Lập trình Python',
-          title: 'Python Cơ bản: Vòng lặp & Hàm (Phần 2)',
-          summary: 'Phương thức chuỗi, f-string, từ điển (dict), điều khiển luồng với if-elif-else, vòng lặp for/while và kỹ năng viết hàm tái sử dụng.',
+          catLabel: 'Nhập môn & Python',
+          title: 'Bài 3: Giới thiệu ngôn ngữ lập trình Python (B2)',
+          summary: 'Phương thức chuỗi, f-string, từ điển (dict), câu lệnh điều kiện if-elif-else, vòng lặp for/while và viết hàm tái sử dụng.',
           topics: [
             '3.1. Phương thức chuỗi, f-string, từ điển (dict) và câu lệnh điều kiện',
             '3.2. Cấu trúc lặp for và while',
             '3.3. Định nghĩa, tham số tùy chọn và trả về nhiều giá trị trong hàm (def)',
             '3.4. Thực hành vận hành NeuTech Coffee (Luyện tập 1–3)'
           ],
-          activity: 'Luyện tập trắc nghiệm 3 (30 câu) & 10 bài thực hành tự chấm',
+          activity: 'Luyện tập trắc nghiệm 3 & 10 bài thực hành tự chấm',
           clos: 'CLO 2.1, 2.4–2.5',
           hasMaterials: true,
           materials: [
@@ -886,32 +897,20 @@
         },
         {
           week: 4,
-          category: 'python',
-          catLabel: 'Lập trình Python',
-          title: 'Thư viện NumPy: Xử lý Mảng & Ma trận',
-          summary: 'Tạo mảng đa chiều, tính toán vector hóa tốc độ cao và hoàn thành bài kiểm tra số 1.',
-          topics: [
-            '4.1. Giới thiệu NumPy và kiểu mảng ndarray',
-            '4.2. Thao tác cắt lọc (slicing), biến đổi hình dạng và phép toán đại số',
-            '4.3. Kiểm tra trắc nghiệm số 1 trực tuyến'
-          ],
-          activity: '★ KIỂM TRA SỐ 1: 20 câu, kiến thức Tuần 1–4 (20% điểm quá trình)',
-          clos: 'CLO 2.2',
-          hasMaterials: false
-        },
-        {
-          week: 5,
           category: 'data',
-          catLabel: 'Xử lý dữ liệu',
-          title: 'Thư viện Pandas: Bảng dữ liệu DataFrame',
-          summary: 'Làm quen cấu trúc Series & DataFrame, các phép lọc, chọn lọc cột, lọc dòng và nhóm dữ liệu.',
+          catLabel: 'Pandas & Xử lý dữ liệu',
+          title: 'Bài 4: Giới thiệu thư viện Pandas',
+          summary: 'Làm chủ cấu trúc Series & DataFrame, quan sát dữ liệu (head, tail, sample, info, describe), truy xuất loc/iloc và lọc với mặt nạ Boolean.',
           topics: [
-            '5.1. Khái niệm DataFrame và Series trong Pandas',
-            '5.2. Đọc hiểu cấu trúc bảng dữ liệu kinh tế',
-            '5.3. Thực hành truy vấn, lọc dữ liệu có điều kiện (filtering)'
+            '4.1. Thư viện Pandas và cấu trúc Series (index, values, dtype)',
+            '4.2. Cấu trúc bảng DataFrame và khởi tạo từ dictionary',
+            '4.3. Khám phá nhanh dữ liệu: head(), tail(), sample(), shape, info(), describe()',
+            '4.4. Chọn cột, truy xuất theo nhãn (loc) & vị trí số (iloc) và lọc điều kiện (&, |, ~)'
           ],
-          activity: 'Luyện tập trắc nghiệm 4 (30 câu) & 10 bài thực hành tự chấm',
-          clos: 'CLO 2.3',
+          activity: 'Luyện tập trắc nghiệm 4 & 10 bài thực hành tự chấm',
+          exam: 'BÀI KIỂM TRA 1 (Trắc nghiệm): Kiến thức Tuần 1–4 (20% điểm quá trình)',
+          examTag: '📝 Kiểm tra 1',
+          clos: 'CLO 2.2–2.3',
           hasMaterials: true,
           materials: [
             { title: 'Bài giảng tương tác & ví dụ Pandas', url: 'lectures/lecture-4/bai-4-bai-giang-tuong-tac.html', icon: '📖', primary: true },
@@ -920,80 +919,101 @@
           ]
         },
         {
+          week: 5,
+          category: 'data',
+          catLabel: 'Pandas & Xử lý dữ liệu',
+          title: 'Bài 5: Nhập và lưu trữ dữ liệu',
+          summary: 'Đọc và ghi tệp dữ liệu CSV, bảng tính Microsoft Excel (nhiều sheet) và xử lý các sự cố định dạng tệp thực tế với Pandas.',
+          topics: [
+            '5.1. Làm chủ dữ liệu CSV: header, ký tự phân tách, chỉ số và xuất file sạch',
+            '5.2. Làm chủ dữ liệu Excel (.xlsx): đọc và xuất báo cáo nhiều sheet',
+            '5.3. Xử lý sự cố dữ liệu thực tế: skiprows, phát hiện Null/NaN, dropna/fillna, parse_dates'
+          ],
+          activity: 'Slide Bài 5 (PDF) & Luyện tập trắc nghiệm 5',
+          clos: 'CLO 3.1',
+          statusLabel: 'Đã có slide PDF',
+          hasMaterials: false
+        },
+        {
           week: 6,
           category: 'data',
-          catLabel: 'Xử lý dữ liệu',
-          title: 'Nhập & Lưu trữ Dữ liệu từ Nhiều Nguồn',
-          summary: 'Kỹ thuật đọc/ghi dữ liệu từ tệp văn bản CSV, file Microsoft Excel và làm quen kết nối cơ sở dữ liệu.',
+          catLabel: 'Pandas & Xử lý dữ liệu',
+          title: 'Bài 6: Làm sạch và chuẩn bị dữ liệu',
+          summary: 'Phát hiện và xử lý dữ liệu thiếu (missing data), dữ liệu trùng lặp (duplicates) và chuẩn hóa dữ liệu số (Min-Max, Z-Score).',
           topics: [
-            '6.1. Đọc và lưu dữ liệu ở định dạng CSV, TXT',
-            '6.2. Xử lý nhiều trang tính trong Microsoft Excel',
-            '6.3. Tương tác với cơ sở dữ liệu quan hệ SQL',
-            '6.4. Thực hành import/export tập dữ liệu lớn'
+            '6.1. Dữ liệu thiếu: nhận diện isna/isnull và chiến lược loại bỏ hoặc thay thế (mean, median, mode, bfill)',
+            '6.2. Dữ liệu trùng lặp: phát hiện duplicated() và loại bỏ drop_duplicates()',
+            '6.3. Chuẩn hóa dữ liệu: Min-Max Scaling và Z-Score Standardization',
+            '6.4. Thực hành làm sạch và chuẩn bị dữ liệu trên tập dữ liệu mẫu'
           ],
-          activity: 'Luyện tập trắc nghiệm 6 & Thực hành đọc dữ liệu',
-          clos: 'CLO 3.1',
+          activity: 'Slide Bài 6 (PDF) & Luyện tập trắc nghiệm 6',
+          clos: 'CLO 3.2',
+          statusLabel: 'Đã có slide PDF',
           hasMaterials: false
         },
         {
           week: 7,
           category: 'data',
-          catLabel: 'Xử lý dữ liệu',
-          title: 'Tiền Xử lý Dữ liệu (Data Cleaning)',
-          summary: 'Phát hiện và xử lý giá trị khuyết thiếu (NaN), giá trị ngoại lai (outliers) và sai lệch định dạng.',
+          catLabel: 'Pandas & Xử lý dữ liệu',
+          title: 'Bài 7: Sắp xếp và biến đổi dữ liệu',
+          summary: 'Tổ chức chỉ số phân cấp MultiIndex, kết hợp bảng bằng merge() và concat(), xoay cấu trúc dữ liệu dạng rộng và dạng dài.',
           topics: [
-            '7.1. Định dạng dữ liệu chuẩn cho bài toán nghiên cứu',
-            '7.2. Xử lý giá trị ngoại lai (Boxplot, IQR, Z-score)',
-            '7.3. Kỹ thuật loại bỏ hoặc điền khuyết (Imputation) dữ liệu thiếu'
+            '7.1. Chỉ số phân cấp (MultiIndex), sắp xếp sort_index() và thống kê groupby theo cấp',
+            '7.2. Kết hợp tập dữ liệu: pd.merge() (inner, left, right, outer) và pd.concat()',
+            '7.3. Tái cấu trúc bảng dữ liệu: stack(), unstack() giữa dạng rộng (Wide) và dạng dài (Long)'
           ],
-          activity: 'Luyện tập trắc nghiệm 7 & Lab làm sạch dữ liệu',
-          clos: 'CLO 3.2',
+          activity: 'Slide Bài 7 (PDF) & Luyện tập trắc nghiệm 7',
+          clos: 'CLO 3.3–3.5',
+          statusLabel: 'Đã có slide PDF',
           hasMaterials: false
         },
         {
           week: 8,
-          category: 'data',
-          catLabel: 'Xử lý dữ liệu',
-          title: 'Biến đổi & Kỹ thuật Đặc trưng (Feature Engineering)',
-          summary: 'Mã hóa biến phân loại, chuẩn hóa tỷ lệ dữ liệu số, tạo biến mới và hoàn thành bài kiểm tra số 2.',
+          category: 'viz',
+          catLabel: 'Trực quan hóa',
+          title: 'Bài 8: Trực quan hoá dữ liệu',
+          summary: 'Vai trò trực quan hóa, các biểu đồ cơ bản (Line, Bar, Histogram, Scatter, Heatmap) với Matplotlib/Seaborn và kể chuyện bằng dữ liệu.',
           topics: [
-            '8.1. Chuyển đổi qua lại giữa định dạng số và chuỗi',
-            '8.2. Mã hóa biến định tính: One-Hot Encoding, Label Encoding',
-            '8.3. Chuẩn hóa biến định lượng: Min-Max, Standard Scaler',
-            '8.4. Tạo đặc trưng kinh tế mới từ dữ liệu ban đầu'
+            '8.1. Tầm quan trọng của trực quan hóa dữ liệu và hệ sinh thái Matplotlib / Seaborn',
+            '8.2. Các loại biểu đồ cơ bản: Line, Bar, Histogram, Scatter Plot và Heatmap',
+            '8.3. Nguyên tắc lựa chọn biểu đồ phù hợp và tránh lỗi thiết kế thường gặp',
+            '8.4. Diễn giải biểu đồ và cấu trúc kể chuyện bằng dữ liệu (Data Storytelling)'
           ],
-          activity: '★ KIỂM TRA SỐ 2: 20 câu, kiến thức Tuần 5–8 (20% điểm quá trình)',
-          clos: 'CLO 3.3–3.5',
+          activity: 'Slide Bài 8 (PDF) & Luyện tập trắc nghiệm 8',
+          exam: 'BÀI KIỂM TRA 2 (Trắc nghiệm): Kiến thức Tuần 5–8 (20% điểm quá trình)',
+          examTag: '📝 Kiểm tra 2',
+          clos: 'CLO 4.1–4.5',
+          statusLabel: 'Đã có slide PDF',
           hasMaterials: false
         },
         {
           week: 9,
-          category: 'viz',
-          catLabel: 'Trực quan hóa',
-          title: 'Trực quan hóa Dữ liệu với Matplotlib & Seaborn',
-          summary: 'Lựa chọn đồ thị trực quan (histogram, scatter, bar chart), phối màu sắc và kể chuyện bằng dữ liệu.',
+          category: 'ml',
+          catLabel: 'Học máy',
+          title: 'Bài 9: Các mô hình học máy có giám sát',
+          summary: 'Làm quen bài toán học máy có giám sát (hồi quy và phân loại), chia tập huấn luyện – kiểm thử và đánh giá chất lượng mô hình dự báo.',
           topics: [
-            '9.1. Các loại biểu đồ cơ bản: histogram, scatter plot, bar chart, boxplot',
-            '9.2. Nguyên tắc chọn đồ thị phù hợp với đặc tính biến số',
-            '9.3. Ứng dụng màu sắc và tính thẩm mỹ trong Data Storytelling',
-            '9.4. Thực hành xây dựng dashboard biểu đồ với Seaborn'
+            '9.1. Khái niệm học máy có giám sát (Supervised Learning): Hồi quy & Phân loại',
+            '9.2. Quy trình chuẩn bị đặc trưng, chia tập Train/Test và huấn luyện mô hình cơ bản',
+            '9.3. Đánh giá hiệu năng và ứng dụng mô hình dự báo trong kinh tế – kinh doanh'
           ],
-          activity: 'Luyện tập trắc nghiệm 9 & Bài thực hành trực quan hóa',
-          clos: 'CLO 4.1–4.5',
+          activity: 'Luyện tập trắc nghiệm 9',
+          clos: 'CLO 3.3–3.5, 4.3',
           hasMaterials: false
         },
         {
           week: 10,
           category: 'review',
-          catLabel: 'Ôn tập & Thi',
-          title: 'Hệ thống hóa Kiến thức & Ôn tập Cuối kỳ',
-          summary: 'Tổng kết toàn bộ 9 bài học, luyện tập ngân hàng câu hỏi và chuẩn bị bài thi trắc nghiệm kết thúc học phần.',
+          catLabel: 'Ôn tập & Luyện tập',
+          title: 'Bài luyện tập tổng hợp & Ôn tập học phần',
+          summary: 'Hệ thống hóa toàn bộ kiến thức từ Tuần 1 đến Tuần 9 và rèn luyện qua bài luyện tập trắc nghiệm tổng hợp không tính điểm.',
           topics: [
-            '10.1. Hệ thống hóa toàn bộ chu trình xử lý dữ liệu với Python',
-            '10.2. Luyện giải đề thi mẫu trắc nghiệm 20 câu',
-            '10.3. Giải đáp thắc mắc và hướng dẫn thi kết thúc học phần'
+            '10.1. Hệ thống hóa chu trình Khoa học Dữ liệu từ Python, Pandas đến Trực quan hóa & Học máy',
+            '10.2. Hoàn thành Bài luyện tập tổng hợp không tính điểm (Trắc nghiệm)',
+            '10.3. Rà soát chuẩn đầu ra và chuẩn bị thi kết thúc học phần'
           ],
-          activity: '★ THI KẾT THÚC HỌC PHẦN: 20 câu trắc nghiệm trên giấy (60 phút, 50% tổng điểm)',
+          activity: 'Bài luyện tập tổng hợp không tính điểm (Trắc nghiệm)',
+          exam: 'THI KẾT THÚC HỌC PHẦN: 20 câu trắc nghiệm trên giấy (60 phút, 50% tổng điểm)',
           clos: 'Tổng hợp CG1–CG4',
           hasMaterials: false
         }
@@ -1048,7 +1068,8 @@
                 <div class="week-topline">
                   <div style="display:flex;align-items:center;gap:8px">
                     <span class="week-num-badge">Tuần ${String(w.week).padStart(2, '0')}</span>
-                    ${w.hasMaterials ? '<span class="mat-avail-badge">★ Đã có học liệu</span>' : '<span style="font-size:10px;color:var(--muted)">Dự kiến</span>'}
+                    ${w.hasMaterials ? '<span class="mat-avail-badge">★ Đã có học liệu</span>' : `<span style="font-size:10px;color:var(--muted)">${w.statusLabel || 'Sắp ra mắt'}</span>`}
+                    ${w.examTag ? `<span class="exam-pill-badge">${w.examTag}</span>` : ''}
                   </div>
                   <span class="category-badge" data-cat="${w.category}">${w.catLabel}</span>
                 </div>
@@ -1077,6 +1098,8 @@
                 <div class="week-activity-box">
                   <strong>Hoạt động:</strong> ${w.activity}
                 </div>
+
+                ${w.exam ? `<div class="week-exam-box">★ ${w.exam}</div>` : ''}
 
                 <label class="week-check-line" onclick="event.stopPropagation()">
                   <input type="checkbox" onchange="toggleDone(${w.week}, this.checked)" ${isDone ? 'checked' : ''}>
