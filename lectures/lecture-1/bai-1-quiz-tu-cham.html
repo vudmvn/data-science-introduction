@@ -418,10 +418,12 @@ function downloadImageReport(){
     const isG = isTopicGraded(name);
     return {name, isG, got:isG?subset.reduce((s,i)=>s+(answers[i]===BANK[i].answer?BANK[i].points:0),0):0, max:subset.reduce((s,i)=>s+BANK[i].points,0)};
   });
-  const heading='PHIẾU ĐIỂM TỔNG KẾT · QUIZ';
+  const heading='PHIẾU ĐIỂM TỔNG KẾT · QUIZ BÀI 1';
   const nGradedTopics = ALL_TOPICS.filter(t=>gradedTopics[t]).length;
-  const stats=[['Tổng điểm',weighted+'/100'],['Câu đúng',nCorrect+'/'+gradedIndices.length],['Đã trả lời',nDone+'/30'],['Nhóm đã chấm',nGradedTopics+'/7 nhóm']];
-  const H=1560;
+  const stats=[['Tổng điểm',weighted+'/100'],['Câu đúng',nCorrect+'/'+gradedIndices.length],['Đã trả lời',nDone+'/'+BANK.length],['Nhóm đã chấm',nGradedTopics+'/'+ALL_TOPICS.length+' nhóm']];
+  const tY=512, topicStep=29, tH=96+topics.length*topicStep;
+  const dY=tY+tH+22, dH=650;
+  const H=dY+dH+54;
 
   const W=1600, left=70, inner=W-140;
   const canvas=document.createElement('canvas');
@@ -447,17 +449,15 @@ function downloadImageReport(){
   const tileColors=['#e3f3ff','#e7f7f1','#fff1da','#f0ecff'];
   stats.forEach(([label,value],i)=>{const x=left+i*(cardW+cardGap);block(x,cardY,cardW,112,tileColors[i],17);line(label,x+22,422,19,'#526b7f','700',cardW-40);line(value,x+22,467,32,'#123e59','700',cardW-40)});
 
-  const tY=512,tH=318;
   block(left,tY,inner,tH,'#ffffff');
   line('ĐIỂM THEO CHỦ ĐỀ',left+30,tY+45,25,'#154969','700');
   topics.forEach((t,i)=>{
-    const y=tY+90+i*31;
-    line(t.name,left+34,y,20,'#2b546d','600',280);
-    block(left+310,y-18,850,15,'#e5edf2',8);
-    if(t.isG && t.got>0)block(left+310,y-18,850*t.got/t.max,15,'#28a9a1',8);
-    line(t.isG ? t.got+'/'+t.max+' điểm' : 'Chưa chấm',left+1210,y,21,t.isG?'#164c68':'#7e94a5','700');
+    const y=tY+86+i*topicStep;
+    line(t.name,left+34,y,19,'#2b546d','600',280);
+    block(left+320,y-16,840,14,'#e5edf2',7);
+    if(t.isG && t.got>0)block(left+320,y-16,840*t.got/t.max,14,'#28a9a1',7);
+    line(t.isG ? t.got+'/'+t.max+' điểm' : 'Chưa chấm',left+1210,y,20,t.isG?'#164c68':'#7e94a5','700');
   });
-  const dY=852,dH=632;
   block(left,dY,inner,dH,'#ffffff');
   line('ĐIỂM CHI TIẾT THEO CÂU',left+30,dY+44,25,'#154969','700');
   const colW=676,colGap=24,rowH=36,start=dY+88;
@@ -475,7 +475,7 @@ function downloadImageReport(){
       line('—/'+q.points,x+colW-70,y-2,19,'#8fa4b4','700');
     }
   });
-  line('Phiếu điểm tự động từ bài trắc nghiệm HTML chạy offline · Hỗ trợ chấm từng nhóm chủ đề.',left,H-28,17,'#657f92');
+  line('Phiếu điểm tự động từ bài trắc nghiệm HTML chạy offline · Hỗ trợ chấm từng nhóm chủ đề.',left,H-24,17,'#657f92');
   saveCanvasAsPng(canvas,'phieu_diem_quiz_bai_1'+studentFileSuffix()+'.png');
 }
 

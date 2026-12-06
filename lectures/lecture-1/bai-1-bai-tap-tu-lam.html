@@ -247,9 +247,11 @@ function downloadImageReport(){
   const done=TASKS.filter(t=>submitted[t.id]);
   if(!done.length){alert('Hãy chấm ít nhất một bài trước khi xuất phiếu điểm ảnh.');return;}
   const got=TASKS.reduce((s,t)=>s+taskScore(t),0);
-  const heading='PHIẾU ĐIỂM TỔNG KẾT · BÀI TẬP';
-  const stats=[['Tổng điểm',got+'/100'],['Đã chấm',done.length+'/12 bài'],['Điểm tối đa','100 điểm'],['Trạng thái',done.length===12?'Hoàn thành':'Đang làm']];
-  const H=1290;
+  const perfectCount=done.filter(t=>taskScore(t)===taskMax(t)).length;
+  const heading='PHIẾU ĐIỂM TỔNG KẾT · BÀI TẬP BÀI 1';
+  const stats=[['Tổng điểm',got+'/100'],['Đã chấm',done.length+'/'+TASKS.length+' bài'],['Đạt tối đa',perfectCount+'/'+TASKS.length+' bài'],['Trạng thái',done.length===TASKS.length?'Hoàn thành':'Đang làm']];
+  const tableY=514, rowStep=46, tableH=128+TASKS.length*rowStep;
+  const H=tableY+tableH+58;
 
   const W=1600, left=70, inner=W-140;
   const canvas=document.createElement('canvas');
@@ -275,20 +277,19 @@ function downloadImageReport(){
   const tileColors=['#e3f3ff','#e7f7f1','#fff1da','#f0ecff'];
   stats.forEach(([label,value],i)=>{const x=left+i*(cardW+cardGap);block(x,cardY,cardW,112,tileColors[i],17);line(label,x+22,422,19,'#526b7f','700',cardW-40);line(value,x+22,467,32,'#123e59','700',cardW-40)});
 
-  const tableY=514,tableH=704;
   block(left,tableY,inner,tableH,'#ffffff');
-  line('ĐIỂM CHI TIẾT THEO BÀI VÀ ĐỘ KHÓ',left+30,tableY+43,25,'#154969','700');
+  line('ĐIỂM CHI TIẾT THEO BÀI TẬP',left+30,tableY+43,25,'#154969','700');
   const headings=[['Bài tập',left+30],['Đã đạt',left+990],['Tối đa',left+1120],['Trạng thái',left+1240]];
   headings.forEach(([t,x])=>line(t,x,tableY+85,18,'#61778b','700'));
   TASKS.forEach((t,i)=>{
-    const y=tableY+116+i*45;
+    const y=tableY+118+i*rowStep;
     block(left+20,y-22,inner-40,35,i%2===0?'#f0f6fa':'#f8fbfd',9);
     line(String(i+1).padStart(2,'0')+'. '+t.title,left+32,y+2,18,'#214963','600',910);
     line(submitted[t.id]?String(taskScore(t)):'—',left+1000,y+2,20,submitted[t.id]?'#14795d':'#687e90','700');
     line(String(taskMax(t)),left+1130,y+2,20,'#164e6a','700');
     line(submitted[t.id]?'Đã chấm':'Chưa chấm',left+1240,y+2,18,submitted[t.id]?'#14795d':'#986a21','700',170);
   });
-  line('Tổng trọng số tối đa là 100 điểm · Mỗi bài có điểm tối đa tùy độ khó · Chưa chấm hiển thị dấu —.',left,1247,19,'#4f6a80');
+  line('Phiếu điểm tự động từ bài tập thực hành HTML · Chấm tự động theo tiêu chí; bài chưa chấm hiển thị dấu —.',left,H-25,18,'#4f6a80');
   saveCanvasAsPng(canvas,'phieu_diem_bai_tap_bai_1'+studentFileSuffix()+'.png');
 }
 

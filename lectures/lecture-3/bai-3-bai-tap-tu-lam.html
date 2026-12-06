@@ -526,23 +526,71 @@ function makeReport() {
 function downloadBlob(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); }
 function exportTxt() { downloadBlob(new Blob(['\ufeff' + makeReport()], { type: 'text/plain;charset=utf-8' }), 'bai3_bai_tap_tu_lam_' + (profile.studentId || 'guest') + '.txt'); }
 function exportPNG() {
-  const c = document.createElement('canvas'); c.width = 1200; c.height = 1200; const ctx = c.getContext('2d');
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#12365b'; ctx.fillRect(0, 0, 1200, 190);
-  ctx.fillStyle = 'white'; ctx.font = 'bold 38px Arial'; ctx.fillText('PHIẾU KẾT QUẢ BÀI TẬP PYTHON', 70, 92);
-  ctx.font = '25px Arial'; ctx.fillText('BÀI 3 · TỰ THỰC HÀNH (PHẦN 2)', 70, 142);
-  ctx.fillStyle = '#1a3852'; ctx.font = '26px Arial'; ctx.fillText('Họ tên: ' + profile.fullName, 70, 255);
-  ctx.fillText('Mã SV: ' + profile.studentId + '     Mã lớp: ' + profile.classCode, 70, 304);
-  let total = 0;
-  TASKS.forEach((t, i) => {
-    const e = current(i), p = e.grade && e.grade.signature === e.code ? e.grade.points : 0; total += p;
-    const y = 370 + i * 63; ctx.fillStyle = i % 2 === 0 ? '#f2f8fb' : 'white'; ctx.fillRect(62, y - 35, 1070, 59);
-    ctx.fillStyle = '#1b405d'; ctx.font = '23px Arial'; ctx.fillText(String(i + 1).padStart(2, '0') + '. ' + t.title.slice(0, 59), 80, y);
-    ctx.textAlign = 'right'; ctx.fillText(p + '/10', 1100, y); ctx.textAlign = 'left';
+  const rows = TASKS.map((t, i) => {
+    const e = current(i), isGraded = !!(e.grade && e.grade.signature === e.code);
+    return { title: t.title, isGraded, pts: isGraded ? e.grade.points : 0, max: 10 };
   });
-  ctx.fillStyle = '#087f86'; ctx.font = 'bold 46px Arial'; ctx.fillText('TỔNG ĐIỂM: ' + total + '/100', 70, 1055);
-  ctx.fillStyle = '#607688'; ctx.font = '19px Arial'; ctx.fillText('Tự đánh giá qua HTML · Không phải bảng điểm chính thức', 70, 1115);
-  ctx.fillText('Ngày xuất: ' + new Date().toLocaleString('vi-VN'), 70, 1155);
-  c.toBlob(blob => { if (blob) downloadBlob(blob, 'bai3_phieu_diem_' + (profile.studentId || 'guest') + '.png'); }, 'image/png');
+  const doneCount = rows.filter(r => r.isGraded).length;
+  if (!doneCount) { alert('Hãy chấm ít nhất một bài trước khi xuất phiếu điểm ảnh.'); return; }
+  const got = rows.reduce((s, r) => s + r.pts, 0);
+  const perfectCount = rows.filter(r => r.isGraded && r.pts === r.max).length;
+  const heading = 'PHIẾU ĐIỂM TỔNG KẾT · BÀI TẬP BÀI 3';
+  const stats = [
+    ['Tổng điểm', got + '/100'],
+    ['Đã chấm', doneCount + '/' + TASKS.length + ' bài'],
+    ['Đạt tối đa', perfectCount + '/' + TASKS.length + ' bài'],
+    ['Trạng thái', doneCount === TASKS.length ? 'Hoàn thành' : 'Đang làm']
+  ];
+  const tableY = 514, rowStep = 46, tableH = 128 + TASKS.length * rowStep;
+  const H = tableY + tableH + 58;
+  const W = 1600, left = 70, inner = W - 140;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f1f6fb'; ctx.fillRect(0, 0, W, H);
+  function block(x, y, w, h, fill, r = 20) { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+  function line(text, x, y, size = 22, color = '#163c56', weight = '400', maxWidth) {
+    ctx.font = `${weight} ${size}px Arial, sans-serif`; ctx.fillStyle = color;
+    let shown = String(text);
+    if (maxWidth) { while (ctx.measureText(shown).width > maxWidth && shown.length > 3) shown = shown.slice(0, -2); if (shown !== String(text)) shown = shown.replace(/\s+$/, '') + '…'; }
+    ctx.fillText(shown, x, y);
+  }
+  block(left, 38, inner, 164, '#123754', 24);
+  line(heading, left + 34, 100, 41, '#ffffff', '700', inner - 68);
+  line('Bài 3 · Python cơ bản: Chuỗi, Từ điển, Điều kiện, Vòng lặp & Hàm', left + 34, 144, 23, '#d9f1ff');
+  line('Thời điểm xuất: ' + new Date().toLocaleString('vi-VN'), left + 34, 179, 20, '#e2eef7');
+  block(left, 220, inner, 138, '#ffffff');
+  line('THÔNG TIN SINH VIÊN', left + 30, 260, 22, '#16516d', '700');
+  const fields = [['Họ và tên', (profile.fullName || '').trim()], ['Mã sinh viên', (profile.studentId || '').trim()], ['Mã lớp', (profile.classCode || '').trim()]];
+  fields.forEach(([key, value], i) => {
+    const x = left + 30 + i * 480;
+    line(key, x, 297, 17, '#597489', '700');
+    line(value || '(chưa nhập)', x, 327, 24, '#163c56', '700', 445);
+  });
+  const cardY = 378, cardGap = 18, cardW = (inner - cardGap * 3) / 4;
+  const tileColors = ['#e3f3ff', '#e7f7f1', '#fff1da', '#f0ecff'];
+  stats.forEach(([label, value], i) => {
+    const x = left + i * (cardW + cardGap);
+    block(x, cardY, cardW, 112, tileColors[i], 17);
+    line(label, x + 22, 422, 19, '#526b7f', '700', cardW - 40);
+    line(value, x + 22, 467, 32, '#123e59', '700', cardW - 40);
+  });
+
+  block(left, tableY, inner, tableH, '#ffffff');
+  line('ĐIỂM CHI TIẾT THEO BÀI TẬP', left + 30, tableY + 43, 25, '#154969', '700');
+  const headings = [['Bài tập', left + 30], ['Đã đạt', left + 990], ['Tối đa', left + 1120], ['Trạng thái', left + 1240]];
+  headings.forEach(([t, x]) => line(t, x, tableY + 85, 18, '#61778b', '700'));
+  rows.forEach((r, i) => {
+    const y = tableY + 118 + i * rowStep;
+    block(left + 20, y - 22, inner - 40, 35, i % 2 === 0 ? '#f0f6fa' : '#f8fbfd', 9);
+    line(String(i + 1).padStart(2, '0') + '. ' + r.title, left + 32, y + 2, 18, '#214963', '600', 910);
+    line(r.isGraded ? String(r.pts) : '—', left + 1000, y + 2, 20, r.isGraded ? '#14795d' : '#687e90', '700');
+    line(String(r.max), left + 1130, y + 2, 20, '#164e6a', '700');
+    line(r.isGraded ? 'Đã chấm' : 'Chưa chấm', left + 1240, y + 2, 18, r.isGraded ? '#14795d' : '#986a21', '700', 170);
+  });
+  line('Phiếu điểm tự động từ bài tập thực hành HTML · Chấm tự động theo tiêu chí; bài chưa chấm hiển thị dấu —.', left, H - 25, 18, '#4f6a80');
+  const cleanId = (profile.studentId || '').trim().replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40);
+  const suffix = cleanId ? '_' + cleanId : '';
+  c.toBlob(blob => { if (blob) downloadBlob(blob, 'phieu_diem_bai_tap_bai_3' + suffix + '.png'); }, 'image/png');
 }
 
 loadProfile(); state = restore(); populate(); bind();

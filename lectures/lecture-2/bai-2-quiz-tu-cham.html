@@ -638,10 +638,12 @@ function downloadImageReport() {
   const stats = [
     ['Tổng điểm', weighted + '/100'],
     ['Câu đúng', nCorrect + '/' + gradedIndices.length],
-    ['Đã trả lời', nDone + '/30'],
-    ['Nhóm đã chấm', nGradedTopics + '/9 nhóm']
+    ['Đã trả lời', nDone + '/' + BANK.length],
+    ['Nhóm đã chấm', nGradedTopics + '/' + ALL_TOPICS.length + ' nhóm']
   ];
-  const H = 1580;
+  const tY = 512, topicStep = 29, tH = 96 + topics.length * topicStep;
+  const dY = tY + tH + 22, dH = 650;
+  const H = dY + dH + 54;
   const W = 1600, left = 70, inner = W - 140;
   const canvas = document.createElement('canvas');
   canvas.width = W;
@@ -691,20 +693,18 @@ function downloadImageReport() {
     line(value, x + 22, 467, 32, '#123e59', '700', cardW - 40);
   });
 
-  // 9 topics block
-  const tY = 512, tH = 346;
+  // Topics block
   block(left, tY, inner, tH, '#ffffff');
   line('ĐIỂM THEO CHỦ ĐỀ', left + 30, tY + 45, 25, '#154969', '700');
   topics.forEach((t, i) => {
-    const y = tY + 84 + i * 28;
+    const y = tY + 86 + i * topicStep;
     line(t.name, left + 34, y, 19, '#2b546d', '600', 280);
-    block(left + 310, y - 16, 850, 14, '#e5edf2', 7);
-    if (t.isG && t.got > 0) block(left + 310, y - 16, 850 * t.got / t.max, 14, '#28a9a1', 7);
+    block(left + 320, y - 16, 840, 14, '#e5edf2', 7);
+    if (t.isG && t.got > 0) block(left + 320, y - 16, 840 * t.got / t.max, 14, '#28a9a1', 7);
     line(t.isG ? t.got + '/' + t.max + ' điểm' : 'Chưa chấm', left + 1210, y, 20, t.isG ? '#164c68' : '#7e94a5', '700');
   });
 
   // 30 questions block (15 per column)
-  const dY = 878, dH = 650;
   block(left, dY, inner, dH, '#ffffff');
   line('ĐIỂM CHI TIẾT THEO CÂU', left + 30, dY + 44, 25, '#154969', '700');
   const colW = 676, colGap = 24, rowH = 36, start = dY + 88;

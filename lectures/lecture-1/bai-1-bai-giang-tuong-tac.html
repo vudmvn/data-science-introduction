@@ -438,7 +438,7 @@ function readCertificate(){
  if(!profileReady())return null;
  try{
   const item=JSON.parse(localStorage.getItem(certificateStoreKey())||'null');
-  if(item&&item.studentId===gateStudent.studentId.trim()&&item.course==='Bài 1: Giới thiệu về Khoa học dữ liệu'&&item.certificateId&&item.issuedAt)return item;
+  if(item&&item.studentId===gateStudent.studentId.trim()&&item.course&&item.course.toLowerCase()==='bài 1: giới thiệu về khoa học dữ liệu'&&item.certificateId&&item.issuedAt)return item;
  }catch{}return null;
 }
 function certificateRandomId(){
@@ -466,44 +466,56 @@ function certificateTextContent(item){
 function certificateStatusMessage(text,isError=false){
  const el=document.getElementById('certificateStatus');el.textContent=text;el.style.color=isError?'#a44334':'#176f54';
 }
+function drawCertSeal(ctx,cx,cy){
+ ctx.save();
+ ctx.beginPath();
+ for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2;const r=i%2===0?42:36;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+ ctx.closePath();ctx.fillStyle='#f8eed5';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#cda452';ctx.stroke();
+ ctx.beginPath();ctx.arc(cx,cy,28,0,Math.PI*2);ctx.fillStyle='#ffffff';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#cda452';ctx.stroke();
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#104774';ctx.font='800 13px "Segoe UI", Arial, sans-serif';ctx.fillText('KHDL',cx,cy-6);
+ ctx.fillStyle='#b8892d';ctx.font='700 8px "Segoe UI", Arial, sans-serif';ctx.fillText('HOÀN THÀNH',cx,cy+8);
+ ctx.restore();
+}
 function drawCertificate(item){
  const canvas=document.getElementById('certificateCanvas');if(!canvas)return;
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const w=canvas.width,h=canvas.height;
  ctx.clearRect(0,0,w,h);
  ctx.fillStyle='#fbfcff';ctx.fillRect(0,0,w,h);
- let grad=ctx.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#094274');grad.addColorStop(.67,'#1386bd');grad.addColorStop(1,'#25b2cb');ctx.fillStyle=grad;ctx.fillRect(0,0,w,18);
- ctx.lineWidth=3;ctx.strokeStyle='#d2b26c';ctx.strokeRect(35,36,w-70,h-72);
- ctx.lineWidth=1;ctx.strokeStyle='#c7d8e4';ctx.strokeRect(48,49,w-96,h-98);
- ctx.fillStyle='#e7f2f9';ctx.beginPath();ctx.arc(1445,148,215,0,2*Math.PI);ctx.fill();
- ctx.fillStyle='#edf7fb';ctx.beginPath();ctx.arc(85,830,180,0,2*Math.PI);ctx.fill();
+ ctx.fillStyle='#edf5fa';ctx.beginPath();ctx.arc(1460,140,220,0,2*Math.PI);ctx.fill();
+ ctx.fillStyle='#eef8fc';ctx.beginPath();ctx.arc(140,860,200,0,2*Math.PI);ctx.fill();
+ let grad=ctx.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#0c2f54');grad.addColorStop(0.35,'#1b6ea8');grad.addColorStop(0.75,'#0b949f');grad.addColorStop(1,'#2fb9b0');ctx.fillStyle=grad;ctx.fillRect(0,0,w,20);
+ ctx.lineWidth=4;ctx.strokeStyle='#cda452';ctx.strokeRect(36,36,w-72,h-72);
+ ctx.lineWidth=1.2;ctx.strokeStyle='#b6cddf';ctx.strokeRect(48,48,w-96,h-98);
+ ctx.lineWidth=1;ctx.strokeStyle='#d8b970';ctx.strokeRect(55,55,w-110,h-112);
+ function drawCorner(x,y,dx,dy){ctx.lineWidth=2.5;ctx.strokeStyle='#cda452';ctx.beginPath();ctx.moveTo(x+dx*28,y);ctx.lineTo(x,y);ctx.lineTo(x,y+dy*28);ctx.stroke();}
+ drawCorner(64,64,1,1);drawCorner(w-64,64,-1,1);drawCorner(64,h-64,1,-1);drawCorner(w-64,h-64,-1,-1);
  ctx.textAlign='center';ctx.textBaseline='alphabetic';
- function ctext(t,y,size,color,weight='500',max=1370,min=22){
+ function ctext(t,y,size,color,weight='500',max=1370,min=18){
    size=Math.min(size,90);
-   while(size>min){ctx.font=weight+' '+size+'px "Segoe UI", Arial, sans-serif';if(ctx.measureText(t).width<=max)break;size-=2;}
+   while(size>min){ctx.font=weight+' '+size+'px "Segoe UI", Arial, sans-serif';if(ctx.measureText(t).width<=max)break;size-=1.5;}
    ctx.font=weight+' '+size+'px "Segoe UI", Arial, sans-serif';
-   let content=t;
+   let content=String(t);
    while(ctx.measureText(content).width>max&&content.length>4)content=content.slice(0,-2)+'…';
    ctx.fillStyle=color;ctx.fillText(content,800,y);
  }
- ctext('HỌC LIỆU TƯƠNG TÁC  •  BÀI 01',126,32,'#276287','700',1250);
- ctx.fillStyle='#d1b16c';ctx.fillRect(650,151,300,4);
- ctext('CHỨNG NHẬN',247,83,'#0b4778','750');
- ctext('HOÀN THÀNH BÀI HỌC',307,45,'#256b94','700');
- ctext('Trân trọng xác nhận học viên',384,29,'#516c81','500');
- ctext(item.fullName,470,67,'#102e53','750',1350,33);
- ctx.strokeStyle='#c5a960';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(320,495);ctx.lineTo(1280,495);ctx.stroke();
- ctext('Mã học viên: '+item.studentId+'     •     Lớp / Khóa: '+item.classCode,543,29,'#37556f','600',1300,24);
- ctext('đã hoàn thành lộ trình tương tác của',606,29,'#506980','500');
- ctext(item.course,662,43,'#0c5c91','700',1330,27);
- const boxY=715;
- ctx.fillStyle='#eaf4f9';ctx.fillRect(225,boxY,1150,88);
- ctext('11 / 11 mục hoàn thành      •      12 / 12 câu đã làm      •      '+item.quizCorrect+' / 12 câu đúng',769,32,'#155e83','700',1090,23);
- ctext('Ngày tạo: '+certificateDate(item),849,26,'#4e687a','500');
- ctext('Mã chứng nhận: '+item.certificateId,890,25,'#315c79','650');
- ctx.strokeStyle='#d0dde7';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(180,926);ctx.lineTo(1420,926);ctx.stroke();
- ctext('Chứng nhận hoàn thành nội dung Bài 1: Giới thiệu về Khoa học Dữ liệu',948,19,'#66798a','500',1370,17);
- ctx.lineWidth=3;ctx.strokeStyle='#d2b26c';ctx.strokeRect(35,36,w-70,h-72);
+ ctext('HỌC LIỆU TƯƠNG TÁC  •  BÀI 01',124,28,'#214e75','700',1250);
+ ctx.fillStyle='#cda452';ctx.fillRect(660,148,280,3.5);
+ ctext('CHỨNG NHẬN',238,78,'#0b3258','800');
+ ctext('HOÀN THÀNH BÀI HỌC',296,40,'#186896','700');
+ ctext('Trân trọng xác nhận học viên',370,27,'#516c81','500');
+ ctext(item.fullName,452,62,'#0d2847','800',1320,30);
+ ctx.strokeStyle='#cda452';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(320,476);ctx.lineTo(1280,476);ctx.stroke();
+ ctext('Mã học viên: '+item.studentId+'     •     Lớp / Khóa: '+item.classCode,524,27,'#2c4b69','650',1300,22);
+ ctext('đã hoàn thành lộ trình tương tác của',584,27,'#506980','500');
+ ctext('Bài 1: Giới thiệu về Khoa học Dữ liệu',640,40,'#0c5283','750',1330,25);
+ ctx.fillStyle='#edf5fa';ctx.fillRect(200,684,1200,86);
+ ctx.lineWidth=1;ctx.strokeStyle='#c5dbec';ctx.strokeRect(200,684,1200,86);
+ ctext('11 / 11 mục hoàn thành      •      12 / 12 câu đã làm      •      '+item.quizCorrect+' / 12 câu đúng',736,28,'#12547b','700',1140,20);
+ ctext('Ngày tạo: '+certificateDate(item)+'       •       Mã chứng nhận: '+item.certificateId,824,24,'#48657f','600',1200,18);
+ ctx.strokeStyle='#d4e1ed';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(160,874);ctx.lineTo(1440,874);ctx.stroke();
+ ctext('Chứng nhận hoàn thành nội dung Bài 1: Giới thiệu về Khoa học Dữ liệu',912,18,'#66798a','500',1360,15);
+ drawCertSeal(ctx,1425,815);
 }
 function refreshCertificateUI(){
  const ready=allLessonsCompleted();
