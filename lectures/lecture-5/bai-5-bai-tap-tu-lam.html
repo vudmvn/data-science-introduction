@@ -1,0 +1,429 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12365b">
+<title>Bài 5 · Bài tập tự làm Pandas (10 bài tổng hợp)</title>
+<style>
+:root{--navy:#12365b;--navy2:#075e74;--teal:#087f86;--bg:#f3f6fa;--ink:#19334d;--muted:#577085;--line:#d6e3ed;--soft:#edf8f7;--shadow:0 6px 24px #19365112}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--navy2)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ebad59;outline-offset:2px}
+h1,h2,h3,h4{line-height:1.32}h1{font-size:clamp(1.85rem,3vw,2.8rem);margin:9px 0 12px}h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}h3{font-size:1.18rem;margin:10px 0 12px}.muted{color:var(--muted)}
+nav.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 3px 15px #153b5010}
+.topinner{max-width:1230px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}.brand{color:var(--navy);text-decoration:none;font-weight:850;margin-right:auto}.toplinks{display:flex;gap:7px;flex-wrap:wrap}.toplinks a{text-decoration:none;border-radius:9px;border:1px solid var(--line);padding:6px 12px;font-weight:700;font-size:.83rem;color:var(--navy)}.toplinks a.here{background:var(--navy);color:#fff}
+.wrapper{max-width:1230px;margin:26px auto 70px;padding:0 20px}.hero{background:linear-gradient(120deg,#12365b,#087a84);border-radius:20px;color:#fff;padding:35px 42px}.hero p{color:#e1f1f5;max-width:800px}.hero .metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hero .metrics span{border:1px solid #ffffff3d;background:#ffffff20;border-radius:30px;padding:5px 13px;font-size:.85rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}.sidebar{position:sticky;top:82px;border:1px solid var(--line);background:white;border-radius:14px;padding:17px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow)}.sidebar h3{margin:3px 0 12px;font-size:1rem}.sidebar a{display:block;text-decoration:none;border-radius:8px;padding:7px 9px;font-size:.88rem;color:#315776}.sidebar a:hover{background:var(--soft)}.sidebar hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.3vw,29px);box-shadow:var(--shadow);margin-bottom:17px;scroll-margin-top:85px}.eyebrow{font-size:.75rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#087c80}
+.tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.tag{border-radius:7px;background:#e8f5f4;color:#077070;font-size:.79rem;font-weight:800;padding:3px 9px}.tag.level{background:#eff4fa;color:#536d83}
+.codehead{background:#e8f2fa;padding:10px 15px;color:#1a536e;font-size:.85rem;font-weight:850;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.outhead{background:#f1f8fa;padding:8px 17px;border-top:1px solid #dae8ef;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;color:#226075}.outhead span{color:#637b8a}.out{background:#f7fbfb;color:#164555;padding:13px 20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,Consolas,monospace;min-height:32px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.case-panel{background:#f8fbfe;border:1px solid #e0eaf0;border-radius:10px;padding:16px 18px;min-width:0}.case-panel h4{margin:0 0 8px}.case-panel ol{margin:0;padding-left:19px}.case-panel li{margin:5px 0;line-height:1.7}.case-panel pre{font:13px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;tab-size:4;background:#edf5fa;padding:13px;border-radius:9px;border:1px solid #d6e5ef;color:#1e4b6a}
+.sectionlabel{background:linear-gradient(120deg,#12365b,#076c7b);border-radius:16px;color:#fff;padding:23px 28px;margin:30px 0 18px}.sectionlabel h2{color:white;margin:5px 0}.sectionlabel p{margin:4px 0;color:#e2f0f5}.footer{font-size:.86rem;color:#587187;padding:20px;text-align:center}
+.student-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.student-grid label{font-weight:750;font-size:.86rem}.student-grid input{display:block;width:100%;margin-top:7px;border:1px solid #b3c8d7;padding:11px;border-radius:9px;background:#fff}
+.actions2{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}.action{font-size:.86rem;font-weight:750;padding:8px 14px;border-radius:8px;border:1px solid #bbd2df;background:white;color:#245370}.action.good{background:#087f86;color:white;border-color:#087f86}.action:disabled{opacity:.6;cursor:wait}
+.score-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.score-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f5f9fc}.score-card strong{font-size:1.75rem;color:var(--navy);display:block}.score-card small{color:var(--muted)}
+.prog{height:11px;background:#e3edf1;border-radius:99px;overflow:hidden}.prog>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#098b91,#23b992);transition:width .3s}
+.practice-card{scroll-margin-top:87px}.work-editor{display:block;width:100%;min-height:185px;max-height:460px;resize:vertical;padding:17px 19px;color:#183f59;background:white;border:0;font:14px/1.7 ui-monospace,Consolas,monospace;tab-size:4;outline-offset:-3px}.work-card{border:1px solid #bdd2e0;border-radius:12px;overflow:hidden;margin:18px 0}.work-status{background:#edf9f8;border-left:4px solid #078883;border-radius:0 8px 8px 0;padding:12px 15px;margin:15px 0}.work-status.warn{border-left-color:#c26a3a;background:#fff6ee}
+.grade-detail{border-radius:11px;background:#f4f9fb;border:1px solid #dce9ee;padding:12px 15px;margin-top:12px}.grade-detail table{border-collapse:collapse;width:100%;font-size:.85rem}.grade-detail td,.grade-detail th{text-align:left;border-bottom:1px solid #d9e5ec;padding:9px 6px;vertical-align:top}.grade-detail th{font-weight:800;color:#1b536c}.pass{color:#16845b;font-weight:800}.fail{color:#ae4b5b;font-weight:800}.taskscore{background:#eef3f8;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.85rem}
+.solution{background:#f7fafc;border:1px solid #d7e5ed;border-radius:11px;padding:12px 15px;margin-top:14px}.solution summary{cursor:pointer;font-weight:800;color:#1a6075}.solution pre{background:#fff;color:#163e55;border:1px solid #c7d9e4;border-radius:9px;font:13px/1.7 ui-monospace,Consolas,monospace;overflow:auto;padding:16px}
+.side-score{background:#f2f8f8;border:1px solid #d3e7e8;border-radius:10px;padding:12px;margin-top:15px}.side-score strong{font-size:1.3rem;display:block}.mutedtext{color:#58748a;font-size:.84rem}.emptyout{color:#6d8899;font-style:italic}.outputbox{min-height:50px}.pill{display:inline-flex;align-items:center;background:#ebf5f5;border-radius:100px;padding:4px 10px;font-size:.79rem;font-weight:750;color:#22696c}.initial-result{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.sidebar .side-links{display:flex;flex-wrap:wrap;gap:5px}.sidebar a{border:1px solid #dce6ea;font-size:.78rem}.case-grid{grid-template-columns:1fr}}
+@media(max-width:750px){.student-grid{grid-template-columns:1fr}.score-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrapper{padding:0 10px;margin:13px auto}.hero{padding:25px 22px}.card{padding:17px}.topinner{padding:9px}.work-editor,.out{font-size:12px;padding:12px}}
+@media print{nav.top,.sidebar,.actions2{display:none!important}.layout{display:block}.card{break-inside:auto;box-shadow:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="topinner"><a class="brand" href="../../index.html">NEU / KHOA HỌC DỮ LIỆU · BÀI 5</a><div class="toplinks"><a href="../../index.html">Trang chủ</a><a href="bai-5-bai-giang-tuong-tac.html">Bài giảng</a><a href="bai-5-quiz-tu-cham.html">Quiz tự chấm</a><a class="here" href="#dau">Bài tập tự làm</a></div></div></nav>
+
+<div class="wrapper">
+<header class="hero" id="dau">
+  <small>HỌC LIỆU TƯƠNG TÁC · CSV VÀ EXCEL</small>
+  <h1>Bài tập tự làm · 10 tình huống dữ liệu kinh doanh</h1>
+<p>5 bài điền mã và 5 bài tự viết cho NeuTech Coffee. StringIO mô phỏng tệp văn bản, BytesIO giữ nội dung XLSX trong bộ nhớ. Mỗi ví dụ chạy độc lập. Lần chạy đầu cần Internet để tải Pyodide và Pandas. Ví dụ Excel sẽ tải thêm openpyxl.</p>
+  <div class="metrics"><span>10 bài tổng hợp</span><span>5 bài điền chỗ trống (...)</span><span>5 bài tự viết theo yêu cầu</span><span>Chấm tối đa 100 điểm</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3>Điều hướng nhanh</h3>
+  <div class="side-links" id="sideLinks"></div>
+  <hr>
+  <div class="side-score"><span class="mutedtext">Điểm hiện tại</span><strong id="sideScore">0 / 100</strong><small class="mutedtext" id="sideDone">0/10 bài đã chấm</small><div class="prog"><span id="sideBar"></span></div></div>
+</aside>
+
+<main>
+  <section class="card" id="hoso">
+    <span class="eyebrow">Thông tin sinh viên</span>
+    <h2>Hồ sơ học tập</h2>
+    <p>Điền thông tin để lưu bài làm riêng cho từng mã sinh viên trên trình duyệt và đưa vào phiếu kết quả.</p>
+    <div class="student-grid">
+      <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+      <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+      <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+    </div>
+    <div class="actions2"><button type="button" id="saveProfile" class="action good">Lưu hồ sơ</button><button type="button" id="switchStudent" class="action">Đổi sinh viên</button><span class="mutedtext" id="profileMsg"></span></div>
+  </section>
+
+  <section class="card" id="tongket">
+    <span class="eyebrow">Chấm tự động</span>
+    <h2>Bảng điểm và tiến độ</h2>
+    <p>Mỗi bài tối đa 10 điểm. <b>Chạy thử</b> chạy mã với dữ liệu mẫu; <b>Chấm bài</b> thay phần dữ liệu mẫu bằng 3 bộ dữ liệu kiểm thử để chấm biến kết quả và đầu ra trên Pandas thật.</p>
+    <div class="score-cards">
+      <div class="score-card"><strong id="scoreNow">0/100</strong><small>Tổng điểm</small></div>
+      <div class="score-card"><strong id="doneNow">0/10</strong><small>Bài đã chấm</small></div>
+      <div class="score-card"><strong id="perfectNow">0/10</strong><small>Bài đạt tối đa</small></div>
+    </div>
+    <div class="prog" style="margin-top:17px"><span id="globalBar"></span></div>
+    <p class="mutedtext" id="progressMsg" style="margin-top:12px">Bạn chưa chấm bài nào.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllTop">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportTop">↓ Xuất kết quả TXT</button><button type="button" class="action" id="imageTop">▣ Xuất phiếu điểm PNG</button><button type="button" class="action" id="clearGrades">↺ Xóa điểm đã chấm</button></div>
+  </section>
+
+  <div class="sectionlabel">
+    <h2>10 bài tập tổng hợp</h2>
+<p>Giữ nguyên dữ liệu mẫu và dòng đánh dấu kết thúc. Mỗi tiêu chí chỉ có điểm khi đạt cả ba bộ kiểm thử. Biến kq chiếm 6 điểm, kết quả in chiếm 4 điểm.</p>
+  </div>
+
+  <div id="tasksContainer"></div>
+
+  <section class="card">
+    <h2>Hoàn thành bài tập</h2>
+    <p>Kiểm tra lại các bài còn thiếu và xuất phiếu kết quả TXT hoặc ảnh PNG.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllBottom">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportBottom">↓ Xuất bài làm &amp; điểm</button><button type="button" class="action" id="imageBottom">▣ Phiếu điểm PNG</button></div>
+  </section>
+</main>
+</div>
+
+<footer class="footer">NEU · Bộ học liệu CSV và Excel (Bài 5) · Dữ liệu kinh doanh giả lập phục vụ giảng dạy.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TASKS = [
+{"id": "p01", "title": "Đếm đơn trong ca", "group": "Nhận diện cấu trúc CSV", "mode": "Điền chỗ trống (...)", "desc": "Mỗi hàng sau tiêu đề là một đơn. Đếm số đơn trong chuỗi CSV nguon, kể cả khi tên món chứa dấu phẩy.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "2", "hint": "Bọc văn bản bằng StringIO trước khi đọc.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Mon\\nA,\"Trà, đào\"\\nB,Cà phê'\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\ndf = pd.read_csv(StringIO(...))\nkq = ...(df)\nprint(kq)", "solution": "df = pd.read_csv(StringIO(nguon))\nkq = len(df)\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Mon\\nA,\"Trà, đào\"\\nB,Cà phê'", "verify": "", "expected": {"kq": 2, "__output__": "2"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Mon\\nC,Sữa'", "verify": "", "expected": {"kq": 1, "__output__": "1"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Mon\\nX,A\\nY,B\\nZ,C'", "verify": "", "expected": {"kq": 3, "__output__": "3"}}]},
+{"id": "p02", "title": "Tổng số ly bán ra", "group": "Đọc dòng tiêu đề", "mode": "Điền chỗ trống (...)", "desc": "Tệp có tiêu đề Ma,Ly. Tính tổng số ly của cả ca.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "5", "hint": "Lấy tổng cột Ly, tránh đếm số dòng.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Ly\\nA1,2\\nA2,3'\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\ndf = pd.read_csv(StringIO(nguon))\nkq = int(df[...].sum())\nprint(kq)", "solution": "df = pd.read_csv(StringIO(nguon))\nkq = int(df['Ly'].sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Ly\\nA1,2\\nA2,3'", "verify": "", "expected": {"kq": 5, "__output__": "5"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Ly\\nZ,0\\nB,4'", "verify": "", "expected": {"kq": 4, "__output__": "4"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Ly\\nK,8'", "verify": "", "expected": {"kq": 8, "__output__": "8"}}]},
+{"id": "p03", "title": "Khôi phục đơn đầu", "group": "Tệp không có header", "mode": "Điền chỗ trống (...)", "desc": "Tệp không có tiêu đề gồm mã đơn và số ly. Trả về mã đơn đầu tiên dưới dạng chuỗi.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "A1", "hint": "Chỉ rõ header và đặt tên hai trường theo thứ tự.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'A1,2\\nA2,3'\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\ndf = pd.read_csv(StringIO(nguon), header=..., names=['Ma','Ly'])\nkq = df['Ma'].iloc[...]\nprint(kq)", "solution": "df = pd.read_csv(StringIO(nguon), header=None, names=['Ma','Ly'])\nkq = df['Ma'].iloc[0]\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'A1,2\\nA2,3'", "verify": "", "expected": {"kq": "A1", "__output__": "A1"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'C5,1'", "verify": "", "expected": {"kq": "C5", "__output__": "C5"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Z,3\\nY,4'", "verify": "", "expected": {"kq": "Z", "__output__": "Z"}}]},
+{"id": "p04", "title": "Tra cứu hóa đơn", "group": "Dấu phân tách và chỉ mục", "mode": "Điền chỗ trống (...)", "desc": "Chuỗi nguon dùng dấu chấm phẩy. Dùng Ma làm chỉ mục và trả số ly của đơn có mã ma.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "3", "hint": "Dùng loc với nhãn hàng và tên cột.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma;Ly\\nA;2\\nB;3'\nma = 'B'\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\ndf = pd.read_csv(StringIO(nguon), sep=..., index_col=...)\nkq = int(df.loc[..., 'Ly'])\nprint(kq)", "solution": "df = pd.read_csv(StringIO(nguon), sep=';', index_col='Ma')\nkq = int(df.loc[ma, 'Ly'])\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma;Ly\\nA;2\\nB;3'\nma = 'B'", "verify": "", "expected": {"kq": 3, "__output__": "3"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma;Ly\\nC;9\\nD;1'\nma = 'C'", "verify": "", "expected": {"kq": 9, "__output__": "9"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma;Ly\\nZ;4'\nma = 'Z'", "verify": "", "expected": {"kq": 4, "__output__": "4"}}]},
+{"id": "p05", "title": "Xuất bản giao kế toán", "group": "Xuất CSV và đọc lại", "mode": "Điền chỗ trống (...)", "desc": "Xuất df thành chuỗi CSV có tiêu đề, phân tách bằng dấu chấm phẩy, không ghi chỉ mục. Dùng xuống dòng LF và bỏ ký tự xuống dòng cuối.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "Ma;Ly\nA1;2\nA2;3", "hint": "to_csv không truyền đường dẫn trả về chuỗi. Dùng rstrip để bỏ xuống dòng cuối.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma': ['A1','A2'], 'Ly': [2,3]})\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\nkq = df.to_csv(sep=..., index=..., lineterminator='\\n').rstrip()\nprint(kq)", "solution": "kq = df.to_csv(sep=';', index=False, lineterminator='\\n').rstrip()\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma': ['A1','A2'], 'Ly': [2,3]})", "verify": "", "expected": {"kq": "Ma;Ly\nA1;2\nA2;3", "__output__": "Ma;Ly\nA1;2\nA2;3"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma':['B'], 'Ly':[0]},index=[7])", "verify": "", "expected": {"kq": "Ma;Ly\nB;0", "__output__": "Ma;Ly\nB;0"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma':['C','D'], 'Ly':[5,7]})", "verify": "", "expected": {"kq": "Ma;Ly\nC;5\nD;7", "__output__": "Ma;Ly\nC;5\nD;7"}}]},
+{"id": "p06", "title": "Doanh số theo chi nhánh", "group": "Đọc Excel theo sheet", "mode": "Tự viết mã", "desc": "Sổ XLSX so chứa các sheet HaNoi và Hue. Tính tổng cột Ly của sheet có tên trong biến cn.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "5", "hint": "Truyền biến cn vào sheet_name.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nso = BytesIO()\nwith pd.ExcelWriter(so, engine='openpyxl') as w:\n    pd.DataFrame({'Ly': [1]}).to_excel(w, sheet_name='HaNoi', index=False)\n    pd.DataFrame({'Ly': [2, 3]}).to_excel(w, sheet_name='Hue', index=False)\nso.seek(0)\ncn = 'Hue'\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã xử lý và in kq ở đây", "solution": "bang = pd.read_excel(so, sheet_name=cn)\nkq = int(bang['Ly'].sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nso = BytesIO()\nwith pd.ExcelWriter(so, engine='openpyxl') as w:\n    pd.DataFrame({'Ly': [1]}).to_excel(w, sheet_name='HaNoi', index=False)\n    pd.DataFrame({'Ly': [2, 3]}).to_excel(w, sheet_name='Hue', index=False)\nso.seek(0)\ncn = 'Hue'", "verify": "", "expected": {"kq": 5, "__output__": "5"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nso = BytesIO()\nwith pd.ExcelWriter(so, engine='openpyxl') as w:\n    pd.DataFrame({'Ly': [4, 5]}).to_excel(w, sheet_name='HaNoi', index=False)\n    pd.DataFrame({'Ly': [7]}).to_excel(w, sheet_name='Hue', index=False)\nso.seek(0)\ncn = 'HaNoi'", "verify": "", "expected": {"kq": 9, "__output__": "9"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nso = BytesIO()\nwith pd.ExcelWriter(so, engine='openpyxl') as w:\n    pd.DataFrame({'Ly': [8]}).to_excel(w, sheet_name='HaNoi', index=False)\n    pd.DataFrame({'Ly': [0, 1]}).to_excel(w, sheet_name='Hue', index=False)\nso.seek(0)\ncn = 'Hue'", "verify": "", "expected": {"kq": 1, "__output__": "1"}}]},
+{"id": "p07", "title": "Lập sổ đối soát", "group": "Ghi báo cáo nhiều sheet", "mode": "Tự viết mã", "desc": "Tạo BytesIO tên so. Ghi df vào ChiTiet và bảng một cột Ly, một hàng tổng số ly vào TongHop, theo đúng thứ tự, không ghi chỉ mục. Đọc lại tổng từ TongHop làm số nguyên kq. Hệ thống kiểm tra cả hai sheet.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "5", "hint": "Dùng chung ExcelWriter với engine openpyxl, đóng writer rồi đưa con trỏ về đầu.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma': ['A1','A2'], 'Ly': [2,3]})\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã xử lý và in kq ở đây", "solution": "so = BytesIO()\nwith pd.ExcelWriter(so, engine='openpyxl') as w:\n    df.to_excel(w, sheet_name='ChiTiet', index=False)\n    tong = pd.DataFrame({'Ly': [df['Ly'].sum()]})\n    tong.to_excel(w, sheet_name='TongHop', index=False)\nso.seek(0)\nkq = int(pd.read_excel(so, sheet_name='TongHop').loc[0, 'Ly'])\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma': ['A1','A2'], 'Ly': [2,3]})", "verify": "so.seek(0)\ntabs = pd.read_excel(so, sheet_name=None)\nassert list(tabs) == ['ChiTiet','TongHop'], 'Kiểm tra tên và thứ tự sheet'\npd.testing.assert_frame_equal(tabs['ChiTiet'],df.reset_index(drop=True),check_dtype=False)\npd.testing.assert_frame_equal(tabs['TongHop'],pd.DataFrame({'Ly':[df.Ly.sum()]}),check_dtype=False)", "expected": {"kq": 5, "__output__": "5"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma':['X'], 'Ly':[6]})", "verify": "so.seek(0)\ntabs = pd.read_excel(so, sheet_name=None)\nassert list(tabs) == ['ChiTiet','TongHop'], 'Kiểm tra tên và thứ tự sheet'\npd.testing.assert_frame_equal(tabs['ChiTiet'],df.reset_index(drop=True),check_dtype=False)\npd.testing.assert_frame_equal(tabs['TongHop'],pd.DataFrame({'Ly':[df.Ly.sum()]}),check_dtype=False)", "expected": {"kq": 6, "__output__": "6"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\ndf = pd.DataFrame({'Ma':['X','Y'], 'Ly':[0,4]})", "verify": "so.seek(0)\ntabs = pd.read_excel(so, sheet_name=None)\nassert list(tabs) == ['ChiTiet','TongHop'], 'Kiểm tra tên và thứ tự sheet'\npd.testing.assert_frame_equal(tabs['ChiTiet'],df.reset_index(drop=True),check_dtype=False)\npd.testing.assert_frame_equal(tabs['TongHop'],pd.DataFrame({'Ly':[df.Ly.sum()]}),check_dtype=False)", "expected": {"kq": 4, "__output__": "4"}}]},
+{"id": "p08", "title": "Đếm đơn chưa rõ số ly", "group": "Bỏ dòng thừa và kiểm kê ô thiếu", "mode": "Tự viết mã", "desc": "Bỏ n dòng mô tả ở đầu nguon, đọc tiêu đề rồi đếm ô thiếu trong Ly. Số 0 là dữ liệu hợp lệ.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "1", "hint": "Kết hợp skiprows, isna và sum.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Quán\\nCa 1\\nMa,Ly\\nA,\\nB,0'\nn = 2\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã xử lý và in kq ở đây", "solution": "df = pd.read_csv(StringIO(nguon), skiprows=n)\nkq = int(df['Ly'].isna().sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Quán\\nCa 1\\nMa,Ly\\nA,\\nB,0'\nn = 2", "verify": "", "expected": {"kq": 1, "__output__": "1"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ca 2\\nMa,Ly\\nC,\\nD,'\nn = 1", "verify": "", "expected": {"kq": 2, "__output__": "2"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ma,Ly\\nA1,2\\nA2,3'\nn = 0", "verify": "", "expected": {"kq": 0, "__output__": "0"}}]},
+{"id": "p09", "title": "Tính tiền sau giảm", "group": "Chọn dropna hay fillna", "mode": "Tự viết mã", "desc": "Loại đơn thiếu Tien. Giam trống nghĩa là không giảm. Tính tổng Tien trừ Giam trên các đơn hợp lệ, trả số nguyên theo nghìn đồng.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "57", "hint": "Dùng subset cho Tien rồi chỉ điền 0 vào Giam.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Tien,Giam\\n40,\\n,5\\n20,3'\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã xử lý và in kq ở đây", "solution": "df = pd.read_csv(StringIO(nguon)).dropna(subset=['Tien'])\nkq = int((df['Tien'] - df['Giam'].fillna(0)).sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Tien,Giam\\n40,\\n,5\\n20,3'", "verify": "", "expected": {"kq": 57, "__output__": "57"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Tien,Giam\\n10,2\\n30,4'", "verify": "", "expected": {"kq": 34, "__output__": "34"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Tien,Giam\\n,4\\n12,'", "verify": "", "expected": {"kq": 12, "__output__": "12"}}]},
+{"id": "p10", "title": "Chốt số ly theo tháng", "group": "Chuẩn hóa ngày và đối soát", "mode": "Tự viết mã", "desc": "Các đơn cùng năm. Đọc Ngay thành datetime, cộng số ly thuộc tháng thang và trả về số nguyên. Không có đơn thì trả 0.", "reqs": ["Lưu kết quả vào biến kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không nhập cố định kết quả."], "sampleOut": "6", "hint": "Dùng parse_dates rồi lọc theo dt.month.", "starter": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ngay,Ly\\n2026-05-31,3\\n2026-06-01,2\\n2026-06-03,4'\nthang = 6\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã xử lý và in kq ở đây", "solution": "df = pd.read_csv(StringIO(nguon), parse_dates=['Ngay'])\nkq = int(df.loc[df['Ngay'].dt.month == thang, 'Ly'].sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ngay,Ly\\n2026-05-31,3\\n2026-06-01,2\\n2026-06-03,4'\nthang = 6", "verify": "", "expected": {"kq": 6, "__output__": "6"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ngay,Ly\\n2026-05-31,3\\n2026-06-01,2\\n2026-06-03,4'\nthang = 5", "verify": "", "expected": {"kq": 3, "__output__": "3"}}, {"setup": "import pandas as pd\nfrom io import StringIO, BytesIO\nnguon = 'Ngay,Ly\\n2026-05-31,3\\n2026-06-01,2\\n2026-06-03,4'\nthang = 4", "verify": "", "expected": {"kq": 0, "__output__": "0"}}]}
+];
+
+const $ = id => document.getElementById(id);
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+$('sideLinks').innerHTML = `<a href="#hoso">Hồ sơ sinh viên</a><a href="#tongket">Bảng điểm</a>` + TASKS.map((t, i) => `<a href="#${t.id}">${String(i + 1).padStart(2, '0')}. ${escapeHtml(t.title)}</a>`).join('');
+
+$('tasksContainer').innerHTML = TASKS.map((t, i) => `
+<article class="card practice-card" id="${t.id}" data-task="${i}">
+  <div class="tags"><span class="tag">BÀI ${String(i + 1).padStart(2, '0')}</span><span class="tag level">${escapeHtml(t.group)}</span><span class="mutedtext">${escapeHtml(t.mode)}</span><span class="taskscore" data-points>10 điểm</span></div>
+  <h2>${escapeHtml(t.title)}</h2><p>${escapeHtml(t.desc)}</p>
+  <div class="case-grid">
+    <div class="case-panel"><h4>Yêu cầu thực hiện</h4><ol>${t.reqs.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ol></div>
+    <div class="case-panel"><h4>Đầu ra mẫu cần đạt</h4><pre>${escapeHtml(t.sampleOut)}</pre></div>
+  </div>
+  <div class="work-card">
+    <div class="codehead"><span>PYTHON + PANDAS · Dữ liệu mẫu + bài làm</span><span class="pill">${escapeHtml(t.mode)}</span></div>
+    <textarea class="work-editor" data-editor aria-label="Viết mã Pandas cho bài ${i + 1}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">${escapeHtml(t.starter)}</textarea>
+    <div class="outhead"><b>Đầu ra</b><span data-status>Chưa chạy</span></div>
+    <pre class="out outputbox" data-output><span class="emptyout">Nhấn “Chạy thử” để xem kết quả từ mã của bạn.</span></pre>
+  </div>
+  <p class="mutedtext">Giữ nguyên dòng <code># === KẾT THÚC DỮ LIỆU MẪU ===</code> để hệ thống tách phần dữ liệu và chấm tự động trên 3 bộ kiểm thử.</p>
+  <div class="actions2"><button type="button" class="action good" data-run>▶ Chạy thử</button><button type="button" class="action good" data-grade>✓ Chấm bài</button><button type="button" class="action" data-hint>Gợi ý</button><button type="button" class="action" data-reset>↺ Khôi phục dữ liệu mẫu</button><button type="button" class="action" data-copy>⧉ Sao chép mã</button></div>
+  <div class="work-status initial-result" data-feedback role="status" aria-live="polite"></div>
+  <div class="grade-detail initial-result" data-details></div>
+  <details class="solution"><summary>Xem lời giải mẫu và giải thích</summary><p><b>Hướng giải:</b> ${escapeHtml(t.hint)}</p><pre><code>${escapeHtml(t.solution)}</code></pre></details>
+</article>`).join('');
+
+const cards = [...document.querySelectorAll('[data-task]')];
+const profileKey = 'ds_course_student_profile_v1';
+const baseKey = 'neu_bai5_practice_v1_';
+const END_MARKER = '# === KẾT THÚC DỮ LIỆU MẪU ===';
+let profile = { fullName: '', studentId: '', classCode: '' };
+let state = {};
+let worker = null; let pending = new Map(); let seq = 0; let busy = false;
+const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const workerCode = String.raw`
+let excelReady;
+async function ensureExcel(py, source) {
+  if (!/read_excel|ExcelWriter|to_excel|openpyxl/.test(source)) return;
+  if (!excelReady) excelReady = (async () => {
+    await py.loadPackage('micropip');
+    await py.runPythonAsync("import micropip\nawait micropip.install('openpyxl==3.1.5')");
+  })();
+  try { await excelReady; } catch (error) { excelReady = null; throw error; }
+}
+let runtimePromise=null;
+async function runtime(){
+ if(!runtimePromise) runtimePromise=(async()=>{
+  importScripts('${cdn}pyodide.js');
+  const py = await loadPyodide({indexURL:'${cdn}'});
+  await py.loadPackage('pandas');
+  return py;
+ })();
+ try{return await runtimePromise}catch(err){runtimePromise=null;throw err}
+}
+function escapedPythonString(v){return JSON.stringify(v)}
+async function run(source,setup,names,verify){
+ const py=await runtime();
+ await ensureExcel(py, source + setup);
+ const program=[
+ 'import io,contextlib,json,math',
+ 'import pandas as pd',
+ 'pd.set_option("display.max_columns", None)',
+ 'pd.set_option("display.width", 1000)',
+ '_scope={"__name__":"__main__","pd":pd}',
+ '_buf=io.StringIO()',
+ 'def _safe(v):',
+ '    if v is None: return None',
+ '    if isinstance(v,(bool,int,str)): return v',
+ '    if isinstance(v,float): return None if (math.isnan(v) or math.isinf(v)) else v',
+ '    if v is pd.NA or v is pd.NaT: return None',
+ '    if isinstance(v,(pd.Timestamp,pd.Timedelta)): return str(v)',
+ '    if type(v).__module__.startswith("numpy") and hasattr(v,"tolist"): return _safe(v.tolist())',
+ '    if isinstance(v,pd.Series): return [_safe(x) for x in v.tolist()]',
+ '    if isinstance(v,pd.Index): return [_safe(x) for x in v.tolist()]',
+ '    if isinstance(v,pd.DataFrame): return _safe(v.to_dict(orient="records"))',
+ '    if isinstance(v,(list,tuple)): return [_safe(x) for x in v]',
+ '    if isinstance(v,(set,frozenset)): return sorted((_safe(x) for x in v),key=str)',
+ '    if isinstance(v,dict): return {str(k):_safe(x) for k,x in v.items()}',
+ '    return repr(v)',
+ 'try:',
+ '    exec(compile('+escapedPythonString(setup)+',"<du_lieu>","exec"),_scope)',
+ '    with contextlib.redirect_stdout(_buf):',
+ '        exec(compile('+escapedPythonString(source)+',"<bai_lam>","exec"),_scope)',
+ '    if '+escapedPythonString(verify||'')+':',
+ '        exec(compile('+escapedPythonString(verify||'')+',"<kiem_thu>","exec"),_scope)',
+ '    _result={"ok":True,"output":_buf.getvalue(),"values":{k:_safe(_scope[k]) if k in _scope else None for k in '+JSON.stringify(names)+'}}',
+ 'except Exception as exc:',
+ '    _result={"ok":False,"output":_buf.getvalue(),"error":type(exc).__name__+": "+str(exc)}',
+ 'json.dumps(_result,ensure_ascii=False,allow_nan=False)'
+ ].join('\n');
+ return JSON.parse(await py.runPythonAsync(program));
+}
+onmessage=async e=>{
+ const {id,code,setup,names,verify}=e.data;
+ try{postMessage({id,result:await run(code,setup,names,verify)})}
+ catch(err){postMessage({id,error:String(err?.message||err)})}
+};
+`;
+
+const storage = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function key() { return baseKey + (profile.studentId.trim() || 'guest').replace(/[^0-9a-zA-Z_-]/g, '_'); }
+function restore() { try { return JSON.parse(storage.get(key()) || '{}') || {}; } catch { return {}; } }
+function save() { storage.set(key(), JSON.stringify(state)); }
+function resetWorker() { if (worker) { worker.terminate(); worker = null; } for (const [, item] of pending) { clearTimeout(item.timeout); item.reject(new Error('Bộ chạy đã được khởi tạo lại.')); } pending.clear(); }
+function getWorker() {
+  if (!worker) {
+    const blob = new Blob([workerCode], { type: 'text/javascript' }), url = URL.createObjectURL(blob);
+    worker = new Worker(url); URL.revokeObjectURL(url);
+    worker.onmessage = e => { const { id, result, error } = e.data; const item = pending.get(id); if (!item) return; clearTimeout(item.timeout); pending.delete(id); error ? item.reject(new Error(error)) : item.resolve(result); };
+    worker.onerror = () => resetWorker();
+  }
+  return worker;
+}
+function callPython(code, setup, names, verify = '') {
+  return new Promise((resolve, reject) => {
+    const id = ++seq, w = getWorker();
+    const timeout = setTimeout(() => { reject(new Error('Chương trình chạy quá lâu hoặc chưa kết nối được Pyodide CDN.')); resetWorker(); }, 300000);
+    pending.set(id, { resolve, reject, timeout });
+    w.postMessage({ id, code, setup, names, verify });
+  });
+}
+const normalOutput = s => String(s ?? '').replace(/\r\n/g, '\n').trimEnd();
+function equal(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function current(i) { return state[TASKS[i].id] || { code: TASKS[i].starter, grade: null }; }
+function solutionPart(fullCode) {
+  const lines = String(fullCode).replace(/\r\n/g, '\n').split('\n');
+  const index = lines.findIndex(line => line.trim() === END_MARKER);
+  if (index < 0) throw new Error('Không tìm thấy dòng kết thúc dữ liệu mẫu.');
+  return lines.slice(index + 1).join('\n');
+}
+function message(card, contents, warning) { const el = card.querySelector('[data-feedback]'); el.classList.remove('initial-result'); el.classList.toggle('warn', !!warning); el.textContent = contents; }
+function showGradeDetails(card, grade) {
+  const lines = grade.items.map(item => `<tr><td>${escapeHtml(item.label)}</td><td class="${item.ok ? 'pass' : 'fail'}">${item.ok ? 'Đạt' : 'Chưa đạt'}</td><td>${item.points}/${item.max}</td><td>${escapeHtml(item.note || '')}</td></tr>`);
+  const d = card.querySelector('[data-details]'); d.classList.remove('initial-result');
+  d.innerHTML = '<b>Chi tiết chấm trên 3 bộ dữ liệu</b><table><thead><tr><th>Tiêu chí</th><th>Kết quả</th><th>Điểm</th><th>Nhận xét</th></tr></thead><tbody>' + lines.join('') + '</tbody></table>';
+}
+function renderTotals() {
+  let score = 0, done = 0, perfect = 0;
+  TASKS.forEach(t => { const entry = state[t.id] || {}; if (entry.grade && entry.grade.signature === entry.code) { score += entry.grade.points; done++; if (entry.grade.points === 10) perfect++; } });
+  $('scoreNow').textContent = score + '/100'; $('doneNow').textContent = done + '/10'; $('perfectNow').textContent = perfect + '/10';
+  $('sideScore').textContent = score + ' / 100'; $('sideDone').textContent = done + '/10 bài đã chấm';
+  $('sideBar').style.width = (done * 10) + '%'; $('globalBar').style.width = (done * 10) + '%';
+  $('progressMsg').textContent = done === 10 ? 'Đã chấm đủ 10 bài. Tổng điểm: ' + score + '/100.' : 'Đã chấm ' + done + '/10 bài; còn ' + (10 - done) + ' bài chưa chấm.';
+  cards.forEach((card, i) => { const entry = current(i); card.querySelector('[data-points]').textContent = entry.grade && entry.grade.signature === entry.code ? entry.grade.points + '/10 điểm' : '10 điểm'; });
+}
+function loadProfile() {
+  try { profile = JSON.parse(storage.get(profileKey) || '{}') || {}; } catch { profile = {}; }
+  profile = { fullName: profile.fullName || '', studentId: profile.studentId || '', classCode: profile.classCode || '' };
+  $('studentName').value = profile.fullName; $('studentId').value = profile.studentId; $('classCode').value = profile.classCode;
+}
+function saveProfile() {
+  profile = { fullName: $('studentName').value.trim(), studentId: $('studentId').value.trim(), classCode: $('classCode').value.trim() };
+  storage.set(profileKey, JSON.stringify(profile)); state = restore(); populate();
+  $('profileMsg').textContent = 'Đã lưu và mở bài làm của ' + (profile.studentId || 'khách') + '.';
+}
+function populate() {
+  cards.forEach((card, i) => {
+    const entry = current(i);
+    card.querySelector('[data-editor]').value = typeof entry.code === 'string' ? entry.code : TASKS[i].starter;
+    card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.';
+    card.querySelector('[data-status]').textContent = 'Chưa chạy';
+    card.querySelector('[data-feedback]').classList.add('initial-result');
+    card.querySelector('[data-details]').classList.add('initial-result');
+    if (entry.grade && entry.grade.signature === entry.code) { message(card, 'Lần chấm gần nhất: ' + entry.grade.points + '/10 điểm.'); showGradeDetails(card, entry.grade); }
+  });
+  renderTotals();
+}
+async function withBusy(cb) {
+  if (busy) return; busy = true;
+  document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = true);
+  try { await cb(); } finally { busy = false; document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = false); }
+}
+async function runOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chạy'; o.textContent = 'Đang chuẩn bị Pyodide + Pandas…';
+  try {
+    const res = await callPython(code, '', t.criteria.filter(c => c.field !== '__output__').map(c => c.field));
+    o.textContent = res.output || '(Không có lệnh in kết quả)';
+    if (!res.ok) { o.textContent += (res.output ? '\n' : '') + res.error; card.querySelector('[data-status]').textContent = 'Lỗi trong chương trình'; message(card, 'Cần sửa lỗi rồi chạy lại: ' + res.error, true); }
+    else { card.querySelector('[data-status]').textContent = 'Đã chạy'; message(card, 'Chương trình đã chạy. Dùng “Chấm bài” để kiểm tra trên 3 bộ dữ liệu.', false); }
+  } catch (err) { o.textContent = String(err.message || err); card.querySelector('[data-status]').textContent = 'Không chạy được'; message(card, 'Không thực thi được mã lúc này (cần Internet cho Pyodide CDN).', true); }
+}
+async function gradeOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chấm'; message(card, 'Đang kiểm tra chương trình trên 3 bộ dữ liệu...', false);
+  const names = t.criteria.filter(c => c.field !== '__output__').map(c => c.field);
+  const out = [];
+  try {
+    const solution = solutionPart(code);
+    for (const test of t.testcases) out.push(await callPython(solution, test.setup, names, test.verify || ''));
+  } catch (err) { message(card, 'Chưa thể chấm bài: ' + String(err.message || err), true); card.querySelector('[data-status]').textContent = 'Chưa chấm'; return false; }
+  o.textContent = out[0].output || '(Không có lệnh in kết quả)';
+  if (!out[0].ok) o.textContent += (out[0].output ? '\n' : '') + out[0].error;
+  const items = t.criteria.map(c => {
+    let passed = 0;
+    for (let j = 0; j < t.testcases.length; j++) {
+      const result = out[j], expected = t.testcases[j].expected[c.field];
+      if (!result.ok) continue;
+      const got = c.field === '__output__' ? normalOutput(result.output) : (result.values || {})[c.field];
+      if (c.field === '__output__' ? normalOutput(got) === normalOutput(expected) : equal(got, expected)) passed++;
+    }
+    return { label: c.label, ok: passed === t.testcases.length, points: passed === t.testcases.length ? c.points : 0, max: c.points, note: passed + '/3 bộ dữ liệu đạt' };
+  });
+  const points = items.reduce((a, x) => a + x.points, 0);
+  const grade = { points, items, signature: code, gradedAt: new Date().toISOString() };
+  state[t.id] = { code, grade }; save(); showGradeDetails(card, grade);
+  message(card, 'Kết quả: ' + points + '/10 điểm · ' + items.filter(x => x.ok).length + '/' + items.length + ' tiêu chí đạt.', points < 10);
+  card.querySelector('[data-status]').textContent = 'Đã chấm'; renderTotals(); return true;
+}
+
+function bind() {
+  $('saveProfile').addEventListener('click', saveProfile);
+  $('switchStudent').addEventListener('click', () => { $('studentName').value = ''; $('studentId').value = ''; $('classCode').value = ''; saveProfile(); });
+  cards.forEach((card, i) => {
+    const editor = card.querySelector('[data-editor]');
+    editor.addEventListener('input', () => { state[TASKS[i].id] = { code: editor.value, grade: null }; save(); card.querySelector('[data-feedback]').classList.add('initial-result'); card.querySelector('[data-details]').classList.add('initial-result'); card.querySelector('[data-status]').textContent = 'Mã đã sửa'; renderTotals(); });
+    editor.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); editor.dispatchEvent(new Event('input')); } });
+    card.querySelector('[data-run]').addEventListener('click', () => withBusy(() => runOne(i)));
+    card.querySelector('[data-grade]').addEventListener('click', () => withBusy(() => gradeOne(i)));
+    card.querySelector('[data-hint]').addEventListener('click', () => message(card, 'Gợi ý: ' + TASKS[i].hint, false));
+    card.querySelector('[data-reset]').addEventListener('click', () => { if (!confirm('Khôi phục phần dữ liệu mẫu và xóa mã đã viết?')) return; editor.value = TASKS[i].starter; editor.dispatchEvent(new Event('input')); card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.'; });
+    card.querySelector('[data-copy]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(editor.value); message(card, 'Đã sao chép mã.'); } catch { editor.focus(); editor.select(); message(card, 'Đã chọn mã để bạn sao chép.'); } });
+  });
+  const gradeAll = () => withBusy(async () => { for (let i = 0; i < TASKS.length; i++) { const did = await gradeOne(i); if (!did) break; } $('tongket').scrollIntoView({ behavior: 'smooth' }); });
+  $('gradeAllTop').addEventListener('click', gradeAll); $('gradeAllBottom').addEventListener('click', gradeAll);
+  $('clearGrades').addEventListener('click', () => { if (!confirm('Xóa điểm đã chấm của sinh viên này?')) return; Object.keys(state).forEach(k => { if (state[k]) state[k].grade = null; }); save(); populate(); });
+  $('exportTop').addEventListener('click', exportTxt); $('exportBottom').addEventListener('click', exportTxt);
+  $('imageTop').addEventListener('click', exportPNG); $('imageBottom').addEventListener('click', exportPNG);
+}
+
+function makeReport() {
+  const lines = ['BÀI 5 - BÀI TẬP TỰ LÀM PANDAS', 'Họ và tên: ' + profile.fullName, 'Mã sinh viên: ' + profile.studentId, 'Mã lớp: ' + profile.classCode, 'Ngày xuất: ' + new Date().toLocaleString('vi-VN'), ''];
+  let total = 0;
+  TASKS.forEach((t, i) => { const e = current(i), valid = e.grade && e.grade.signature === e.code, p = valid ? e.grade.points : 0; total += p; lines.push('BÀI ' + String(i + 1).padStart(2, '0') + ': ' + t.title + ' | ' + (valid ? p + '/10' : 'Chưa chấm')); lines.push(e.code || t.starter); lines.push(''); });
+  lines.splice(6, 0, 'TỔNG ĐIỂM: ' + total + '/100'); return lines.join('\n');
+}
+function downloadBlob(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); }
+function exportTxt() { downloadBlob(new Blob(['\ufeff' + makeReport()], { type: 'text/plain;charset=utf-8' }), 'bai5_bai_tap_tu_lam_' + (profile.studentId || 'guest') + '.txt'); }
+function exportPNG() {
+  const rows = TASKS.map((t, i) => {
+    const e = current(i), isGraded = !!(e.grade && e.grade.signature === e.code);
+    return { title: t.title, isGraded, pts: isGraded ? e.grade.points : 0, max: 10 };
+  });
+  const doneCount = rows.filter(r => r.isGraded).length;
+  if (!doneCount) { alert('Hãy chấm ít nhất một bài trước khi xuất phiếu điểm ảnh.'); return; }
+  const got = rows.reduce((s, r) => s + r.pts, 0);
+  const perfectCount = rows.filter(r => r.isGraded && r.pts === r.max).length;
+  const heading = 'PHIẾU ĐIỂM TỔNG KẾT · BÀI TẬP BÀI 5';
+  const stats = [
+    ['Tổng điểm', got + '/100'],
+    ['Đã chấm', doneCount + '/' + TASKS.length + ' bài'],
+    ['Đạt tối đa', perfectCount + '/' + TASKS.length + ' bài'],
+    ['Trạng thái', doneCount === TASKS.length ? 'Hoàn thành' : 'Đang làm']
+  ];
+  const tableY = 514, rowStep = 46, tableH = 128 + TASKS.length * rowStep;
+  const H = tableY + tableH + 58;
+  const W = 1600, left = 70, inner = W - 140;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f1f6fb'; ctx.fillRect(0, 0, W, H);
+  function block(x, y, w, h, fill, r = 20) { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+  function line(text, x, y, size = 22, color = '#163c56', weight = '400', maxWidth) {
+    ctx.font = `${weight} ${size}px Arial, sans-serif`; ctx.fillStyle = color;
+    let shown = String(text);
+    if (maxWidth) { while (ctx.measureText(shown).width > maxWidth && shown.length > 3) shown = shown.slice(0, -2); if (shown !== String(text)) shown = shown.replace(/\s+$/, '') + '…'; }
+    ctx.fillText(shown, x, y);
+  }
+  block(left, 38, inner, 164, '#123754', 24);
+  line(heading, left + 34, 100, 41, '#ffffff', '700', inner - 68);
+  line('Bài 5 · Nhập và lưu trữ dữ liệu với Python', left + 34, 144, 23, '#d9f1ff');
+  line('Thời điểm xuất: ' + new Date().toLocaleString('vi-VN'), left + 34, 179, 20, '#e2eef7');
+  block(left, 220, inner, 138, '#ffffff');
+  line('THÔNG TIN SINH VIÊN', left + 30, 260, 22, '#16516d', '700');
+  const fields = [['Họ và tên', (profile.fullName || '').trim()], ['Mã sinh viên', (profile.studentId || '').trim()], ['Mã lớp', (profile.classCode || '').trim()]];
+  fields.forEach(([key, value], i) => {
+    const x = left + 30 + i * 480;
+    line(key, x, 297, 17, '#597489', '700');
+    line(value || '(chưa nhập)', x, 327, 24, '#163c56', '700', 445);
+  });
+  const cardY = 378, cardGap = 18, cardW = (inner - cardGap * 3) / 4;
+  const tileColors = ['#e3f3ff', '#e7f7f1', '#fff1da', '#f0ecff'];
+  stats.forEach(([label, value], i) => {
+    const x = left + i * (cardW + cardGap);
+    block(x, cardY, cardW, 112, tileColors[i], 17);
+    line(label, x + 22, 422, 19, '#526b7f', '700', cardW - 40);
+    line(value, x + 22, 467, 32, '#123e59', '700', cardW - 40);
+  });
+
+  block(left, tableY, inner, tableH, '#ffffff');
+  line('ĐIỂM CHI TIẾT THEO BÀI TẬP', left + 30, tableY + 43, 25, '#154969', '700');
+  const headings = [['Bài tập', left + 30], ['Đã đạt', left + 990], ['Tối đa', left + 1120], ['Trạng thái', left + 1240]];
+  headings.forEach(([t, x]) => line(t, x, tableY + 85, 18, '#61778b', '700'));
+  rows.forEach((r, i) => {
+    const y = tableY + 118 + i * rowStep;
+    block(left + 20, y - 22, inner - 40, 35, i % 2 === 0 ? '#f0f6fa' : '#f8fbfd', 9);
+    line(String(i + 1).padStart(2, '0') + '. ' + r.title, left + 32, y + 2, 18, '#214963', '600', 910);
+    line(r.isGraded ? String(r.pts) : '—', left + 1000, y + 2, 20, r.isGraded ? '#14795d' : '#687e90', '700');
+    line(String(r.max), left + 1130, y + 2, 20, '#164e6a', '700');
+    line(r.isGraded ? 'Đã chấm' : 'Chưa chấm', left + 1240, y + 2, 18, r.isGraded ? '#14795d' : '#986a21', '700', 170);
+  });
+  line('Phiếu điểm tự động từ bài tập thực hành HTML · Chấm tự động theo tiêu chí; bài chưa chấm hiển thị dấu —.', left, H - 25, 18, '#4f6a80');
+  const cleanId = (profile.studentId || '').trim().replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40);
+  const suffix = cleanId ? '_' + cleanId : '';
+  c.toBlob(blob => { if (blob) downloadBlob(blob, 'phieu_diem_bai_tap_bai_5' + suffix + '.png'); }, 'image/png');
+}
+
+loadProfile(); state = restore(); populate(); bind();
+})();
+</script>
+</body>
+</html>
