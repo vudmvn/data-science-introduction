@@ -92,7 +92,7 @@ html[data-code-theme="dark"] .risk-card.safe{background:#132a22;border-color:#1f
 <section class="hero">
   <span class="badge">BÀI 5 · KHÓA HỌC TUẦN TỰ</span>
   <h1>Nhập và lưu trữ dữ liệu với Python</h1>
-<p>Cuối ca, NeuTech Coffee nhận dữ liệu từ máy bán hàng và sổ Excel của từng cửa hàng. Hãy đối chiếu số đơn, kiểm tra các ô trống rồi gửi một báo cáo mà kế toán có thể đọc lại.</p><p>StringIO mô phỏng tệp văn bản, BytesIO giữ nội dung XLSX trong bộ nhớ. Mỗi ví dụ chạy độc lập. Lần chạy đầu cần Internet để tải Pyodide và Pandas. Ví dụ Excel sẽ tải thêm openpyxl.</p>
+<p>Cuối ca, NeuTech Coffee nhận dữ liệu từ máy bán hàng và sổ Excel của từng cửa hàng. Hãy đối chiếu số đơn, kiểm tra các ô trống rồi gửi một báo cáo mà kế toán có thể đọc lại.</p>
   <div class="metrics"><span>10 mục học</span><span>10 câu mở khóa</span><span>20 ví dụ có Run</span><span>10 bài thực hành điền chỗ trống</span><span>8 câu tổng kết</span><span>Chứng nhận PNG</span><span>Lưu tiến độ theo mã SV</span></div>
 </section>
 
@@ -122,8 +122,12 @@ html[data-code-theme="dark"] .risk-card.safe{background:#132a22;border-color:#1f
 <h2>Nhận diện cấu trúc CSV</h2><p class="lead">Một đơn hàng chiếm mấy cột?</p>
 <div class="lesson-body">
 <div class="concept-box"><p>CSV lưu bảng dưới dạng văn bản. Dòng đầu thường chứa tên trường, các dòng sau chứa bản ghi. Dấu phẩy bên trong tên món cần nằm trong nháy kép nếu dấu phẩy cũng dùng để tách trường.</p></div>
-<div class="visual-pipeline" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px;background:#eff8fb;color:#123754"><strong>Dòng gốc</strong> → <strong>Ba trường</strong> → <span>Kiểm tra kích thước</span></div>
-<div class="business-box"><b>NeuTech Coffee</b><p>Đếm thủ công các dấu phẩy sẽ khiến quán ghi nhầm số cột. Hãy so sánh kích thước bảng với số trường dự kiến.</p></div>
+<h3>Tệp mẫu của NeuTech Coffee · <a href="don-hang.csv" download>Tải don-hang.csv</a></h3>
+<pre><code>Ma,Mon,Ly
+A1,"Trà, đào",2
+A2,Latte,3</code></pre>
+<p>Dòng đầu đặt tên cho 3 cột. Hai dòng tiếp theo ghi lại 2 đơn hàng. Trong đơn A1, dấu phẩy nằm trong nháy kép nên cả cụm “Trà, đào” thuộc cùng một ô.</p>
+<div class="responsive-table"><table class="code-walkthrough"><thead><tr><th>Ma</th><th>Mon</th><th>Ly</th></tr></thead><tbody><tr><td>A1</td><td>Trà, đào</td><td>2</td></tr><tr><td>A2</td><td>Latte</td><td>3</td></tr></tbody></table></div>
 <h3>Một dòng đại diện cho điều gì?</h3>
 <p>CSV viết tắt của Comma-Separated Values. Một trường chứa một giá trị, một bản ghi tập hợp các trường liên quan. Chẳng hạn, với dòng A1,Latte,1, ba trường lần lượt là mã đơn, tên món và số ly. Dấu phân tách do bên xuất tệp quy định. Ngoài dấu phẩy, bạn có thể gặp dấu chấm phẩy hoặc ký tự tab.</p>
 <p>CSV chỉ lưu văn bản nên phần mềm bán hàng và phần mềm kế toán có thể trao đổi dữ liệu dù dùng hai hệ thống khác nhau. Đổi lại, người nhận cần biết đơn vị tính, quy ước mã và cách ghi ngày. Chẳng hạn, con số 25 có thể là 25 đồng hoặc 25 nghìn đồng. Tệp vẫn đọc được trong cả hai trường hợp.</p>
@@ -916,7 +920,7 @@ print(df.loc[df[&#x27;Ngay&#x27;].dt.month == 6,&#x27;Ly&#x27;].sum())</code></p
 </main>
 </div>
 
-<p class="footer">Tài liệu được biên soạn dựa trên PDF Bài 5 – Nhập và lưu trữ dữ liệu với Python (19 trang). Hỗ trợ chạy mã Pandas thật qua Pyodide trên trình duyệt hoặc sao chép sang Google Colab.</p>
+<p class="footer">Tài liệu được biên soạn dựa trên PDF Bài 5 – Nhập và lưu trữ dữ liệu với Python (19 trang).</p>
 </div>
 
 <script>

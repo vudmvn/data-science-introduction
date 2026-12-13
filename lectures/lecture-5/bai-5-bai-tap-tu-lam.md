@@ -2,8 +2,6 @@
 
 [Chấm tự động](bai-5-bai-tap-tu-lam.html) · 10 bài × 10 điểm · Giữ nguyên phần dữ liệu mẫu. Mỗi tiêu chí cần đạt cả ba bộ kiểm thử. Biến kq chiếm 6 điểm, kết quả in chiếm 4 điểm.
 
-StringIO mô phỏng tệp văn bản, BytesIO giữ nội dung XLSX trong bộ nhớ. Mỗi ví dụ chạy độc lập. Lần chạy đầu cần Internet để tải Pyodide và Pandas. Ví dụ Excel sẽ tải thêm openpyxl.
-
 ## Bài 01 · Đếm đơn trong ca · Điền chỗ trống (...)
 
 Mỗi hàng sau tiêu đề là một đơn. Đếm số đơn trong chuỗi CSV nguon, kể cả khi tên món chứa dấu phẩy. Lưu kết quả vào biến kq và in bằng print(kq). Dùng dữ liệu đã cho, không nhập cố định kết quả.

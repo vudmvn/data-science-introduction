@@ -4,8 +4,6 @@
 
 Cuối ca, NeuTech Coffee nhận dữ liệu từ máy bán hàng và sổ Excel của từng cửa hàng. Hãy đối chiếu số đơn, kiểm tra các ô trống rồi gửi một báo cáo mà kế toán có thể đọc lại.
 
-StringIO mô phỏng tệp văn bản, BytesIO giữ nội dung XLSX trong bộ nhớ. Mỗi ví dụ chạy độc lập. Lần chạy đầu cần Internet để tải Pyodide và Pandas. Ví dụ Excel sẽ tải thêm openpyxl.
-
 |Mục|PDF tr.|Mã Python|
 |---|---|---|
 |01. Nhận diện cấu trúc CSV|1–4|2 ví dụ + 1 thực hành|
@@ -25,9 +23,20 @@ Một đơn hàng chiếm mấy cột?
 
 > 💡 CSV lưu bảng dưới dạng văn bản. Dòng đầu thường chứa tên trường, các dòng sau chứa bản ghi. Dấu phẩy bên trong tên món cần nằm trong nháy kép nếu dấu phẩy cũng dùng để tách trường.
 
-- **Dòng gốc** → **Ba trường** → Kiểm tra kích thước
+### Tệp mẫu của NeuTech Coffee · [Tải don-hang.csv](don-hang.csv)
 
-> 💼 **NeuTech Coffee** · Đếm thủ công các dấu phẩy sẽ khiến quán ghi nhầm số cột. Hãy so sánh kích thước bảng với số trường dự kiến.
+```csv
+Ma,Mon,Ly
+A1,"Trà, đào",2
+A2,Latte,3
+```
+
+Dòng đầu đặt tên cho 3 cột. Hai dòng tiếp theo ghi lại 2 đơn hàng. Trong đơn A1, dấu phẩy nằm trong nháy kép nên cả cụm “Trà, đào” thuộc cùng một ô.
+
+|Ma|Mon|Ly|
+|---|---|---|
+|A1|Trà, đào|2|
+|A2|Latte|3|
 
 ### Một dòng đại diện cho điều gì?
 
