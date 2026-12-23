@@ -1,0 +1,418 @@
+﻿<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12365b">
+<title>Bài 6 · Bài tập tự làm Pandas (10 bài tổng hợp)</title>
+<style>
+:root{--navy:#12365b;--navy2:#075e74;--teal:#087f86;--bg:#f3f6fa;--ink:#19334d;--muted:#577085;--line:#d6e3ed;--soft:#edf8f7;--shadow:0 6px 24px #19365112}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+a{color:var(--navy2)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ebad59;outline-offset:2px}
+h1,h2,h3,h4{line-height:1.32}h1{font-size:clamp(1.85rem,3vw,2.8rem);margin:9px 0 12px}h2{font-size:clamp(1.35rem,2.2vw,1.85rem)}h3{font-size:1.18rem;margin:10px 0 12px}.muted{color:var(--muted)}
+nav.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;box-shadow:0 3px 15px #153b5010}
+.topinner{max-width:1230px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}.brand{color:var(--navy);text-decoration:none;font-weight:850;margin-right:auto}.toplinks{display:flex;gap:7px;flex-wrap:wrap}.toplinks a{text-decoration:none;border-radius:9px;border:1px solid var(--line);padding:6px 12px;font-weight:700;font-size:.83rem;color:var(--navy)}.toplinks a.here{background:var(--navy);color:#fff}
+.wrapper{max-width:1230px;margin:26px auto 70px;padding:0 20px}.hero{background:linear-gradient(120deg,#12365b,#087a84);border-radius:20px;color:#fff;padding:35px 42px}.hero p{color:#e1f1f5;max-width:800px}.hero .metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hero .metrics span{border:1px solid #ffffff3d;background:#ffffff20;border-radius:30px;padding:5px 13px;font-size:.85rem}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start;margin-top:22px}.sidebar{position:sticky;top:82px;border:1px solid var(--line);background:white;border-radius:14px;padding:17px;max-height:calc(100vh - 100px);overflow:auto;box-shadow:var(--shadow)}.sidebar h3{margin:3px 0 12px;font-size:1rem}.sidebar a{display:block;text-decoration:none;border-radius:8px;padding:7px 9px;font-size:.88rem;color:#315776}.sidebar a:hover{background:var(--soft)}.sidebar hr{border:0;border-top:1px solid var(--line);margin:13px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.3vw,29px);box-shadow:var(--shadow);margin-bottom:17px;scroll-margin-top:85px}.eyebrow{font-size:.75rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#087c80}
+.tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.tag{border-radius:7px;background:#e8f5f4;color:#077070;font-size:.79rem;font-weight:800;padding:3px 9px}.tag.level{background:#eff4fa;color:#536d83}
+.codehead{background:#e8f2fa;padding:10px 15px;color:#1a536e;font-size:.85rem;font-weight:850;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.outhead{background:#f1f8fa;padding:8px 17px;border-top:1px solid #dae8ef;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.84rem;color:#226075}.outhead span{color:#637b8a}.out{background:#f7fbfb;color:#164555;padding:13px 20px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.65 ui-monospace,Consolas,monospace;min-height:32px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0}.case-panel{background:#f8fbfe;border:1px solid #e0eaf0;border-radius:10px;padding:16px 18px;min-width:0}.case-panel h4{margin:0 0 8px}.case-panel ol{margin:0;padding-left:19px}.case-panel li{margin:5px 0;line-height:1.7}.case-panel pre{font:13px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;tab-size:4;background:#edf5fa;padding:13px;border-radius:9px;border:1px solid #d6e5ef;color:#1e4b6a}
+.sectionlabel{background:linear-gradient(120deg,#12365b,#076c7b);border-radius:16px;color:#fff;padding:23px 28px;margin:30px 0 18px}.sectionlabel h2{color:white;margin:5px 0}.sectionlabel p{margin:4px 0;color:#e2f0f5}.footer{font-size:.86rem;color:#587187;padding:20px;text-align:center}
+.student-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.student-grid label{font-weight:750;font-size:.86rem}.student-grid input{display:block;width:100%;margin-top:7px;border:1px solid #b3c8d7;padding:11px;border-radius:9px;background:#fff}
+.actions2{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}.action{font-size:.86rem;font-weight:750;padding:8px 14px;border-radius:8px;border:1px solid #bbd2df;background:white;color:#245370}.action.good{background:#087f86;color:white;border-color:#087f86}.action:disabled{opacity:.6;cursor:wait}
+.score-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.score-card{border:1px solid var(--line);border-radius:11px;padding:14px;background:#f5f9fc}.score-card strong{font-size:1.75rem;color:var(--navy);display:block}.score-card small{color:var(--muted)}
+.prog{height:11px;background:#e3edf1;border-radius:99px;overflow:hidden}.prog>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#098b91,#23b992);transition:width .3s}
+.practice-card{scroll-margin-top:87px}.work-editor{display:block;width:100%;min-height:185px;max-height:460px;resize:vertical;padding:17px 19px;color:#183f59;background:white;border:0;font:14px/1.7 ui-monospace,Consolas,monospace;tab-size:4;outline-offset:-3px}.work-card{border:1px solid #bdd2e0;border-radius:12px;overflow:hidden;margin:18px 0}.work-status{background:#edf9f8;border-left:4px solid #078883;border-radius:0 8px 8px 0;padding:12px 15px;margin:15px 0}.work-status.warn{border-left-color:#c26a3a;background:#fff6ee}
+.grade-detail{border-radius:11px;background:#f4f9fb;border:1px solid #dce9ee;padding:12px 15px;margin-top:12px}.grade-detail table{border-collapse:collapse;width:100%;font-size:.85rem}.grade-detail td,.grade-detail th{text-align:left;border-bottom:1px solid #d9e5ec;padding:9px 6px;vertical-align:top}.grade-detail th{font-weight:800;color:#1b536c}.pass{color:#16845b;font-weight:800}.fail{color:#ae4b5b;font-weight:800}.taskscore{background:#eef3f8;border-radius:99px;padding:5px 12px;font-weight:800;font-size:.85rem}
+.solution{background:#f7fafc;border:1px solid #d7e5ed;border-radius:11px;padding:12px 15px;margin-top:14px}.solution summary{cursor:pointer;font-weight:800;color:#1a6075}.solution pre{background:#fff;color:#163e55;border:1px solid #c7d9e4;border-radius:9px;font:13px/1.7 ui-monospace,Consolas,monospace;overflow:auto;padding:16px}
+.side-score{background:#f2f8f8;border:1px solid #d3e7e8;border-radius:10px;padding:12px;margin-top:15px}.side-score strong{font-size:1.3rem;display:block}.mutedtext{color:#58748a;font-size:.84rem}.emptyout{color:#6d8899;font-style:italic}.outputbox{min-height:50px}.pill{display:inline-flex;align-items:center;background:#ebf5f5;border-radius:100px;padding:4px 10px;font-size:.79rem;font-weight:750;color:#22696c}.initial-result{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.sidebar .side-links{display:flex;flex-wrap:wrap;gap:5px}.sidebar a{border:1px solid #dce6ea;font-size:.78rem}.case-grid{grid-template-columns:1fr}}
+@media(max-width:750px){.student-grid{grid-template-columns:1fr}.score-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.wrapper{padding:0 10px;margin:13px auto}.hero{padding:25px 22px}.card{padding:17px}.topinner{padding:9px}.work-editor,.out{font-size:12px;padding:12px}}
+@media print{nav.top,.sidebar,.actions2{display:none!important}.layout{display:block}.card{break-inside:auto;box-shadow:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="topinner"><a class="brand" href="../../index.html">NEU / KHOA HỌC DỮ LIỆU · BÀI 6</a><div class="toplinks"><a href="../../index.html">Trang chủ</a><a href="bai-6-bai-giang-tuong-tac.html">Bài giảng</a><a href="bai-6-quiz-tu-cham.html">Quiz tự chấm</a><a class="here" href="#dau">Bài tập tự làm</a></div></div></nav>
+
+<div class="wrapper">
+<header class="hero" id="dau">
+  <small>HỌC LIỆU TƯƠNG TÁC · LÀM SẠCH DỮ LIỆU</small>
+  <h1>Bài tập tự làm · 10 tình huống dữ liệu kinh doanh</h1>
+<p>NeuTech Coffee gộp dữ liệu đơn hàng từ nhiều cửa hàng. Trước khi báo cáo doanh thu hoặc huấn luyện mô hình, hãy kiểm tra ô thiếu, bản ghi lặp và thang đo các cột số.</p>
+  <div class="metrics"><span>10 bài tổng hợp</span><span>10 bài tự viết mã</span><span>3 bộ kiểm thử mỗi bài</span><span>Chấm tối đa 100 điểm</span></div>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <h3>Điều hướng nhanh</h3>
+  <div class="side-links" id="sideLinks"></div>
+  <hr>
+  <div class="side-score"><span class="mutedtext">Điểm hiện tại</span><strong id="sideScore">0 / 100</strong><small class="mutedtext" id="sideDone">0/10 bài đã chấm</small><div class="prog"><span id="sideBar"></span></div></div>
+</aside>
+
+<main>
+  <section class="card" id="hoso">
+    <span class="eyebrow">Thông tin sinh viên</span>
+    <h2>Hồ sơ học tập</h2>
+    <p>Điền thông tin để lưu bài làm riêng cho từng mã sinh viên trên trình duyệt và đưa vào phiếu kết quả.</p>
+    <div class="student-grid">
+      <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+      <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+      <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+    </div>
+    <div class="actions2"><button type="button" id="saveProfile" class="action good">Lưu hồ sơ</button><button type="button" id="switchStudent" class="action">Đổi sinh viên</button><span class="mutedtext" id="profileMsg"></span></div>
+  </section>
+
+  <section class="card" id="tongket">
+    <span class="eyebrow">Chấm tự động</span>
+    <h2>Bảng điểm và tiến độ</h2>
+    <p>Mỗi bài tối đa 10 điểm. <b>Chạy thử</b> chạy mã với dữ liệu mẫu; <b>Chấm bài</b> thay phần dữ liệu mẫu bằng 3 bộ dữ liệu kiểm thử để chấm biến kết quả và đầu ra trên Pandas thật.</p>
+    <div class="score-cards">
+      <div class="score-card"><strong id="scoreNow">0/100</strong><small>Tổng điểm</small></div>
+      <div class="score-card"><strong id="doneNow">0/10</strong><small>Bài đã chấm</small></div>
+      <div class="score-card"><strong id="perfectNow">0/10</strong><small>Bài đạt tối đa</small></div>
+    </div>
+    <div class="prog" style="margin-top:17px"><span id="globalBar"></span></div>
+    <p class="mutedtext" id="progressMsg" style="margin-top:12px">Bạn chưa chấm bài nào.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllTop">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportTop">↓ Xuất kết quả TXT</button><button type="button" class="action" id="imageTop">▣ Xuất phiếu điểm PNG</button><button type="button" class="action" id="clearGrades">↺ Xóa điểm đã chấm</button></div>
+  </section>
+
+  <div class="sectionlabel">
+    <h2>10 bài tập tổng hợp</h2>
+<p>Giữ nguyên dữ liệu mẫu và dòng đánh dấu kết thúc. Mỗi tiêu chí chỉ có điểm khi đạt cả ba bộ kiểm thử. Biến kq chiếm 6 điểm, kết quả in chiếm 4 điểm.</p>
+  </div>
+
+  <div id="tasksContainer"></div>
+
+  <section class="card">
+    <h2>Hoàn thành bài tập</h2>
+    <p>Kiểm tra lại các bài còn thiếu và xuất phiếu kết quả TXT hoặc ảnh PNG.</p>
+    <div class="actions2"><button type="button" class="action good" id="gradeAllBottom">✓ Chấm toàn bộ</button><button type="button" class="action" id="exportBottom">↓ Xuất bài làm &amp; điểm</button><button type="button" class="action" id="imageBottom">▣ Phiếu điểm PNG</button></div>
+  </section>
+</main>
+</div>
+
+<footer class="footer">NEU · Bộ học liệu làm sạch và chuẩn bị dữ liệu (Bài 6) · Dữ liệu kinh doanh giả lập phục vụ giảng dạy.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+const TASKS = [{"id": "p01", "title": "Quy đổi sentinel", "group": "Nhận diện thiếu", "mode": "Tự viết mã", "desc": "Quy đổi chuỗi rỗng và -999 thành NA rồi đếm ô thiếu.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "3", "hint": "Dùng replace trước isna().", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([5,'',None,-999])\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=int(s.replace({'':pd.NA,-999:pd.NA}).isna().sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([5,'',None,-999])", "verify": "", "expected": {"kq": 3, "__output__": "3"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([0,1,-999])", "verify": "", "expected": {"kq": 1, "__output__": "1"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series(['',None,7,''])", "verify": "", "expected": {"kq": 3, "__output__": "3"}}]}, {"id": "p02", "title": "Đếm toàn bảng", "group": "Kiểm kê thiếu", "mode": "Tự viết mã", "desc": "Đếm tổng ô thiếu trong DataFrame.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "3", "hint": "Cộng số thiếu theo cột rồi cộng lần nữa.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Ma':['A','B'],'Gia':[20,None],'Khu':[None,None]})\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=int(df.isna().sum().sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Ma':['A','B'],'Gia':[20,None],'Khu':[None,None]})", "verify": "", "expected": {"kq": 3, "__output__": "3"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'A':[1,2],'B':[3,4]})", "verify": "", "expected": {"kq": 0, "__output__": "0"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'A':[None,None,1],'B':[None,2,3]})", "verify": "", "expected": {"kq": 3, "__output__": "3"}}]}, {"id": "p03", "title": "Giữ dòng đủ thông tin", "group": "Loại bỏ thiếu", "mode": "Tự viết mã", "desc": "Bảng có ba cột. Đếm số dòng có ít nhất hai ô có dữ liệu.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "2", "hint": "thresh là số ô có dữ liệu tối thiểu.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'A':[1,2,None],'B':[3,None,None],'C':[4,5,6]})\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=len(df.dropna(thresh=2))\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'A':[1,2,None],'B':[3,None,None],'C':[4,5,6]})", "verify": "", "expected": {"kq": 2, "__output__": "2"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'A':[1,None],'B':[2,None],'C':[3,None]})", "verify": "", "expected": {"kq": 1, "__output__": "1"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'A':[None,1,2],'B':[3,4,None],'C':[5,None,6]})", "verify": "", "expected": {"kq": 3, "__output__": "3"}}]}, {"id": "p04", "title": "Điền trung vị", "group": "Thay thế thiếu", "mode": "Tự viết mã", "desc": "Điền ô thiếu trong cột số bằng trung vị, trả danh sách sau điền.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "[20.0, 30.0, 25.0]", "hint": "median bền trước ngoại lệ hơn mean.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([20,30,None])\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=s.fillna(s.median()).tolist()\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([20,30,None])", "verify": "", "expected": {"kq": [20.0, 30.0, 25.0], "__output__": "[20.0, 30.0, 25.0]"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([10,None,100,30])", "verify": "", "expected": {"kq": [10.0, 30.0, 100.0, 30.0], "__output__": "[10.0, 30.0, 100.0, 30.0]"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([None,5,15])", "verify": "", "expected": {"kq": [10.0, 5.0, 15.0], "__output__": "[10.0, 5.0, 15.0]"}}]}, {"id": "p05", "title": "Điền nhóm phổ biến", "group": "Thay thế thiếu", "mode": "Tự viết mã", "desc": "Điền tên khu vực thiếu bằng mode rồi trả danh sách.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "['Bắc', 'Nam', 'Bắc', 'Bắc']", "hint": "mode().iloc[0] lấy giá trị phổ biến đầu tiên.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series(['Bắc','Nam','Bắc',None])\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=s.fillna(s.mode().iloc[0]).tolist()\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series(['Bắc','Nam','Bắc',None])", "verify": "", "expected": {"kq": ["Bắc", "Nam", "Bắc", "Bắc"], "__output__": "['Bắc', 'Nam', 'Bắc', 'Bắc']"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series(['Nam',None,'Nam','Bắc'])", "verify": "", "expected": {"kq": ["Nam", "Nam", "Nam", "Bắc"], "__output__": "['Nam', 'Nam', 'Nam', 'Bắc']"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series(['Huế','Huế',None])", "verify": "", "expected": {"kq": ["Huế", "Huế", "Huế"], "__output__": "['Huế', 'Huế', 'Huế']"}}]}, {"id": "p06", "title": "Điền theo phía trước", "group": "Điền theo thứ tự", "mode": "Tự viết mã", "desc": "Dùng giá trị có mặt gần nhất phía trước rồi trả danh sách.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "[10, 10, 30]", "hint": "Giá trị đầu còn thiếu nếu không có phần tử trước.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([10,None,30])\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=[None if pd.isna(x) else int(x) for x in s.ffill().tolist()]\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([10,None,30])", "verify": "", "expected": {"kq": [10, 10, 30], "__output__": "[10, 10, 30]"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([None,2,None,4])", "verify": "", "expected": {"kq": [null, 2, 2, 4], "__output__": "[None, 2, 2, 4]"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ns=pd.Series([1,None,None,5])", "verify": "", "expected": {"kq": [1, 1, 1, 5], "__output__": "[1, 1, 1, 5]"}}]}, {"id": "p07", "title": "Đếm bản ghi trùng", "group": "Phát hiện trùng", "mode": "Tự viết mã", "desc": "Đếm bản ghi trùng theo Khach và Mon, bỏ qua mã tự sinh.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "1", "hint": "duplicated mặc định giữ bản đầu.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Khach':['Minh','Lan','Minh'],'Mon':['Trà','Sữa','Trà']})\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "kq=int(df.duplicated(subset=['Khach','Mon']).sum())\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Khach':['Minh','Lan','Minh'],'Mon':['Trà','Sữa','Trà']})", "verify": "", "expected": {"kq": 1, "__output__": "1"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Khach':['A','B'],'Mon':['X','Y']})", "verify": "", "expected": {"kq": 0, "__output__": "0"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Khach':['A','A','A'],'Mon':['X','X','X']})", "verify": "", "expected": {"kq": 2, "__output__": "2"}}]}, {"id": "p08", "title": "Giữ bản ghi cuối", "group": "Loại trùng", "mode": "Tự viết mã", "desc": "Loại trùng theo Khach sau khi bỏ khoảng trắng và thống nhất hoa thường; giữ bản cuối, trả mã còn lại.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "['B', 'C']", "hint": "Chuẩn hóa chuỗi trước khi xét trùng.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Ma':['A','B','C'],'Khach':['Minh','Lan',' minh ']})\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "df['Key']=df['Khach'].str.strip().str.casefold()\nkq=df.drop_duplicates(subset=['Key'],keep='last')['Ma'].tolist()\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Ma':['A','B','C'],'Khach':['Minh','Lan',' minh ']})", "verify": "", "expected": {"kq": ["B", "C"], "__output__": "['B', 'C']"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Ma':['X','Y'],'Khach':['A','a']})", "verify": "", "expected": {"kq": ["Y"], "__output__": "['Y']"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\ndf=pd.DataFrame({'Ma':['P','Q','R'],'Khach':['An','Bình','Chi']})", "verify": "", "expected": {"kq": ["P", "Q", "R"], "__output__": "['P', 'Q', 'R']"}}]}, {"id": "p09", "title": "Tính Min–Max", "group": "Chuẩn hóa số", "mode": "Tự viết mã", "desc": "Fit MinMaxScaler trên dãy điểm, trả giá trị tại vị trí idx làm tròn hai chữ số.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "0.29", "hint": "Min và max được học từ dãy đã cho.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[30,50,70,90,100]; idx=1\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "z=MinMaxScaler().fit_transform(pd.DataFrame({'v':values}))[:,0]\nkq=round(float(z[idx]),2)\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[30,50,70,90,100]; idx=1", "verify": "", "expected": {"kq": 0.29, "__output__": "0.29"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[0,10,20]; idx=2", "verify": "", "expected": {"kq": 1.0, "__output__": "1.0"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[5,15,25]; idx=0", "verify": "", "expected": {"kq": 0.0, "__output__": "0.0"}}]}, {"id": "p10", "title": "Tính Z-score", "group": "Chuẩn hóa số", "mode": "Tự viết mã", "desc": "Fit StandardScaler trên dãy điểm, trả z-score tại idx làm tròn hai chữ số.", "reqs": ["Lưu kết quả vào kq và in bằng print(kq).", "Dùng dữ liệu đã cho, không ghi cố định đáp án."], "sampleOut": "-1.48", "hint": "StandardScaler dùng std với ddof=0.", "starter": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[30,50,70,90,100]; idx=0\n# === KẾT THÚC DỮ LIỆU MẪU ===\n\n# Viết mã tại đây\n", "solution": "z=StandardScaler().fit_transform(pd.DataFrame({'v':values}))[:,0]\nkq=round(float(z[idx]),2)\nprint(kq)", "criteria": [{"field": "kq", "label": "Giá trị kq", "points": 6}, {"field": "__output__", "label": "Kết quả in", "points": 4}], "testcases": [{"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[30,50,70,90,100]; idx=0", "verify": "", "expected": {"kq": -1.48, "__output__": "-1.48"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[0,10,20]; idx=1", "verify": "", "expected": {"kq": 0.0, "__output__": "0.0"}}, {"setup": "import pandas as pd\nfrom sklearn.preprocessing import MinMaxScaler, StandardScaler\nvalues=[10,20,30,40]; idx=3", "verify": "", "expected": {"kq": 1.34, "__output__": "1.34"}}]}];
+
+const $ = id => document.getElementById(id);
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+$('sideLinks').innerHTML = `<a href="#hoso">Hồ sơ sinh viên</a><a href="#tongket">Bảng điểm</a>` + TASKS.map((t, i) => `<a href="#${t.id}">${String(i + 1).padStart(2, '0')}. ${escapeHtml(t.title)}</a>`).join('');
+
+$('tasksContainer').innerHTML = TASKS.map((t, i) => `
+<article class="card practice-card" id="${t.id}" data-task="${i}">
+  <div class="tags"><span class="tag">BÀI ${String(i + 1).padStart(2, '0')}</span><span class="tag level">${escapeHtml(t.group)}</span><span class="mutedtext">${escapeHtml(t.mode)}</span><span class="taskscore" data-points>10 điểm</span></div>
+  <h2>${escapeHtml(t.title)}</h2><p>${escapeHtml(t.desc)}</p>
+  <div class="case-grid">
+    <div class="case-panel"><h4>Yêu cầu thực hiện</h4><ol>${t.reqs.map(r => `<li>${escapeHtml(r)}</li>`).join('')}</ol></div>
+    <div class="case-panel"><h4>Đầu ra mẫu cần đạt</h4><pre>${escapeHtml(t.sampleOut)}</pre></div>
+  </div>
+  <div class="work-card">
+    <div class="codehead"><span>PYTHON + PANDAS · Dữ liệu mẫu + bài làm</span><span class="pill">${escapeHtml(t.mode)}</span></div>
+    <textarea class="work-editor" data-editor aria-label="Viết mã Pandas cho bài ${i + 1}" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off">${escapeHtml(t.starter)}</textarea>
+    <div class="outhead"><b>Đầu ra</b><span data-status>Chưa chạy</span></div>
+    <pre class="out outputbox" data-output><span class="emptyout">Nhấn “Chạy thử” để xem kết quả từ mã của bạn.</span></pre>
+  </div>
+  <p class="mutedtext">Giữ nguyên dòng <code># === KẾT THÚC DỮ LIỆU MẪU ===</code> để hệ thống tách phần dữ liệu và chấm tự động trên 3 bộ kiểm thử.</p>
+  <div class="actions2"><button type="button" class="action good" data-run>▶ Chạy thử</button><button type="button" class="action good" data-grade>✓ Chấm bài</button><button type="button" class="action" data-hint>Gợi ý</button><button type="button" class="action" data-reset>↺ Khôi phục dữ liệu mẫu</button><button type="button" class="action" data-copy>⧉ Sao chép mã</button></div>
+  <div class="work-status initial-result" data-feedback role="status" aria-live="polite"></div>
+  <div class="grade-detail initial-result" data-details></div>
+  <details class="solution"><summary>Xem lời giải mẫu và giải thích</summary><p><b>Hướng giải:</b> ${escapeHtml(t.hint)}</p><pre><code>${escapeHtml(t.solution)}</code></pre></details>
+</article>`).join('');
+
+const cards = [...document.querySelectorAll('[data-task]')];
+const profileKey = 'ds_course_student_profile_v1';
+const baseKey = 'neu_bai6_practice_v1_';
+const END_MARKER = '# === KẾT THÚC DỮ LIỆU MẪU ===';
+let profile = { fullName: '', studentId: '', classCode: '' };
+let state = {};
+let worker = null; let pending = new Map(); let seq = 0; let busy = false;
+const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+const workerCode = String.raw`
+let excelReady;
+async function ensureExcel(py, source) {
+  if (!/read_excel|ExcelWriter|to_excel|openpyxl/.test(source)) return;
+  if (!excelReady) excelReady = (async () => {
+    await py.loadPackage('micropip');
+    await py.runPythonAsync("import micropip\nawait micropip.install('openpyxl==3.1.5')");
+  })();
+  try { await excelReady; } catch (error) { excelReady = null; throw error; }
+}
+let runtimePromise=null;
+async function runtime(){
+ if(!runtimePromise) runtimePromise=(async()=>{
+  importScripts('${cdn}pyodide.js');
+  const py = await loadPyodide({indexURL:'${cdn}'});
+  await py.loadPackage(['pandas','scikit-learn']);
+  return py;
+ })();
+ try{return await runtimePromise}catch(err){runtimePromise=null;throw err}
+}
+function escapedPythonString(v){return JSON.stringify(v)}
+async function run(source,setup,names,verify){
+ const py=await runtime();
+ await ensureExcel(py, source + setup);
+ const program=[
+ 'import io,contextlib,json,math',
+ 'import pandas as pd',
+ 'pd.set_option("display.max_columns", None)',
+ 'pd.set_option("display.width", 1000)',
+ '_scope={"__name__":"__main__","pd":pd}',
+ '_buf=io.StringIO()',
+ 'def _safe(v):',
+ '    if v is None: return None',
+ '    if isinstance(v,(bool,int,str)): return v',
+ '    if isinstance(v,float): return None if (math.isnan(v) or math.isinf(v)) else v',
+ '    if v is pd.NA or v is pd.NaT: return None',
+ '    if isinstance(v,(pd.Timestamp,pd.Timedelta)): return str(v)',
+ '    if type(v).__module__.startswith("numpy") and hasattr(v,"tolist"): return _safe(v.tolist())',
+ '    if isinstance(v,pd.Series): return [_safe(x) for x in v.tolist()]',
+ '    if isinstance(v,pd.Index): return [_safe(x) for x in v.tolist()]',
+ '    if isinstance(v,pd.DataFrame): return _safe(v.to_dict(orient="records"))',
+ '    if isinstance(v,(list,tuple)): return [_safe(x) for x in v]',
+ '    if isinstance(v,(set,frozenset)): return sorted((_safe(x) for x in v),key=str)',
+ '    if isinstance(v,dict): return {str(k):_safe(x) for k,x in v.items()}',
+ '    return repr(v)',
+ 'try:',
+ '    exec(compile('+escapedPythonString(setup)+',"<du_lieu>","exec"),_scope)',
+ '    with contextlib.redirect_stdout(_buf):',
+ '        exec(compile('+escapedPythonString(source)+',"<bai_lam>","exec"),_scope)',
+ '    if '+escapedPythonString(verify||'')+':',
+ '        exec(compile('+escapedPythonString(verify||'')+',"<kiem_thu>","exec"),_scope)',
+ '    _result={"ok":True,"output":_buf.getvalue(),"values":{k:_safe(_scope[k]) if k in _scope else None for k in '+JSON.stringify(names)+'}}',
+ 'except Exception as exc:',
+ '    _result={"ok":False,"output":_buf.getvalue(),"error":type(exc).__name__+": "+str(exc)}',
+ 'json.dumps(_result,ensure_ascii=False,allow_nan=False)'
+ ].join('\n');
+ return JSON.parse(await py.runPythonAsync(program));
+}
+onmessage=async e=>{
+ const {id,code,setup,names,verify}=e.data;
+ try{postMessage({id,result:await run(code,setup,names,verify)})}
+ catch(err){postMessage({id,error:String(err?.message||err)})}
+};
+`;
+
+const storage = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function key() { return baseKey + (profile.studentId.trim() || 'guest').replace(/[^0-9a-zA-Z_-]/g, '_'); }
+function restore() { try { return JSON.parse(storage.get(key()) || '{}') || {}; } catch { return {}; } }
+function save() { storage.set(key(), JSON.stringify(state)); }
+function resetWorker() { if (worker) { worker.terminate(); worker = null; } for (const [, item] of pending) { clearTimeout(item.timeout); item.reject(new Error('Bộ chạy đã được khởi tạo lại.')); } pending.clear(); }
+function getWorker() {
+  if (!worker) {
+    const blob = new Blob([workerCode], { type: 'text/javascript' }), url = URL.createObjectURL(blob);
+    worker = new Worker(url); URL.revokeObjectURL(url);
+    worker.onmessage = e => { const { id, result, error } = e.data; const item = pending.get(id); if (!item) return; clearTimeout(item.timeout); pending.delete(id); error ? item.reject(new Error(error)) : item.resolve(result); };
+    worker.onerror = () => resetWorker();
+  }
+  return worker;
+}
+function callPython(code, setup, names, verify = '') {
+  return new Promise((resolve, reject) => {
+    const id = ++seq, w = getWorker();
+    const timeout = setTimeout(() => { reject(new Error('Chương trình chạy quá lâu hoặc chưa kết nối được Pyodide CDN.')); resetWorker(); }, 300000);
+    pending.set(id, { resolve, reject, timeout });
+    w.postMessage({ id, code, setup, names, verify });
+  });
+}
+const normalOutput = s => String(s ?? '').replace(/\r\n/g, '\n').trimEnd();
+function equal(a, b) {
+  if (typeof a === 'number' && typeof b === 'number') return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a), Math.abs(b));
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+function current(i) { return state[TASKS[i].id] || { code: TASKS[i].starter, grade: null }; }
+function solutionPart(fullCode) {
+  const lines = String(fullCode).replace(/\r\n/g, '\n').split('\n');
+  const index = lines.findIndex(line => line.trim() === END_MARKER);
+  if (index < 0) throw new Error('Không tìm thấy dòng kết thúc dữ liệu mẫu.');
+  return lines.slice(index + 1).join('\n');
+}
+function message(card, contents, warning) { const el = card.querySelector('[data-feedback]'); el.classList.remove('initial-result'); el.classList.toggle('warn', !!warning); el.textContent = contents; }
+function showGradeDetails(card, grade) {
+  const lines = grade.items.map(item => `<tr><td>${escapeHtml(item.label)}</td><td class="${item.ok ? 'pass' : 'fail'}">${item.ok ? 'Đạt' : 'Chưa đạt'}</td><td>${item.points}/${item.max}</td><td>${escapeHtml(item.note || '')}</td></tr>`);
+  const d = card.querySelector('[data-details]'); d.classList.remove('initial-result');
+  d.innerHTML = '<b>Chi tiết chấm trên 3 bộ dữ liệu</b><table><thead><tr><th>Tiêu chí</th><th>Kết quả</th><th>Điểm</th><th>Nhận xét</th></tr></thead><tbody>' + lines.join('') + '</tbody></table>';
+}
+function renderTotals() {
+  let score = 0, done = 0, perfect = 0;
+  TASKS.forEach(t => { const entry = state[t.id] || {}; if (entry.grade && entry.grade.signature === entry.code) { score += entry.grade.points; done++; if (entry.grade.points === 10) perfect++; } });
+  $('scoreNow').textContent = score + '/100'; $('doneNow').textContent = done + '/10'; $('perfectNow').textContent = perfect + '/10';
+  $('sideScore').textContent = score + ' / 100'; $('sideDone').textContent = done + '/10 bài đã chấm';
+  $('sideBar').style.width = (done * 10) + '%'; $('globalBar').style.width = (done * 10) + '%';
+  $('progressMsg').textContent = done === 10 ? 'Đã chấm đủ 10 bài. Tổng điểm: ' + score + '/100.' : 'Đã chấm ' + done + '/10 bài; còn ' + (10 - done) + ' bài chưa chấm.';
+  cards.forEach((card, i) => { const entry = current(i); card.querySelector('[data-points]').textContent = entry.grade && entry.grade.signature === entry.code ? entry.grade.points + '/10 điểm' : '10 điểm'; });
+}
+function loadProfile() {
+  try { profile = JSON.parse(storage.get(profileKey) || '{}') || {}; } catch { profile = {}; }
+  profile = { fullName: profile.fullName || '', studentId: profile.studentId || '', classCode: profile.classCode || '' };
+  $('studentName').value = profile.fullName; $('studentId').value = profile.studentId; $('classCode').value = profile.classCode;
+}
+function saveProfile() {
+  profile = { fullName: $('studentName').value.trim(), studentId: $('studentId').value.trim(), classCode: $('classCode').value.trim() };
+  storage.set(profileKey, JSON.stringify(profile)); state = restore(); populate();
+  $('profileMsg').textContent = 'Đã lưu và mở bài làm của ' + (profile.studentId || 'khách') + '.';
+}
+function populate() {
+  cards.forEach((card, i) => {
+    const entry = current(i);
+    card.querySelector('[data-editor]').value = typeof entry.code === 'string' ? entry.code : TASKS[i].starter;
+    card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.';
+    card.querySelector('[data-status]').textContent = 'Chưa chạy';
+    card.querySelector('[data-feedback]').classList.add('initial-result');
+    card.querySelector('[data-details]').classList.add('initial-result');
+    if (entry.grade && entry.grade.signature === entry.code) { message(card, 'Lần chấm gần nhất: ' + entry.grade.points + '/10 điểm.'); showGradeDetails(card, entry.grade); }
+  });
+  renderTotals();
+}
+async function withBusy(cb) {
+  if (busy) return; busy = true;
+  document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = true);
+  try { await cb(); } finally { busy = false; document.querySelectorAll('button[data-run],button[data-grade],#gradeAllTop,#gradeAllBottom').forEach(b => b.disabled = false); }
+}
+async function runOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chạy'; o.textContent = 'Đang chuẩn bị Pyodide + Pandas…';
+  try {
+    const res = await callPython(code, '', t.criteria.filter(c => c.field !== '__output__').map(c => c.field));
+    o.textContent = res.output || '(Không có lệnh in kết quả)';
+    if (!res.ok) { o.textContent += (res.output ? '\n' : '') + res.error; card.querySelector('[data-status]').textContent = 'Lỗi trong chương trình'; message(card, 'Cần sửa lỗi rồi chạy lại: ' + res.error, true); }
+    else { card.querySelector('[data-status]').textContent = 'Đã chạy'; message(card, 'Chương trình đã chạy. Dùng “Chấm bài” để kiểm tra trên 3 bộ dữ liệu.', false); }
+  } catch (err) { o.textContent = String(err.message || err); card.querySelector('[data-status]').textContent = 'Không chạy được'; message(card, 'Không thực thi được mã lúc này (cần Internet cho Pyodide CDN).', true); }
+}
+async function gradeOne(i) {
+  const card = cards[i], t = TASKS[i], code = card.querySelector('[data-editor]').value, o = card.querySelector('[data-output]');
+  card.querySelector('[data-status]').textContent = 'Đang chấm'; message(card, 'Đang kiểm tra chương trình trên 3 bộ dữ liệu...', false);
+  const names = t.criteria.filter(c => c.field !== '__output__').map(c => c.field);
+  const out = [];
+  try {
+    const solution = solutionPart(code);
+    for (const test of t.testcases) out.push(await callPython(solution, test.setup, names, test.verify || ''));
+  } catch (err) { message(card, 'Chưa thể chấm bài: ' + String(err.message || err), true); card.querySelector('[data-status]').textContent = 'Chưa chấm'; return false; }
+  o.textContent = out[0].output || '(Không có lệnh in kết quả)';
+  if (!out[0].ok) o.textContent += (out[0].output ? '\n' : '') + out[0].error;
+  const items = t.criteria.map(c => {
+    let passed = 0;
+    for (let j = 0; j < t.testcases.length; j++) {
+      const result = out[j], expected = t.testcases[j].expected[c.field];
+      if (!result.ok) continue;
+      const got = c.field === '__output__' ? normalOutput(result.output) : (result.values || {})[c.field];
+      if (c.field === '__output__' ? normalOutput(got) === normalOutput(expected) : equal(got, expected)) passed++;
+    }
+    return { label: c.label, ok: passed === t.testcases.length, points: passed === t.testcases.length ? c.points : 0, max: c.points, note: passed + '/3 bộ dữ liệu đạt' };
+  });
+  const points = items.reduce((a, x) => a + x.points, 0);
+  const grade = { points, items, signature: code, gradedAt: new Date().toISOString() };
+  state[t.id] = { code, grade }; save(); showGradeDetails(card, grade);
+  message(card, 'Kết quả: ' + points + '/10 điểm · ' + items.filter(x => x.ok).length + '/' + items.length + ' tiêu chí đạt.', points < 10);
+  card.querySelector('[data-status]').textContent = 'Đã chấm'; renderTotals(); return true;
+}
+
+function bind() {
+  $('saveProfile').addEventListener('click', saveProfile);
+  $('switchStudent').addEventListener('click', () => { $('studentName').value = ''; $('studentId').value = ''; $('classCode').value = ''; saveProfile(); });
+  cards.forEach((card, i) => {
+    const editor = card.querySelector('[data-editor]');
+    editor.addEventListener('input', () => { state[TASKS[i].id] = { code: editor.value, grade: null }; save(); card.querySelector('[data-feedback]').classList.add('initial-result'); card.querySelector('[data-details]').classList.add('initial-result'); card.querySelector('[data-status]').textContent = 'Mã đã sửa'; renderTotals(); });
+    editor.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); editor.dispatchEvent(new Event('input')); } });
+    card.querySelector('[data-run]').addEventListener('click', () => withBusy(() => runOne(i)));
+    card.querySelector('[data-grade]').addEventListener('click', () => withBusy(() => gradeOne(i)));
+    card.querySelector('[data-hint]').addEventListener('click', () => message(card, 'Gợi ý: ' + TASKS[i].hint, false));
+    card.querySelector('[data-reset]').addEventListener('click', () => { if (!confirm('Khôi phục phần dữ liệu mẫu và xóa mã đã viết?')) return; editor.value = TASKS[i].starter; editor.dispatchEvent(new Event('input')); card.querySelector('[data-output]').textContent = 'Nhấn “Chạy thử” để xem kết quả từ mã của bạn.'; });
+    card.querySelector('[data-copy]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(editor.value); message(card, 'Đã sao chép mã.'); } catch { editor.focus(); editor.select(); message(card, 'Đã chọn mã để bạn sao chép.'); } });
+  });
+  const gradeAll = () => withBusy(async () => { for (let i = 0; i < TASKS.length; i++) { const did = await gradeOne(i); if (!did) break; } $('tongket').scrollIntoView({ behavior: 'smooth' }); });
+  $('gradeAllTop').addEventListener('click', gradeAll); $('gradeAllBottom').addEventListener('click', gradeAll);
+  $('clearGrades').addEventListener('click', () => { if (!confirm('Xóa điểm đã chấm của sinh viên này?')) return; Object.keys(state).forEach(k => { if (state[k]) state[k].grade = null; }); save(); populate(); });
+  $('exportTop').addEventListener('click', exportTxt); $('exportBottom').addEventListener('click', exportTxt);
+  $('imageTop').addEventListener('click', exportPNG); $('imageBottom').addEventListener('click', exportPNG);
+}
+
+function makeReport() {
+  const lines = ['BÀI 6 - BÀI TẬP TỰ LÀM PANDAS', 'Họ và tên: ' + profile.fullName, 'Mã sinh viên: ' + profile.studentId, 'Mã lớp: ' + profile.classCode, 'Ngày xuất: ' + new Date().toLocaleString('vi-VN'), ''];
+  let total = 0;
+  TASKS.forEach((t, i) => { const e = current(i), valid = e.grade && e.grade.signature === e.code, p = valid ? e.grade.points : 0; total += p; lines.push('BÀI ' + String(i + 1).padStart(2, '0') + ': ' + t.title + ' | ' + (valid ? p + '/10' : 'Chưa chấm')); lines.push(e.code || t.starter); lines.push(''); });
+  lines.splice(6, 0, 'TỔNG ĐIỂM: ' + total + '/100'); return lines.join('\n');
+}
+function downloadBlob(blob, name) { const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 500); }
+function exportTxt() { downloadBlob(new Blob(['\ufeff' + makeReport()], { type: 'text/plain;charset=utf-8' }), 'bai6_bai_tap_tu_lam_' + (profile.studentId || 'guest') + '.txt'); }
+function exportPNG() {
+  const rows = TASKS.map((t, i) => {
+    const e = current(i), isGraded = !!(e.grade && e.grade.signature === e.code);
+    return { title: t.title, isGraded, pts: isGraded ? e.grade.points : 0, max: 10 };
+  });
+  const doneCount = rows.filter(r => r.isGraded).length;
+  if (!doneCount) { alert('Hãy chấm ít nhất một bài trước khi xuất phiếu điểm ảnh.'); return; }
+  const got = rows.reduce((s, r) => s + r.pts, 0);
+  const perfectCount = rows.filter(r => r.isGraded && r.pts === r.max).length;
+  const heading = 'PHIẾU ĐIỂM TỔNG KẾT · BÀI TẬP BÀI 6';
+  const stats = [
+    ['Tổng điểm', got + '/100'],
+    ['Đã chấm', doneCount + '/' + TASKS.length + ' bài'],
+    ['Đạt tối đa', perfectCount + '/' + TASKS.length + ' bài'],
+    ['Trạng thái', doneCount === TASKS.length ? 'Hoàn thành' : 'Đang làm']
+  ];
+  const tableY = 514, rowStep = 46, tableH = 128 + TASKS.length * rowStep;
+  const H = tableY + tableH + 58;
+  const W = 1600, left = 70, inner = W - 140;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f1f6fb'; ctx.fillRect(0, 0, W, H);
+  function block(x, y, w, h, fill, r = 20) { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); }
+  function line(text, x, y, size = 22, color = '#163c56', weight = '400', maxWidth) {
+    ctx.font = `${weight} ${size}px Arial, sans-serif`; ctx.fillStyle = color;
+    let shown = String(text);
+    if (maxWidth) { while (ctx.measureText(shown).width > maxWidth && shown.length > 3) shown = shown.slice(0, -2); if (shown !== String(text)) shown = shown.replace(/\s+$/, '') + '…'; }
+    ctx.fillText(shown, x, y);
+  }
+  block(left, 38, inner, 164, '#123754', 24);
+  line(heading, left + 34, 100, 41, '#ffffff', '700', inner - 68);
+  line('Bài 6 · Làm sạch và chuẩn bị dữ liệu', left + 34, 144, 23, '#d9f1ff');
+  line('Thời điểm xuất: ' + new Date().toLocaleString('vi-VN'), left + 34, 179, 20, '#e2eef7');
+  block(left, 220, inner, 138, '#ffffff');
+  line('THÔNG TIN SINH VIÊN', left + 30, 260, 22, '#16516d', '700');
+  const fields = [['Họ và tên', (profile.fullName || '').trim()], ['Mã sinh viên', (profile.studentId || '').trim()], ['Mã lớp', (profile.classCode || '').trim()]];
+  fields.forEach(([key, value], i) => {
+    const x = left + 30 + i * 480;
+    line(key, x, 297, 17, '#597489', '700');
+    line(value || '(chưa nhập)', x, 327, 24, '#163c56', '700', 445);
+  });
+  const cardY = 378, cardGap = 18, cardW = (inner - cardGap * 3) / 4;
+  const tileColors = ['#e3f3ff', '#e7f7f1', '#fff1da', '#f0ecff'];
+  stats.forEach(([label, value], i) => {
+    const x = left + i * (cardW + cardGap);
+    block(x, cardY, cardW, 112, tileColors[i], 17);
+    line(label, x + 22, 422, 19, '#526b7f', '700', cardW - 40);
+    line(value, x + 22, 467, 32, '#123e59', '700', cardW - 40);
+  });
+
+  block(left, tableY, inner, tableH, '#ffffff');
+  line('ĐIỂM CHI TIẾT THEO BÀI TẬP', left + 30, tableY + 43, 25, '#154969', '700');
+  const headings = [['Bài tập', left + 30], ['Đã đạt', left + 990], ['Tối đa', left + 1120], ['Trạng thái', left + 1240]];
+  headings.forEach(([t, x]) => line(t, x, tableY + 85, 18, '#61778b', '700'));
+  rows.forEach((r, i) => {
+    const y = tableY + 118 + i * rowStep;
+    block(left + 20, y - 22, inner - 40, 35, i % 2 === 0 ? '#f0f6fa' : '#f8fbfd', 9);
+    line(String(i + 1).padStart(2, '0') + '. ' + r.title, left + 32, y + 2, 18, '#214963', '600', 910);
+    line(r.isGraded ? String(r.pts) : '—', left + 1000, y + 2, 20, r.isGraded ? '#14795d' : '#687e90', '700');
+    line(String(r.max), left + 1130, y + 2, 20, '#164e6a', '700');
+    line(r.isGraded ? 'Đã chấm' : 'Chưa chấm', left + 1240, y + 2, 18, r.isGraded ? '#14795d' : '#986a21', '700', 170);
+  });
+  line('Phiếu điểm tự động từ bài tập thực hành HTML · Chấm tự động theo tiêu chí; bài chưa chấm hiển thị dấu —.', left, H - 25, 18, '#4f6a80');
+  const cleanId = (profile.studentId || '').trim().replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 40);
+  const suffix = cleanId ? '_' + cleanId : '';
+  c.toBlob(blob => { if (blob) downloadBlob(blob, 'phieu_diem_bai_tap_bai_6' + suffix + '.png'); }, 'image/png');
+}
+
+loadProfile(); state = restore(); populate(); bind();
+})();
+</script>
+</body>
+</html>

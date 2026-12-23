@@ -58,6 +58,14 @@ Cổng thông tin môn học, lộ trình 10 tuần, đề cương tương tác 
     - [bai-5-quiz-tu-cham.html](lectures/lecture-5/bai-5-quiz-tu-cham.html) · Quiz tương tác
     - [bai-5-quiz-tu-cham.md](lectures/lecture-5/bai-5-quiz-tu-cham.md) · Quiz Markdown
   - `lecture-6/`: `Bài 6_Làm sạch và chuẩn bị dữ liệu.pdf` (slide bài giảng Tuần 6).
+    - [bai-6-bai-giang-tuong-tac.html](lectures/lecture-6/bai-6-bai-giang-tuong-tac.html) · Bài giảng tương tác
+    - [bai-6-bai-giang-tuong-tac.md](lectures/lecture-6/bai-6-bai-giang-tuong-tac.md) · Bài giảng Markdown
+    - [bai-6-quiz-tu-cham.html](lectures/lecture-6/bai-6-quiz-tu-cham.html) · Quiz tự chấm
+    - [bai-6-quiz-tu-cham.md](lectures/lecture-6/bai-6-quiz-tu-cham.md) · Đề quiz
+    - [bai-6-quiz-dap-an.md](lectures/lecture-6/bai-6-quiz-dap-an.md) · Đáp án quiz
+    - [bai-6-bai-tap-tu-lam.html](lectures/lecture-6/bai-6-bai-tap-tu-lam.html) · Bài tập tự chấm
+    - [bai-6-bai-tap-tu-lam.md](lectures/lecture-6/bai-6-bai-tap-tu-lam.md) · Đề bài tập
+    - [bai-6-bai-tap-dap-an.md](lectures/lecture-6/bai-6-bai-tap-dap-an.md) · Lời giải bài tập
   - `lecture-7/`: `Bài 7_SapXep_BienDoiDuLieu.pdf` (slide bài giảng Tuần 7).
   - `lecture-8/`: `Bài 8_Trực quan hoá dữ liệu.pdf` (slide bài giảng Tuần 8).
 
@@ -70,7 +78,7 @@ Cổng thông tin môn học, lộ trình 10 tuần, đề cương tương tác 
 | **Tuần 3** | Bài 3: Giới thiệu ngôn ngữ lập trình Python B2 | Luyện tập trắc nghiệm 3 | `lecture-3/` (HTML, MD, PDF) |
 | **Tuần 4** | Bài 4: Giới thiệu thư viện Pandas | Luyện tập trắc nghiệm 4 · **Bài Kiểm tra 1 (Trắc nghiệm)** | `lecture-4/` (HTML, MD, PDF) |
 | **Tuần 5** | Bài 5: Nhập và lưu trữ dữ liệu | Luyện tập trắc nghiệm 5 | `lecture-5/` (HTML, MD, PDF) |
-| **Tuần 6** | Bài 6: Làm sạch và chuẩn bị dữ liệu | Luyện tập trắc nghiệm 6 | `lecture-6/` (PDF) |
+| **Tuần 6** | Bài 6: Làm sạch và chuẩn bị dữ liệu | Luyện tập trắc nghiệm 6 | `lecture-6/` (HTML, MD, PDF) |
 | **Tuần 7** | Bài 7: Sắp xếp và biến đổi dữ liệu | Luyện tập trắc nghiệm 7 | `lecture-7/` (PDF) |
 | **Tuần 8** | Bài 8: Trực quan hoá dữ liệu | Luyện tập trắc nghiệm 8 · **Bài Kiểm tra 2 (Trắc nghiệm)** | `lecture-8/` (PDF) |
 | **Tuần 9** | Bài 9: Các mô hình học máy có giám sát | Luyện tập trắc nghiệm 9 | Đang cập nhật |
