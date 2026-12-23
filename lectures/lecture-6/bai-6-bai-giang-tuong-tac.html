@@ -93,7 +93,9 @@ html[data-code-theme="dark"] .risk-card.safe{background:#132a22;border-color:#1f
   <span class="badge">BÀI 6 · KHÓA HỌC TUẦN TỰ</span>
   <h1>Làm sạch và chuẩn bị dữ liệu</h1>
 <p>NeuTech Coffee gộp dữ liệu đơn hàng từ nhiều cửa hàng. Trước khi báo cáo doanh thu hoặc huấn luyện mô hình, hãy kiểm tra ô thiếu, bản ghi lặp và thang đo các cột số.</p>
-  <div class="metrics"><span>10 mục học</span><span>10 câu mở khóa</span><span>20 ví dụ có Run</span><span>10 bài thực hành có Run</span><span>8 câu tổng kết</span><span>Chứng nhận PNG</span><span>Lưu tiến độ theo mã SV</span></div>
+<p>Sau bài học, bạn có thể giải thích vì sao dữ liệu bị thiếu, chọn quy tắc điền hoặc loại, xác định bản ghi trùng theo khóa nghiệp vụ, tính Min–Max và Z-score, rồi kiểm tra kết quả trước khi dùng dữ liệu cho báo cáo hoặc mô hình.</p>
+<p><a href="B%C3%A0i%206_L%C3%A0m%20s%E1%BA%A1ch%20v%C3%A0%20chu%E1%BA%A9n%20b%E1%BB%8B%20d%E1%BB%AF%20li%E1%BB%87u.pdf">Slide PDF</a> · <a href="bai-6-bai-giang-tuong-tac.md">Bản Markdown</a></p>
+  <div class="metrics"><span>10 mục học</span><span>10 câu mở khóa</span><span>33 ví dụ có Run</span><span>10 bài thực hành có Run</span><span>8 câu tổng kết</span><span>Chứng nhận PNG</span><span>Lưu tiến độ theo mã SV</span></div>
 </section>
 
 <div class="shell">
@@ -122,7 +124,11 @@ html[data-code-theme="dark"] .risk-card.safe{background:#132a22;border-color:#1f
 <div class="concept-box"><p>Dữ liệu thiếu là giá trị không được ghi lại hoặc không tồn tại. Slide nêu NaN, NULL, None, chuỗi rỗng và mã sentinel như -999. Trong Pandas, None và NaN thường được isna() nhận diện; chuỗi rỗng và -999 cần quy tắc riêng.</p></div>
 <p>Nguồn thiếu có thể là biểu mẫu bỏ trống, lỗi thu thập, ghép bảng không khớp, cột mới không có dữ liệu lịch sử hoặc giá trị không áp dụng.</p>
 <p>Nếu bỏ dòng thiếu theo một quy luật, tập còn lại có thể thiên lệch. Điền sai cũng có thể làm méo phân phối và quan hệ giữa các biến.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Dữ liệu thiếu, giá trị bằng 0 và lỗi nhập liệu</h3>
+<p>Mỗi dòng trong bảng bán hàng có thể đại diện cho một đơn hoặc một món trong đơn. Trước khi đổi dữ liệu, hãy xác định đơn vị của dòng, kiểu dữ liệu của cột và trường nào bắt buộc. Cùng một dấu gạch ngang có thể là mã thiếu ở cột số ly nhưng là nội dung hợp lệ ở cột ghi chú.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Tình huống</th><th scope="col">Ví dụ ở NeuTech Coffee</th><th scope="col">Xử lý ban đầu</th></tr></thead><tbody><tr><td>Đã có ký hiệu thiếu</td><td><code>None</code>, <code>NaN</code>, <code>pd.NA</code>, <code>NaT</code> trong cột ngày</td><td>Dùng <code>isna()</code> để phát hiện</td></tr><tr><td>Mã thiếu do nguồn quy định</td><td><code>-999</code> ở cột số ly, chuỗi chỉ chứa dấu cách</td><td>Quy đổi trong đúng cột sau khi kiểm tra tài liệu nguồn</td></tr><tr><td>Giá trị hợp lệ</td><td>Phí vận chuyển bằng 0 vì khách tự đến lấy</td><td>Giữ nguyên</td></tr><tr><td>Không áp dụng</td><td>Đơn mua tại quầy không có địa chỉ giao hàng</td><td>Giữ trạng thái không áp dụng hoặc ghi rõ lý do</td></tr><tr><td>Lỗi định dạng</td><td>Số ly được nhập là “hai”</td><td>Tách để đối soát với nguồn</td></tr></tbody></table></div>
+<p><code>isna()</code> kiểm tra trạng thái thiếu theo kiểu dữ liệu. So sánh <code>x == np.nan</code> không thay thế được phép kiểm tra này. Chuỗi <code>&quot;NULL&quot;</code> còn trong DataFrame vẫn là văn bản nếu chưa được trình đọc hoặc quy tắc nhập liệu chuyển đổi.</p>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Nếu máy POS của một cửa hàng tắt giữa ca, dữ liệu thiếu tập trung theo cửa hàng và khung giờ. Hãy đối chiếu nhật ký POS trước khi dùng các giao dịch còn lại để ước lượng doanh thu.</p></div>
 <h3>Ví dụ 01 (PDF tr. 1–5)</h3>
 <div class="py-playground" data-playground="1"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 1–5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 s = pd.Series([12, None, float(&#x27;nan&#x27;), &#x27;&#x27;, -999])
@@ -133,6 +139,7 @@ print(s.isna().tolist())
 print(int(s.isna().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 1–5)</summary><pre>[False, True, True, False, False]
 2</pre></details>
+<p><strong>Đọc kết quả.</strong> Pandas đánh dấu hai phần tử thiếu là None và NaN. Chuỗi rỗng và mã −999 vẫn mang giá trị cho tới khi được quy đổi.</p>
 <h3>Ví dụ 02 (PDF tr. 1–5)</h3>
 <div class="py-playground" data-playground="2"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 1–5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 s = pd.Series([12, &#x27;&#x27;, -999, None]).replace({&#x27;&#x27;: pd.NA, -999: pd.NA})
@@ -140,19 +147,42 @@ print(int(s.isna().sum()))</code></pre><textarea class="py-editor" aria-label="V
 s = pd.Series([12, &#x27;&#x27;, -999, None]).replace({&#x27;&#x27;: pd.NA, -999: pd.NA})
 print(int(s.isna().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 1–5)</summary><pre>3</pre></details>
+<p><strong>Đọc kết quả.</strong> Sau khi quy đổi chuỗi rỗng và mã −999, số ô thiếu tăng lên 3. Quy tắc này chỉ áp dụng cho cột đã xác minh mã nguồn.</p>
+<h3>Ví dụ mở rộng 01 · Chuẩn hóa ký hiệu thiếu và giữ dấu vết lỗi nhập</h3>
+<div class="py-playground" data-playground="31"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Chuẩn hóa ký hiệu thiếu và giữ dấu vết lỗi nhập</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+goc = pd.Series([&quot; 2 &quot;, &quot;&quot;, &quot;-999&quot;, &quot;0&quot;, &quot;hai&quot;, None], dtype=&quot;string&quot;)
+ky_hieu = goc.str.strip().replace({&quot;&quot;: pd.NA, &quot;-999&quot;: pd.NA})
+so_ly = pd.to_numeric(ky_hieu, errors=&quot;coerce&quot;)
+loi_nhap = ky_hieu.notna() &amp; so_ly.isna()
+print(&quot;Số ly:&quot;, so_ly.astype(&quot;Int64&quot;).tolist())
+print(&quot;Lỗi cần kiểm tra:&quot;, goc[loi_nhap].tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Chuẩn hóa ký hiệu thiếu và giữ dấu vết lỗi nhập" spellcheck="false" hidden>import pandas as pd
+
+goc = pd.Series([&quot; 2 &quot;, &quot;&quot;, &quot;-999&quot;, &quot;0&quot;, &quot;hai&quot;, None], dtype=&quot;string&quot;)
+ky_hieu = goc.str.strip().replace({&quot;&quot;: pd.NA, &quot;-999&quot;: pd.NA})
+so_ly = pd.to_numeric(ky_hieu, errors=&quot;coerce&quot;)
+loi_nhap = ky_hieu.notna() &amp; so_ly.isna()
+print(&quot;Số ly:&quot;, so_ly.astype(&quot;Int64&quot;).tolist())
+print(&quot;Lỗi cần kiểm tra:&quot;, goc[loi_nhap].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Chuẩn hóa ký hiệu thiếu và giữ dấu vết lỗi nhập</summary><pre>Số ly: [2, &lt;NA&gt;, &lt;NA&gt;, 0, &lt;NA&gt;, &lt;NA&gt;]
+Lỗi cần kiểm tra: [&#x27;hai&#x27;]</pre></details>
+<p><strong>Đọc kết quả.</strong> Đoạn mã giữ 0 và phân biệt các ô vốn thiếu với chuỗi “hai” vừa bị chuyển thành NA. Chỉ kiểm tra <code>so_ly.isna()</code> sau khi ép kiểu sẽ gộp hai nhóm này.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Không tự động coi 0 là thiếu: doanh thu 0 có thể hợp lệ.</p></div>
-<div class="theory-tip"><b>Thực hành 01</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="3"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 01 (PDF tr. 1–5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-s = pd.Series([5, &#x27;&#x27;, None, -999])
-s = s.replace({&#x27;&#x27;: pd.NA, -999: pd.NA})
-print(int(s.isna().sum()))</code></pre><textarea class="py-editor" aria-label="Thực hành 01 (PDF tr. 1–5)" spellcheck="false" hidden>import pandas as pd
-s = pd.Series([5, &#x27;&#x27;, None, -999])
-s = s.replace({&#x27;&#x27;: pd.NA, -999: pd.NA})
-print(int(s.isna().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 01</strong> · Quy đổi hai mã thiếu trong cột số ly, rồi đếm số ô thiếu. Kết quả cần là 3. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="3"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 01</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+s = pd.Series([5, &quot;&quot;, None, -999, 0])
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 01" spellcheck="false" hidden>import pandas as pd
+
+s = pd.Series([5, &quot;&quot;, None, -999, 0])
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 01</summary><pre><code>import pandas as pd
-s = pd.Series([5, &#x27;&#x27;, None, -999])
-s = s.replace({&#x27;&#x27;: pd.NA, -999: pd.NA})
-print(int(s.isna().sum()))</code></pre></details>
+
+s = pd.Series([5, &quot;&quot;, None, -999, 0])
+ket_qua = int(s.replace({&quot;&quot;: pd.NA, -999: pd.NA}).isna().sum())
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>3</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Giá trị nào phải quy đổi trước khi isna() nhận là thiếu?</p><div class="choices"><label class="choice"><input type="radio" name="gate0" value="0"><span><b>A.</b> None</span></label><label class="choice"><input type="radio" name="gate0" value="1"><span><b>B.</b> NaN</span></label><label class="choice"><input type="radio" name="gate0" value="2"><span><b>C.</b> -999 theo quy ước</span></label></div><button type="button" class="btn teal" data-check="0">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg0" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="0" disabled>Tiếp tục →</button></div></section>
@@ -161,7 +191,10 @@ print(int(s.isna().sum()))</code></pre></details>
 <div class="concept-box"><p>isna() hoặc isnull() trả bảng Boolean cùng kích thước; notna() đánh dấu giá trị có mặt. Tổng theo cột cho biết số ô thiếu của từng trường.</p></div>
 <p>Có thể chọn một số cột để kiểm tra, dùng info() xem số giá trị không thiếu, hoặc cộng hai lần để lấy tổng ô thiếu toàn bảng.</p>
 <p>Số ô thiếu và số dòng bị ảnh hưởng khác nhau: một dòng có thể thiếu nhiều ô. Nên lưu cả hai chỉ số để đối soát.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Đọc bảng kiểm kê theo cột, theo dòng và theo nhóm</h3>
+<p>Ma trận từ <code>df.isna()</code> có một ô Boolean ứng với mỗi ô trong bảng gốc. Cộng <code>True</code> như cộng 1. Trước khi tính tỷ lệ, hãy nêu rõ mẫu số là số dòng, số ô hay số dòng của từng cửa hàng.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Câu hỏi</th><th scope="col">Biểu thức</th><th scope="col">Diễn giải</th></tr></thead><tbody><tr><td>Cột nào thiếu nhiều nhất?</td><td><code>df.isna().sum()</code></td><td>Số ô thiếu trong mỗi cột</td></tr><tr><td>Tỷ lệ ô thiếu ở mỗi cột?</td><td><code>df.isna().mean().mul(100)</code></td><td>Phần trăm trên số dòng của bảng</td></tr><tr><td>Dòng nào thiếu trường thiết yếu?</td><td><code>df[cot_can].isna().any(axis=1)</code></td><td>Một cờ cho mỗi dòng</td></tr><tr><td>Một dòng thiếu bao nhiêu ô?</td><td><code>df.isna().sum(axis=1)</code></td><td>Dùng để kiểm tra quy tắc loại nhiều ô thiếu</td></tr><tr><td>Có bao nhiêu ô thiếu trong toàn bảng?</td><td><code>df.isna().sum().sum()</code></td><td>Một dòng có thể đóng góp nhiều ô</td></tr></tbody></table></div>
+<p><code>df.info()</code> giúp đọc kiểu cột và số ô có dữ liệu. Dùng <code>df.info(show_counts=True)</code> nếu cần buộc hiển thị số lượng trên bảng lớn. Báo cáo thiếu nên ghi cả số dòng và tỷ lệ, vì 10 đơn thiếu giá ở cửa hàng có 20 đơn có ý nghĩa khác 10 đơn thiếu giá trên 2.000 đơn.</p>
 <h3>Ví dụ 01 (PDF tr. 6–8)</h3>
 <div class="py-playground" data-playground="4"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 6–8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30],&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,None,&#x27;Nam&#x27;]})
@@ -172,6 +205,7 @@ print(df.isna().sum().to_dict())
 print(int(df.isna().sum().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 6–8)</summary><pre>{&#x27;Ma&#x27;: 0, &#x27;Gia&#x27;: 1, &#x27;Khu&#x27;: 1}
 2</pre></details>
+<p><strong>Đọc kết quả.</strong> Gia và Khu mỗi cột thiếu một ô. Ma không thiếu. Cộng các số đếm được 2 ô thiếu.</p>
 <h3>Ví dụ 02 (PDF tr. 6–8)</h3>
 <div class="py-playground" data-playground="5"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 6–8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30],&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,None,&#x27;Nam&#x27;]})
@@ -179,16 +213,51 @@ print(int(df[[&#x27;Gia&#x27;,&#x27;Khu&#x27;]].isna().any(axis=1).sum()))</code
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30],&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,None,&#x27;Nam&#x27;]})
 print(int(df[[&#x27;Gia&#x27;,&#x27;Khu&#x27;]].isna().any(axis=1).sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 6–8)</summary><pre>1</pre></details>
+<p><strong>Đọc kết quả.</strong> Hai ô thiếu nằm trên cùng dòng B. Vì vậy kết quả của phép đếm theo dòng là 1.</p>
+<h3>Ví dụ mở rộng 01 · Đếm độ phủ dữ liệu theo cửa hàng</h3>
+<div class="py-playground" data-playground="32"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Đếm độ phủ dữ liệu theo cửa hàng</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;B&quot;],
+    &quot;Gia&quot;: [25, 30, None, None, 20],
+    &quot;Kenh&quot;: [&quot;POS&quot;, None, None, &quot;App&quot;, &quot;POS&quot;],
+})
+thieu = df[[&quot;Gia&quot;, &quot;Kenh&quot;]].isna()
+print(&quot;Ô thiếu:&quot;, thieu.sum().to_dict())
+print(&quot;Dòng có thiếu:&quot;, int(thieu.any(axis=1).sum()))
+ty_le = thieu[&quot;Gia&quot;].groupby(df[&quot;CuaHang&quot;]).mean().mul(100)
+print(&quot;% thiếu giá theo cửa hàng:&quot;, ty_le.round(1).to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Đếm độ phủ dữ liệu theo cửa hàng" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;B&quot;],
+    &quot;Gia&quot;: [25, 30, None, None, 20],
+    &quot;Kenh&quot;: [&quot;POS&quot;, None, None, &quot;App&quot;, &quot;POS&quot;],
+})
+thieu = df[[&quot;Gia&quot;, &quot;Kenh&quot;]].isna()
+print(&quot;Ô thiếu:&quot;, thieu.sum().to_dict())
+print(&quot;Dòng có thiếu:&quot;, int(thieu.any(axis=1).sum()))
+ty_le = thieu[&quot;Gia&quot;].groupby(df[&quot;CuaHang&quot;]).mean().mul(100)
+print(&quot;% thiếu giá theo cửa hàng:&quot;, ty_le.round(1).to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Đếm độ phủ dữ liệu theo cửa hàng</summary><pre>Ô thiếu: {&#x27;Gia&#x27;: 2, &#x27;Kenh&#x27;: 2}
+Dòng có thiếu: 3
+% thiếu giá theo cửa hàng: {&#x27;A&#x27;: 0.0, &#x27;B&#x27;: 66.7}</pre></details>
+<p><strong>Đọc kết quả.</strong> Có 4 ô thiếu trên 3 dòng. Cửa hàng A không thiếu giá, còn B thiếu giá ở 2/3 đơn. Báo cáo theo nhóm chỉ ra nơi cần kiểm tra nguồn.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Đếm ô thiếu theo cột trước khi điền hay xóa.</p></div>
-<div class="theory-tip"><b>Thực hành 02</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="6"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 02 (PDF tr. 6–8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;Gia&#x27;:[20,None],&#x27;Khu&#x27;:[None,None]})
-print(int(df.isna().sum().sum()))</code></pre><textarea class="py-editor" aria-label="Thực hành 02 (PDF tr. 6–8)" spellcheck="false" hidden>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;Gia&#x27;:[20,None],&#x27;Khu&#x27;:[None,None]})
-print(int(df.isna().sum().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 02</strong> · Đếm tổng ô thiếu trên hai cột Gia và Khu. Kết quả cần là 3. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="6"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 02</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;], &quot;Gia&quot;: [20, None], &quot;Khu&quot;: [None, None]})
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 02" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;], &quot;Gia&quot;: [20, None], &quot;Khu&quot;: [None, None]})
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 02</summary><pre><code>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;Gia&#x27;:[20,None],&#x27;Khu&#x27;:[None,None]})
-print(int(df.isna().sum().sum()))</code></pre></details>
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;], &quot;Gia&quot;: [20, None], &quot;Khu&quot;: [None, None]})
+ket_qua = int(df[[&quot;Gia&quot;, &quot;Khu&quot;]].isna().sum().sum())
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>3</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>df.isna().sum() mặc định trả gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate1" value="0"><span><b>A.</b> Số ô thiếu từng cột</span></label><label class="choice"><input type="radio" name="gate1" value="1"><span><b>B.</b> Số dòng thiếu</span></label><label class="choice"><input type="radio" name="gate1" value="2"><span><b>C.</b> Trung bình mỗi cột</span></label></div><button type="button" class="btn teal" data-check="1">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg1" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="1" disabled>Tiếp tục →</button></div></section>
@@ -197,7 +266,10 @@ print(int(df.isna().sum().sum()))</code></pre></details>
 <div class="concept-box"><p>dropna() mặc định xóa hàng có ít nhất một ô thiếu. how=&quot;all&quot; chỉ xóa hàng thiếu toàn bộ; axis=1 đổi sang xóa cột.</p></div>
 <p>subset giới hạn cột dùng để quyết định. thresh đặt số ô có dữ liệu tối thiểu để giữ dòng; bảng 4 cột muốn loại dòng thiếu từ 2 ô trở lên dùng thresh=3.</p>
 <p>Mốc thiếu dưới 5% trên slide là gợi ý, không thay thế việc xem nhóm bị xóa có đại diện cho dữ liệu gốc hay không.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Chọn hàng hay cột, chọn điều kiện và đo phần bị loại</h3>
+<p>Dùng <code>dropna</code> sau khi biết dòng bị bỏ thực sự cản trở mục tiêu nào. Đơn thiếu địa chỉ giao hàng có thể không dùng được để điều phối giao nhận nhưng vẫn tính doanh thu nếu giá đã xác nhận. Giữ một bảng giao dịch cần bổ sung để không đánh đồng số dòng đưa vào báo cáo với số dòng nguồn.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Muốn giữ lại</th><th scope="col">Lệnh mẫu</th><th scope="col">Cần kiểm tra</th></tr></thead><tbody><tr><td>Dòng đủ tất cả trường</td><td><code>df.dropna()</code></td><td>Có thể bỏ quá nhiều khi bảng có cột tùy chọn</td></tr><tr><td>Dòng có ít nhất một ô có dữ liệu</td><td><code>df.dropna(how=&quot;all&quot;)</code></td><td>Dòng có mã nhưng thiếu các trường khác vẫn còn</td></tr><tr><td>Cột không thiếu ô nào</td><td><code>df.dropna(axis=1)</code></td><td>Có thể xóa cả cột thiết yếu</td></tr><tr><td>Dòng có mã và giá</td><td><code>df.dropna(subset=[&quot;Ma&quot;, &quot;Gia&quot;])</code></td><td>Chỉ hai cột này quyết định giữ hay bỏ</td></tr><tr><td>Dòng có ít nhất 3 ô có dữ liệu</td><td><code>df.dropna(thresh=3)</code></td><td><code>thresh</code> đếm ô có dữ liệu. Không truyền cùng <code>how</code></td></tr></tbody></table></div>
+<p>Với <code>k</code> cột đang xét và quy tắc “bỏ từ <code>m</code> ô thiếu trở lên”, ngưỡng giữ là <code>thresh=k-m+1</code>. Chẳng hạn 5 cột và bỏ từ 2 ô thiếu thì phải có ít nhất 4 ô có dữ liệu.</p>
 <h3>Ví dụ 01 (PDF tr. 9–11)</h3>
 <div class="py-playground" data-playground="7"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 9–11)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30],&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Nam&#x27;,None]})
@@ -208,6 +280,7 @@ print(df.dropna(subset=[&#x27;Ma&#x27;,&#x27;Gia&#x27;])[&#x27;Ma&#x27;].tolist(
 print(df.dropna(thresh=3)[&#x27;Ma&#x27;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 9–11)</summary><pre>[&#x27;A&#x27;, &#x27;C&#x27;]
 [&#x27;A&#x27;]</pre></details>
+<p><strong>Đọc kết quả.</strong> Chỉ yêu cầu đủ mã và giá thì giữ A và C. Yêu cầu đủ 3 cột thì C bị loại vì thiếu Khu.</p>
 <h3>Ví dụ 02 (PDF tr. 9–11)</h3>
 <div class="py-playground" data-playground="8"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 9–11)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,None],&#x27;Gia&#x27;:[20,None,None],&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Nam&#x27;,None]})
@@ -221,16 +294,55 @@ print(len(df.dropna(thresh=2)))</textarea><div class="py-output"><div class="py-
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 9–11)</summary><pre>1
 2
 2</pre></details>
+<p><strong>Đọc kết quả.</strong> Mặc định giữ 1 dòng đủ 3 ô. Với <code>how=&quot;all&quot;</code> hoặc <code>thresh=2</code>, giữ 2 dòng. Dòng B đủ mã và khu, dòng cuối không đủ điều kiện.</p>
+<h3>Ví dụ mở rộng 01 · Tách đơn cần đối soát và kiểm tra mức mất dữ liệu</h3>
+<div class="py-playground" data-playground="33"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Tách đơn cần đối soát và kiểm tra mức mất dữ liệu</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;Ma&quot;: [&quot;A1&quot;, &quot;B1&quot;, &quot;B2&quot;, &quot;B3&quot;],
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;B&quot;],
+    &quot;Gia&quot;: [25, None, 30, None],
+    &quot;GhiChu&quot;: [None, None, &quot;Giao tại quầy&quot;, None],
+})
+can = [&quot;Ma&quot;, &quot;Gia&quot;]
+bao_cao = df.dropna(subset=can)
+cho_kiem_tra = df[df[can].isna().any(axis=1)]
+print(&quot;Giữ:&quot;, bao_cao[&quot;Ma&quot;].tolist())
+print(&quot;Cần đối soát:&quot;, cho_kiem_tra[&quot;Ma&quot;].tolist())
+print(&quot;Số dòng mất theo cửa hàng:&quot;, cho_kiem_tra[&quot;CuaHang&quot;].value_counts().to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Tách đơn cần đối soát và kiểm tra mức mất dữ liệu" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;Ma&quot;: [&quot;A1&quot;, &quot;B1&quot;, &quot;B2&quot;, &quot;B3&quot;],
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;B&quot;],
+    &quot;Gia&quot;: [25, None, 30, None],
+    &quot;GhiChu&quot;: [None, None, &quot;Giao tại quầy&quot;, None],
+})
+can = [&quot;Ma&quot;, &quot;Gia&quot;]
+bao_cao = df.dropna(subset=can)
+cho_kiem_tra = df[df[can].isna().any(axis=1)]
+print(&quot;Giữ:&quot;, bao_cao[&quot;Ma&quot;].tolist())
+print(&quot;Cần đối soát:&quot;, cho_kiem_tra[&quot;Ma&quot;].tolist())
+print(&quot;Số dòng mất theo cửa hàng:&quot;, cho_kiem_tra[&quot;CuaHang&quot;].value_counts().to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Tách đơn cần đối soát và kiểm tra mức mất dữ liệu</summary><pre>Giữ: [&#x27;A1&#x27;, &#x27;B2&#x27;]
+Cần đối soát: [&#x27;B1&#x27;, &#x27;B3&#x27;]
+Số dòng mất theo cửa hàng: {&#x27;B&#x27;: 2}</pre></details>
+<p><strong>Đọc kết quả.</strong> A1 vẫn vào báo cáo dù thiếu ghi chú. Hai dòng bị loại đều thuộc B. Tổng doanh thu từ bảng đã lọc chỉ phản ánh các đơn có giá đã ghi nhận.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>So sánh số hàng và phân phối khách trước và sau khi xóa.</p></div>
-<div class="theory-tip"><b>Thực hành 03</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="9"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 03 (PDF tr. 9–11)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30]})
-print(df.dropna(subset=[&#x27;Ma&#x27;])[&#x27;Ma&#x27;].tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 03 (PDF tr. 9–11)" spellcheck="false" hidden>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30]})
-print(df.dropna(subset=[&#x27;Ma&#x27;])[&#x27;Ma&#x27;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 03</strong> · Giữ các đơn có mã và có giá. Kết quả cần là [&#x27;A&#x27;, &#x27;C&#x27;]. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="9"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 03</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, None], &quot;Gia&quot;: [20, None, 30, 40]})
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 03" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, None], &quot;Gia&quot;: [20, None, 30, 40]})
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 03</summary><pre><code>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30]})
-print(df.dropna(subset=[&#x27;Ma&#x27;])[&#x27;Ma&#x27;].tolist())</code></pre></details>
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, None], &quot;Gia&quot;: [20, None, 30, 40]})
+ket_qua = df.dropna(subset=[&quot;Ma&quot;, &quot;Gia&quot;])[&quot;Ma&quot;].tolist()
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>[&#x27;A&#x27;, &#x27;C&#x27;]</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Bảng 4 cột; muốn giữ dòng có ít nhất 3 giá trị, dùng gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate2" value="0"><span><b>A.</b> thresh=2</span></label><label class="choice"><input type="radio" name="gate2" value="1"><span><b>B.</b> thresh=3</span></label><label class="choice"><input type="radio" name="gate2" value="2"><span><b>C.</b> how=&quot;all&quot;</span></label></div><button type="button" class="btn teal" data-check="2">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg2" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="2" disabled>Tiếp tục →</button></div></section>
@@ -239,7 +351,10 @@ print(df.dropna(subset=[&#x27;Ma&#x27;])[&#x27;Ma&#x27;].tolist())</code></pre><
 <div class="concept-box"><p>fillna(value) điền hằng số; mean hợp với cột số tương đối cân đối, median bền hơn trước ngoại lệ, mode cho giá trị phổ biến nhất hoặc cột phân loại.</p></div>
 <p>Giá trị điền phải tính từ dữ liệu phù hợp. Với mô hình học máy, chỉ tính trên tập huấn luyện rồi áp dụng cho tập kiểm tra.</p>
 <p>Điền 0 chỉ đúng khi 0 có nghĩa nghiệp vụ rõ ràng, chẳng hạn mức giảm giá trống được quy ước là không giảm.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Điền theo ý nghĩa cột và lượng thông tin đang có</h3>
+<p>Điền khuyết tạo một giá trị ước tính hoặc một nhãn quy ước. Giữ cờ như <code>Gia_da_dien</code> khi cần phân biệt số đo với giá trị ước tính. Nếu cột dùng để tính doanh thu thực tế, hãy xác minh giá từ hóa đơn trước khi cộng, dù mô hình có thể nhận giá đã điền.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Lựa chọn</th><th scope="col">Khi phù hợp</th><th scope="col">Hệ quả cần quan sát</th></tr></thead><tbody><tr><td>Giá trị cố định</td><td>Quy định khuyến mãi để trống là 0, hoặc còn thiếu thì gắn nhãn “Chưa rõ”</td><td>Mã thay thế phải có nghĩa thống nhất</td></tr><tr><td>Mean</td><td>Cột số tương đối cân đối, ít giá trị cực lớn</td><td>Giá trị rất lớn hoặc rất nhỏ có thể kéo mean</td></tr><tr><td>Median</td><td>Cột số lệch, chẳng hạn số tiền mỗi đơn</td><td>Giá điền có thể tập trung quá nhiều ở giữa</td></tr><tr><td>Mode</td><td>Cột phân loại có một mức phổ biến rõ</td><td>Nếu có nhiều mode, xác định cách chọn và ghi lại</td></tr><tr><td>Dự đoán từ cột khác</td><td>Trường quan trọng, có đủ dữ liệu đối chiếu</td><td>Đánh giá sai số và giữ dấu vết giá trị ước tính</td></tr></tbody></table></div>
+<p><code>df.fillna({&quot;PhiShip&quot;: 0, &quot;Kenh&quot;: &quot;Chưa rõ&quot;})</code> áp dụng quy tắc theo từng cột. Cột hoàn toàn thiếu không có median hay mode hữu ích. Kiểm tra <code>mode().empty</code> trước khi lấy phần tử đầu, hoặc để ô chưa điền và đưa ra danh sách cần xác minh.</p>
 <h3>Ví dụ 01 (PDF tr. 12–14)</h3>
 <div class="py-playground" data-playground="10"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 12–14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 s = pd.Series([20,22,100,None])
@@ -253,6 +368,7 @@ print(s.fillna(s.median()).tolist())</textarea><div class="py-output"><div class
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 12–14)</summary><pre>47.33
 22.0
 [20.0, 22.0, 100.0, 22.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Giá 100 kéo mean lên 47,33, nhưng median vẫn là 22. Sau khi điền, ô trống lấy mức 22.</p>
 <h3>Ví dụ 02 (PDF tr. 12–14)</h3>
 <div class="py-playground" data-playground="11"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 12–14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 s = pd.Series([&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Bắc&#x27;,None])
@@ -263,16 +379,50 @@ print(s.mode().iloc[0])
 print(s.fillna(s.mode().iloc[0]).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 12–14)</summary><pre>Bắc
 [&#x27;Bắc&#x27;, &#x27;Nam&#x27;, &#x27;Bắc&#x27;, &#x27;Bắc&#x27;]</pre></details>
+<p><strong>Đọc kết quả.</strong> Bắc xuất hiện hai lần nên là mode duy nhất. Ô thiếu nhận Bắc trong ví dụ này.</p>
+<h3>Ví dụ mở rộng 01 · Điền trung vị theo cửa hàng, có phương án dự phòng</h3>
+<div class="py-playground" data-playground="34"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Điền trung vị theo cửa hàng, có phương án dự phòng</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;C&quot;],
+    &quot;Gia&quot;: [20, 24, None, 40, None, None],
+})
+gia = df[&quot;Gia&quot;]
+trung_vi_nhom = df.groupby(&quot;CuaHang&quot;)[&quot;Gia&quot;].transform(&quot;median&quot;)
+df[&quot;Gia_da_dien&quot;] = gia.isna()
+df[&quot;Gia&quot;] = gia.fillna(trung_vi_nhom).fillna(gia.median())
+print(&quot;Giá:&quot;, df[&quot;Gia&quot;].tolist())
+print(&quot;Giá ước tính:&quot;, df.loc[df[&quot;Gia_da_dien&quot;], &quot;Gia&quot;].tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Điền trung vị theo cửa hàng, có phương án dự phòng" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;C&quot;],
+    &quot;Gia&quot;: [20, 24, None, 40, None, None],
+})
+gia = df[&quot;Gia&quot;]
+trung_vi_nhom = df.groupby(&quot;CuaHang&quot;)[&quot;Gia&quot;].transform(&quot;median&quot;)
+df[&quot;Gia_da_dien&quot;] = gia.isna()
+df[&quot;Gia&quot;] = gia.fillna(trung_vi_nhom).fillna(gia.median())
+print(&quot;Giá:&quot;, df[&quot;Gia&quot;].tolist())
+print(&quot;Giá ước tính:&quot;, df.loc[df[&quot;Gia_da_dien&quot;], &quot;Gia&quot;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Điền trung vị theo cửa hàng, có phương án dự phòng</summary><pre>Giá: [20.0, 24.0, 22.0, 40.0, 40.0, 24.0]
+Giá ước tính: [22.0, 40.0, 24.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> A lấy 22, B lấy 40 và C dùng trung vị toàn bảng là 24 vì không có quan sát nào trong nhóm. Trong thực tế, nên quy định số quan sát tối thiểu trước khi tin vào thống kê theo nhóm.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>mode() có thể có nhiều giá trị cùng tần suất; cần quy tắc khi hòa.</p></div>
-<div class="theory-tip"><b>Thực hành 04</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="12"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 04 (PDF tr. 12–14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-s = pd.Series([20,30,None])
-print(s.fillna(s.median()).tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 04 (PDF tr. 12–14)" spellcheck="false" hidden>import pandas as pd
-s = pd.Series([20,30,None])
-print(s.fillna(s.median()).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 04</strong> · Điền ô thiếu bằng median của các giá đã ghi nhận. Kết quả cần là [20.0, 30.0, 25.0]. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="12"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 04</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+s = pd.Series([20, 30, None])
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 04" spellcheck="false" hidden>import pandas as pd
+
+s = pd.Series([20, 30, None])
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 04</summary><pre><code>import pandas as pd
-s = pd.Series([20,30,None])
-print(s.fillna(s.median()).tolist())</code></pre></details>
+
+s = pd.Series([20, 30, None])
+ket_qua = s.fillna(s.median()).tolist()
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>[20.0, 30.0, 25.0]</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Dãy 20, 22, 100 có ngoại lệ lớn. Nên điền bằng gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate3" value="0"><span><b>A.</b> Mean</span></label><label class="choice"><input type="radio" name="gate3" value="1"><span><b>B.</b> Median</span></label><label class="choice"><input type="radio" name="gate3" value="2"><span><b>C.</b> Tổng</span></label></div><button type="button" class="btn teal" data-check="3">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg3" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="3" disabled>Tiếp tục →</button></div></section>
@@ -281,7 +431,10 @@ print(s.fillna(s.median()).tolist())</code></pre></details>
 <div class="concept-box"><p>ffill() dùng giá trị gần nhất phía trước, bfill() dùng giá trị gần nhất phía sau. Cả hai phụ thuộc thứ tự dòng.</p></div>
 <p>Với doanh thu theo thời gian, cần sắp xếp theo thời điểm và nhóm cửa hàng. Không để giá trị cửa hàng này lan sang cửa hàng khác.</p>
 <p>Nếu ô thiếu ở đầu dãy, ffill không có nguồn; nếu ở cuối dãy, bfill cũng vậy. Các ô còn thiếu cần phương án riêng.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Tôn trọng thứ tự thời gian và ranh giới giữa các nhóm</h3>
+<p><code>ffill</code> phù hợp với thuộc tính được coi là giữ nguyên đến lần cập nhật tiếp theo, chẳng hạn giá niêm yết của một món tại một cửa hàng. Nếu đang phân tích lượng bán theo ngày, dùng lượng bán hôm qua để điền hôm nay cần một giả định khác và có thể làm sai tổng.</p>
+<div class="visual-flow"><ol><li>Sắp xếp theo khóa của chuỗi, ví dụ cửa hàng và mã món, rồi theo thời điểm.</li><li>Quyết định cách xử lý hai bản ghi cùng thời điểm trước khi lan giá trị.</li><li>Điền trong từng nhóm. Dùng <code>limit</code> nếu chỉ được điền một số ô trống liên tiếp.</li><li>Đếm phần còn thiếu và kiểm tra thời gian đã trôi qua. Trên chuỗi không đều, <code>limit=1</code> nghĩa là một dòng, có thể cách lần quan sát trước nhiều ngày.</li></ol></div>
+<p><code>bfill</code> dùng lần quan sát phía sau và hữu ích khi đối soát lịch sử nếu nghiệp vụ cho phép. Để dự báo tại thời điểm T, chỉ dùng thông tin có sẵn đến T. Ngay cả <code>ffill</code> cũng cần kiểm tra nguồn quan sát thực sự đã xuất hiện tại thời điểm dự báo.</p>
 <h3>Ví dụ 01 (PDF tr. 15)</h3>
 <div class="py-playground" data-playground="13"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 s = pd.Series([10,None,None,40])
@@ -292,6 +445,7 @@ print(s.ffill().tolist())
 print(s.bfill().tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 15)</summary><pre>[10.0, 10.0, 10.0, 40.0]
 [10.0, 40.0, 40.0, 40.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Hai ô giữa nhận 10 khi lấy quan sát đã biết trước đó, hoặc 40 khi lấy quan sát phía sau.</p>
 <h3>Ví dụ 02 (PDF tr. 15)</h3>
 <div class="py-playground" data-playground="14"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;CuaHang&#x27;:[&#x27;A&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;B&#x27;],&#x27;Gia&#x27;:[10,None,None,50]})
@@ -299,16 +453,48 @@ print(df.groupby(&#x27;CuaHang&#x27;)[&#x27;Gia&#x27;].ffill().tolist())</code><
 df = pd.DataFrame({&#x27;CuaHang&#x27;:[&#x27;A&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;B&#x27;],&#x27;Gia&#x27;:[10,None,None,50]})
 print(df.groupby(&#x27;CuaHang&#x27;)[&#x27;Gia&#x27;].ffill().tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 15)</summary><pre>[10.0, 10.0, nan, 50.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Giá 10 được truyền trong nhóm A. Ô đầu nhóm B vẫn thiếu vì chưa có quan sát trước đó của B.</p>
+<h3>Ví dụ mở rộng 01 · Sắp xếp ca bán, điền một lần trong từng cửa hàng</h3>
+<div class="py-playground" data-playground="35"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Sắp xếp ca bán, điền một lần trong từng cửa hàng</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;],
+    &quot;Ca&quot;: [3, 1, 1, 2, 2],
+    &quot;GiaNiemYet&quot;: [None, None, 25, 40, None],
+})
+theo_ca = df.sort_values([&quot;CuaHang&quot;, &quot;Ca&quot;]).copy()
+theo_ca[&quot;GiaMoi&quot;] = theo_ca.groupby(&quot;CuaHang&quot;)[&quot;GiaNiemYet&quot;].ffill(limit=1)
+print(&quot;Giá theo thứ tự đã sắp:&quot;, theo_ca[&quot;GiaMoi&quot;].astype(&quot;Int64&quot;).tolist())
+print(&quot;Còn thiếu:&quot;, int(theo_ca[&quot;GiaMoi&quot;].isna().sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Sắp xếp ca bán, điền một lần trong từng cửa hàng" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;],
+    &quot;Ca&quot;: [3, 1, 1, 2, 2],
+    &quot;GiaNiemYet&quot;: [None, None, 25, 40, None],
+})
+theo_ca = df.sort_values([&quot;CuaHang&quot;, &quot;Ca&quot;]).copy()
+theo_ca[&quot;GiaMoi&quot;] = theo_ca.groupby(&quot;CuaHang&quot;)[&quot;GiaNiemYet&quot;].ffill(limit=1)
+print(&quot;Giá theo thứ tự đã sắp:&quot;, theo_ca[&quot;GiaMoi&quot;].astype(&quot;Int64&quot;).tolist())
+print(&quot;Còn thiếu:&quot;, int(theo_ca[&quot;GiaMoi&quot;].isna().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Sắp xếp ca bán, điền một lần trong từng cửa hàng</summary><pre>Giá theo thứ tự đã sắp: [25, 25, &lt;NA&gt;, &lt;NA&gt;, 40]
+Còn thiếu: 2</pre></details>
+<p><strong>Đọc kết quả.</strong> Ca 2 của A lấy giá 25. Ca 3 của A vượt giới hạn, còn ca 1 của B chưa có giá trước đó. Cả hai vẫn được ghi nhận là thiếu.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>bfill có thể đưa thông tin tương lai về quá khứ.</p></div>
-<div class="theory-tip"><b>Thực hành 05</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="15"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 05 (PDF tr. 15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-s = pd.Series([10,None,30])
-print(s.ffill().tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 05 (PDF tr. 15)" spellcheck="false" hidden>import pandas as pd
-s = pd.Series([10,None,30])
-print(s.ffill().tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 05</strong> · Điền giá cho tối đa một ca thiếu liên tiếp bằng giá gần nhất đã biết. Kết quả cần là [10, 10, &lt;NA&gt;, 30]. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="15"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 05</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+s = pd.Series([10, None, None, 30], dtype=&quot;Int64&quot;)
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 05" spellcheck="false" hidden>import pandas as pd
+
+s = pd.Series([10, None, None, 30], dtype=&quot;Int64&quot;)
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 05</summary><pre><code>import pandas as pd
-s = pd.Series([10,None,30])
-print(s.ffill().tolist())</code></pre></details>
+
+s = pd.Series([10, None, None, 30], dtype=&quot;Int64&quot;)
+ket_qua = s.ffill(limit=1).tolist()
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>[10, 10, &lt;NA&gt;, 30]</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>ffill() lấy giá trị ở đâu?</p><div class="choices"><label class="choice"><input type="radio" name="gate4" value="0"><span><b>A.</b> Dòng trước gần nhất</span></label><label class="choice"><input type="radio" name="gate4" value="1"><span><b>B.</b> Dòng sau gần nhất</span></label><label class="choice"><input type="radio" name="gate4" value="2"><span><b>C.</b> Trung vị toàn cột</span></label></div><button type="button" class="btn teal" data-check="4">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg4" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="4" disabled>Tiếp tục →</button></div></section>
@@ -317,7 +503,11 @@ print(s.ffill().tolist())</code></pre></details>
 <div class="concept-box"><p>Trùng chính xác là bản ghi giống nhau ở các trường xét. Trùng gần đúng có thể khác hoa thường, khoảng trắng, viết tắt hoặc lỗi chính tả.</p></div>
 <p>duplicated() mặc định đánh dấu lần xuất hiện thứ hai trở đi. subset chọn các cột xác định một bản ghi, nhất là khi mã đơn tự sinh khác nhau.</p>
 <p>Trùng có thể làm lệch thống kê, tăng chi phí và gây rò rỉ nếu cùng bản ghi xuất hiện ở cả tập huấn luyện và kiểm tra.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Tách bản sao chính xác khỏi cặp bản ghi cần xác minh</h3>
+<p>Trước khi so trùng, xác định <strong>một dòng là gì</strong>. Với bảng đầu hóa đơn, khóa có thể là cửa hàng, ngày và mã đơn. Với bảng chi tiết hóa đơn, cần thêm mã dòng. Khách mua hai ly Latte ở hai giao dịch khác nhau vẫn có thể tạo hai dòng giống nhau ở cột khách và món.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Cách dò</th><th scope="col">Kết quả dùng để làm gì?</th></tr></thead><tbody><tr><td><code>df.duplicated()</code></td><td>Tìm bản sao giống nhau trên các cột của bảng, đánh dấu từ lần xuất hiện thứ hai</td></tr><tr><td><code>df.duplicated(subset=khoa)</code></td><td>Tìm dòng lặp theo khóa đang xét dù các cột khác có thể khác nhau</td></tr><tr><td><code>df.duplicated(subset=khoa, keep=False)</code></td><td>Lấy mọi dòng trong nhóm để xem cả dòng đầu và các bản sao</td></tr><tr><td><code>str.strip()</code> và <code>str.casefold()</code></td><td>Chuẩn hóa khóa đối chiếu tên, giữ nguyên cột tên gốc để kiểm tra</td></tr></tbody></table></div>
+<p>Bản ghi lặp có thể đến từ nhập tệp hai lần, gửi biểu mẫu lại hoặc nối bảng một-nhiều làm nhân bản dòng. Sau một phép nối, kiểm tra số dòng và tính duy nhất của khóa. Chỉ dùng <code>merge(validate=&quot;one_to_one&quot;)</code> khi cả hai bảng được kỳ vọng có đúng một dòng cho mỗi khóa.</p>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · “Minh” và “ minh ” sau chuẩn hóa có thể là cùng tên. Hãy đối chiếu mã khách hoặc thời điểm và mã giao dịch trước khi kết luận hai đơn là một. Các dòng thiếu thành phần của khóa cần được xem riêng.</p></div>
 <h3>Ví dụ 01 (PDF tr. 16–20)</h3>
 <div class="py-playground" data-playground="16"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 16–20)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A1&#x27;,&#x27;A2&#x27;,&#x27;A3&#x27;],&#x27;Khach&#x27;:[&#x27;Minh&#x27;,&#x27;Lan&#x27;,&#x27;Minh&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Cà phê&#x27;,&#x27;Trà&#x27;]})
@@ -328,6 +518,7 @@ print(df.duplicated(subset=[&#x27;Khach&#x27;,&#x27;Mon&#x27;]).tolist())
 print(int(df.duplicated(subset=[&#x27;Khach&#x27;,&#x27;Mon&#x27;]).sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 16–20)</summary><pre>[False, False, True]
 1</pre></details>
+<p><strong>Đọc kết quả.</strong> Hai dòng A1 và A3 có cùng khách và món. Cờ True chỉ xuất hiện ở A3. Điều này giúp khoanh cặp cần kiểm tra, chưa chứng minh là cùng giao dịch.</p>
 <h3>Ví dụ 02 (PDF tr. 16–20)</h3>
 <div class="py-playground" data-playground="17"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 16–20)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;Minh&#x27;,&#x27;minh &#x27;,&#x27;Lan&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Trà&#x27;,&#x27;Sữa&#x27;]})
@@ -337,16 +528,56 @@ df = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;Minh&#x27;,&#x27;minh &#x27;,&#x27;L
 df[&#x27;Key&#x27;] = df[&#x27;Khach&#x27;].str.strip().str.casefold()
 print(df.duplicated(subset=[&#x27;Key&#x27;,&#x27;Mon&#x27;]).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 16–20)</summary><pre>[False, True, False]</pre></details>
+<p><strong>Đọc kết quả.</strong> Tên “Minh” và “minh ” cho cùng khóa sau khi bỏ dấu cách và chuẩn hóa hoa thường. Dòng Lan vẫn thuộc nhóm khác.</p>
+<h3>Ví dụ mở rộng 01 · Đếm bản sao dư và xem toàn bộ nhóm trùng</h3>
+<div class="py-playground" data-playground="36"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Đếm bản sao dư và xem toàn bộ nhóm trùng</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;],
+    &quot;MaDon&quot;: [&quot;01&quot;, &quot;01&quot;, &quot;01&quot;, &quot;02&quot;],
+    &quot;Tien&quot;: [25, 25, 40, 25],
+})
+khoa = [&quot;CuaHang&quot;, &quot;MaDon&quot;]
+du_thua = df.duplicated(subset=khoa)
+ca_nhom = df.duplicated(subset=khoa, keep=False)
+print(&quot;Số bản sao dư:&quot;, int(du_thua.sum()))
+print(&quot;Chỉ số cần đối chiếu:&quot;, df.index[ca_nhom].tolist())
+print(&quot;Số đơn theo khóa:&quot;, len(df) - int(du_thua.sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Đếm bản sao dư và xem toàn bộ nhóm trùng" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;CuaHang&quot;: [&quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;A&quot;],
+    &quot;MaDon&quot;: [&quot;01&quot;, &quot;01&quot;, &quot;01&quot;, &quot;02&quot;],
+    &quot;Tien&quot;: [25, 25, 40, 25],
+})
+khoa = [&quot;CuaHang&quot;, &quot;MaDon&quot;]
+du_thua = df.duplicated(subset=khoa)
+ca_nhom = df.duplicated(subset=khoa, keep=False)
+print(&quot;Số bản sao dư:&quot;, int(du_thua.sum()))
+print(&quot;Chỉ số cần đối chiếu:&quot;, df.index[ca_nhom].tolist())
+print(&quot;Số đơn theo khóa:&quot;, len(df) - int(du_thua.sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Đếm bản sao dư và xem toàn bộ nhóm trùng</summary><pre>Số bản sao dư: 1
+Chỉ số cần đối chiếu: [0, 1]
+Số đơn theo khóa: 3</pre></details>
+<p><strong>Đọc kết quả.</strong> Đơn 01 ở A và đơn 01 ở B là hai đơn riêng. Nhóm trùng tại A có hai dòng nhưng chỉ có một dòng dư. Hai cách đếm trả lời hai câu hỏi khác nhau.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Cùng khách mua cùng món hai lần vẫn có thể là hai đơn thật.</p></div>
-<div class="theory-tip"><b>Thực hành 06</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="18"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 06 (PDF tr. 16–20)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Trà&#x27;]})
-print(df.duplicated(subset=[&#x27;Mon&#x27;]).tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 06 (PDF tr. 16–20)" spellcheck="false" hidden>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Trà&#x27;]})
-print(df.duplicated(subset=[&#x27;Mon&#x27;]).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 06</strong> · Đánh dấu mọi dòng có khóa CuaHang, MaDon lặp. Kết quả cần là [True, False, True]. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="18"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 06</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({&quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;MaDon&quot;: [&quot;01&quot;, &quot;01&quot;, &quot;01&quot;]})
+khoa = [&quot;CuaHang&quot;, &quot;MaDon&quot;]
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 06" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({&quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;MaDon&quot;: [&quot;01&quot;, &quot;01&quot;, &quot;01&quot;]})
+khoa = [&quot;CuaHang&quot;, &quot;MaDon&quot;]
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 06</summary><pre><code>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Trà&#x27;]})
-print(df.duplicated(subset=[&#x27;Mon&#x27;]).tolist())</code></pre></details>
+
+df = pd.DataFrame({&quot;CuaHang&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;MaDon&quot;: [&quot;01&quot;, &quot;01&quot;, &quot;01&quot;]})
+khoa = [&quot;CuaHang&quot;, &quot;MaDon&quot;]
+ket_qua = df.duplicated(subset=khoa, keep=False).tolist()
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>[True, False, True]</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>duplicated() mặc định đánh dấu lần nào?</p><div class="choices"><label class="choice"><input type="radio" name="gate5" value="0"><span><b>A.</b> Mọi lần</span></label><label class="choice"><input type="radio" name="gate5" value="1"><span><b>B.</b> Lần thứ hai trở đi</span></label><label class="choice"><input type="radio" name="gate5" value="2"><span><b>C.</b> Chỉ lần đầu</span></label></div><button type="button" class="btn teal" data-check="5">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg5" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="5" disabled>Tiếp tục →</button></div></section>
@@ -355,7 +586,10 @@ print(df.duplicated(subset=[&#x27;Mon&#x27;]).tolist())</code></pre></details>
 <div class="concept-box"><p>drop_duplicates() giữ bản ghi đầu theo mặc định. keep=&quot;last&quot; giữ bản ghi cuối; keep=False loại mọi bản ghi trong nhóm trùng.</p></div>
 <p>Thứ tự quyết định bản ghi được giữ. Nếu muốn giữ bản cập nhật mới nhất, sắp xếp theo thời điểm cập nhật trước khi loại.</p>
 <p>Kiểm tra số dòng trước sau và lưu mã bản ghi bị loại. Có thể giữ mã đơn để truy vết dù so trùng bằng các cột nghiệp vụ.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Chọn bản ghi giữ lại theo bằng chứng</h3>
+<p><code>keep=&quot;first&quot;</code> và <code>keep=&quot;last&quot;</code> xét theo thứ tự hiện tại của DataFrame. Muốn giữ bản đã cập nhật gần nhất, chuyển ngày giờ về đúng kiểu, sắp xếp và giải quyết trường hợp đồng hạng bằng quy tắc nguồn đáng tin cậy. Bản ghi đến cuối trong một tệp chưa chắc là bản mới nhất.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Tình huống</th><th scope="col">Cách giữ bản ghi</th></tr></thead><tbody><tr><td>Nạp lại cùng một tệp</td><td>Giữ một bản của dòng giống hệt</td></tr><tr><td>Bản cập nhật từ hệ thống nguồn</td><td>Giữ phiên bản có thời điểm hoặc số phiên bản mới nhất đã xác minh</td></tr><tr><td>Cùng khóa, số tiền khác nhau và chưa rõ nguyên nhân</td><td>Tách cả nhóm để đối soát, tránh chọn tùy ý</td></tr><tr><td>Thiếu mã giao dịch</td><td>Tìm thông tin bổ sung. Tránh gộp nhiều đơn chưa có mã thành một</td></tr></tbody></table></div>
+<p><code>keep=False</code> trên <code>drop_duplicates</code> loại toàn bộ các dòng thuộc nhóm xuất hiện nhiều lần. Nếu mục tiêu là giữ một đơn để tính doanh thu, lựa chọn này sẽ làm mất cả đơn. Lưu danh sách mã dòng bị loại và kiểm tra tổng tiền trước, sau để thấy hậu quả của quy tắc.</p>
 <h3>Ví dụ 01 (PDF tr. 21)</h3>
 <div class="py-playground" data-playground="19"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 21)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Sữa&#x27;,&#x27;Trà&#x27;]})
@@ -366,6 +600,7 @@ print(df.drop_duplicates(subset=[&#x27;Mon&#x27;])[&#x27;Ma&#x27;].tolist())
 print(df.drop_duplicates(subset=[&#x27;Mon&#x27;],keep=&#x27;last&#x27;)[&#x27;Ma&#x27;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 21)</summary><pre>[&#x27;A&#x27;, &#x27;B&#x27;]
 [&#x27;B&#x27;, &#x27;C&#x27;]</pre></details>
+<p><strong>Đọc kết quả.</strong> Giữ đầu chọn A và B, giữ cuối chọn B và C. Ví dụ dùng tên món để minh họa, đơn thực tế cần khóa giao dịch.</p>
 <h3>Ví dụ 02 (PDF tr. 21)</h3>
 <div class="py-playground" data-playground="20"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 21)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Sữa&#x27;,&#x27;Trà&#x27;]})
@@ -376,16 +611,55 @@ print(df.drop_duplicates(subset=[&#x27;Mon&#x27;],keep=False)[&#x27;Ma&#x27;].to
 print(len(df)-len(df.drop_duplicates(subset=[&#x27;Mon&#x27;])))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 21)</summary><pre>[&#x27;B&#x27;]
 1</pre></details>
+<p><strong>Đọc kết quả.</strong> Với <code>keep=False</code> chỉ còn B vì món Sữa xuất hiện một lần. Theo quy tắc giữ đầu, chỉ loại một dòng.</p>
+<h3>Ví dụ mở rộng 01 · Giữ bản cập nhật mới nhất và lưu các dòng bị thay thế</h3>
+<div class="py-playground" data-playground="37"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Giữ bản cập nhật mới nhất và lưu các dòng bị thay thế</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;Dong&quot;: [&quot;r1&quot;, &quot;r2&quot;, &quot;r3&quot;, &quot;r4&quot;],
+    &quot;MaDon&quot;: [&quot;A01&quot;, &quot;A01&quot;, &quot;B01&quot;, &quot;A01&quot;],
+    &quot;CapNhat&quot;: [&quot;2026-01-04 10:15&quot;, &quot;2026-01-04 09:00&quot;,
+               &quot;2026-01-04 10:00&quot;, &quot;2026-01-04 09:30&quot;],
+    &quot;Tien&quot;: [45, 25, 30, 35],
+})
+ordered = df.assign(CapNhat=pd.to_datetime(df[&quot;CapNhat&quot;])).sort_values(&quot;CapNhat&quot;)
+thay_the = ordered.duplicated(subset=[&quot;MaDon&quot;], keep=&quot;last&quot;)
+print(&quot;Dòng giữ:&quot;, ordered.loc[~thay_the, &quot;Dong&quot;].tolist())
+print(&quot;Dòng bị thay:&quot;, ordered.loc[thay_the, &quot;Dong&quot;].tolist())
+print(&quot;Tổng của bản giữ:&quot;, int(ordered.loc[~thay_the, &quot;Tien&quot;].sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Giữ bản cập nhật mới nhất và lưu các dòng bị thay thế" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;Dong&quot;: [&quot;r1&quot;, &quot;r2&quot;, &quot;r3&quot;, &quot;r4&quot;],
+    &quot;MaDon&quot;: [&quot;A01&quot;, &quot;A01&quot;, &quot;B01&quot;, &quot;A01&quot;],
+    &quot;CapNhat&quot;: [&quot;2026-01-04 10:15&quot;, &quot;2026-01-04 09:00&quot;,
+               &quot;2026-01-04 10:00&quot;, &quot;2026-01-04 09:30&quot;],
+    &quot;Tien&quot;: [45, 25, 30, 35],
+})
+ordered = df.assign(CapNhat=pd.to_datetime(df[&quot;CapNhat&quot;])).sort_values(&quot;CapNhat&quot;)
+thay_the = ordered.duplicated(subset=[&quot;MaDon&quot;], keep=&quot;last&quot;)
+print(&quot;Dòng giữ:&quot;, ordered.loc[~thay_the, &quot;Dong&quot;].tolist())
+print(&quot;Dòng bị thay:&quot;, ordered.loc[thay_the, &quot;Dong&quot;].tolist())
+print(&quot;Tổng của bản giữ:&quot;, int(ordered.loc[~thay_the, &quot;Tien&quot;].sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Giữ bản cập nhật mới nhất và lưu các dòng bị thay thế</summary><pre>Dòng giữ: [&#x27;r3&#x27;, &#x27;r1&#x27;]
+Dòng bị thay: [&#x27;r2&#x27;, &#x27;r4&#x27;]
+Tổng của bản giữ: 75</pre></details>
+<p><strong>Đọc kết quả.</strong> Bản r1 nằm đầu tệp nhưng có thời điểm mới nhất của đơn A01. Sau đối soát, mỗi đơn còn một phiên bản, tổng tiền là 75 đơn vị.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Không bỏ trùng trên cột món đơn lẻ trong dữ liệu thật.</p></div>
-<div class="theory-tip"><b>Thực hành 07</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="21"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 07 (PDF tr. 21)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Sữa&#x27;,&#x27;Trà&#x27;]})
-print(df.drop_duplicates(subset=[&#x27;Mon&#x27;],keep=&#x27;last&#x27;)[&#x27;Ma&#x27;].tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 07 (PDF tr. 21)" spellcheck="false" hidden>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Sữa&#x27;,&#x27;Trà&#x27;]})
-print(df.drop_duplicates(subset=[&#x27;Mon&#x27;],keep=&#x27;last&#x27;)[&#x27;Ma&#x27;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 07</strong> · Trong bảng đã sắp theo phiên bản tăng dần, giữ dòng cuối của mỗi mã đơn. Kết quả cần là [2, 3]. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="21"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 07</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({&quot;MaDon&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;PhienBan&quot;: [1, 2, 3]})
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 07" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({&quot;MaDon&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;PhienBan&quot;: [1, 2, 3]})
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 07</summary><pre><code>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Sữa&#x27;,&#x27;Trà&#x27;]})
-print(df.drop_duplicates(subset=[&#x27;Mon&#x27;],keep=&#x27;last&#x27;)[&#x27;Ma&#x27;].tolist())</code></pre></details>
+
+df = pd.DataFrame({&quot;MaDon&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;A&quot;], &quot;PhienBan&quot;: [1, 2, 3]})
+ket_qua = df.drop_duplicates(subset=[&quot;MaDon&quot;], keep=&quot;last&quot;)[&quot;PhienBan&quot;].tolist()
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>[2, 3]</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>keep=False trong drop_duplicates() làm gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate6" value="0"><span><b>A.</b> Giữ đầu</span></label><label class="choice"><input type="radio" name="gate6" value="1"><span><b>B.</b> Giữ cuối</span></label><label class="choice"><input type="radio" name="gate6" value="2"><span><b>C.</b> Bỏ cả nhóm trùng</span></label></div><button type="button" class="btn teal" data-check="6">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg6" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="6" disabled>Tiếp tục →</button></div></section>
@@ -394,7 +668,10 @@ print(df.drop_duplicates(subset=[&#x27;Mon&#x27;],keep=&#x27;last&#x27;)[&#x27;M
 <div class="concept-box"><p>Min–Max đưa x về (x − min)/(max − min). Slide tính tay với D=[30,50,70,90,100]: 50 thành 20/70 ≈ 0,29.</p></div>
 <p>Phép biến đổi tuyến tính giữ thứ tự. Giá trị mới ngoài khoảng huấn luyện có thể nằm ngoài [0,1]; cột hằng cần xử lý mẫu số bằng 0.</p>
 <p>MinMaxScaler lưu min và max khi fit. Chỉ fit trên tập huấn luyện rồi transform dữ liệu mới bằng cùng tham số.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Đọc công thức, diễn giải khoảng và xử lý biên</h3>
+<p>Một cột ngàn đồng và một cột số ly có độ lớn khác nhau. Với thuật toán dựa trên khoảng cách như KNN, độ chênh trên cột có thang lớn dễ lấn át các cột khác. Min–Max biến đổi mỗi cột riêng theo công thức <strong>(x − min) / (max − min)</strong>. Khi muốn khoảng [a, b], nhân kết quả với (b − a) rồi cộng a.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Điểm gốc</th><th scope="col">Hiệu so với min = 30</th><th scope="col">Chia cho 70</th><th scope="col">Giá trị gần đúng</th></tr></thead><tbody><tr><td>30</td><td>0</td><td>0/70</td><td>0,00</td></tr><tr><td>50</td><td>20</td><td>20/70</td><td>0,29</td></tr><tr><td>70</td><td>40</td><td>40/70</td><td>0,57</td></tr><tr><td>90</td><td>60</td><td>60/70</td><td>0,86</td></tr><tr><td>100</td><td>70</td><td>70/70</td><td>1,00</td></tr></tbody></table></div>
+<p>Phép biến đổi giữ thứ tự và quan hệ tuyến tính khi cột có khoảng biến thiên dương. Một giá trị cực lớn làm khoảng kéo dài, vì vậy phần lớn quan sát có thể bị dồn sát nhau. Nếu <code>max == min</code>, không chia trực tiếp. <code>MinMaxScaler</code> đưa các giá trị trên tập fit của cột hằng về cận dưới. Với dữ liệu mới ngoài khoảng đã học, <code>clip=True</code> có thể chặn đầu ra tại cận đã chọn nhưng cũng che mất độ lớn vượt ngưỡng.</p>
 <h3>Ví dụ 01 (PDF tr. 22–26)</h3>
 <div class="py-playground" data-playground="22"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 22–26)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 s = pd.Series([30,50,70,90,100])
@@ -404,6 +681,7 @@ s = pd.Series([30,50,70,90,100])
 z = (s-s.min())/(s.max()-s.min())
 print(z.round(2).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 22–26)</summary><pre>[0.0, 0.29, 0.57, 0.86, 1.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Điểm thấp nhất thành 0, điểm cao nhất thành 1. Khoảng cách 20 điểm giữa 30 và 50 tương ứng 20/70 trên thang mới.</p>
 <h3>Ví dụ 02 (PDF tr. 22–26)</h3>
 <div class="py-playground" data-playground="23"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 22–26)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">from sklearn.preprocessing import MinMaxScaler
 import pandas as pd
@@ -413,16 +691,39 @@ import pandas as pd
 df = pd.DataFrame({&#x27;Diem&#x27;:[30,50,70,90,100]})
 print(MinMaxScaler().fit_transform(df[[&#x27;Diem&#x27;]])[:,0].round(2).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 22–26)</summary><pre>[0.0, 0.29, 0.57, 0.86, 1.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Kết quả từ thư viện khớp phép tính tay. <code>df[[&quot;Diem&quot;]]</code> giữ đầu vào dạng bảng hai chiều gồm một cột.</p>
+<h3>Ví dụ mở rộng 01 · Dùng cùng min và max cho dữ liệu mới</h3>
+<div class="py-playground" data-playground="38"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Dùng cùng min và max cho dữ liệu mới</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+
+train = pd.DataFrame({&quot;Diem&quot;: [30, 50, 100], &quot;SoLanThi&quot;: [1, 1, 1]})
+test = pd.DataFrame({&quot;Diem&quot;: [20, 110], &quot;SoLanThi&quot;: [1, 1]})
+scaler = MinMaxScaler().fit(train)
+print(&quot;Min đã học:&quot;, scaler.data_min_.tolist())
+print(&quot;Max đã học:&quot;, scaler.data_max_.tolist())
+print(&quot;Tập mới:&quot;, scaler.transform(test).round(2).tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Dùng cùng min và max cho dữ liệu mới" spellcheck="false" hidden>import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+
+train = pd.DataFrame({&quot;Diem&quot;: [30, 50, 100], &quot;SoLanThi&quot;: [1, 1, 1]})
+test = pd.DataFrame({&quot;Diem&quot;: [20, 110], &quot;SoLanThi&quot;: [1, 1]})
+scaler = MinMaxScaler().fit(train)
+print(&quot;Min đã học:&quot;, scaler.data_min_.tolist())
+print(&quot;Max đã học:&quot;, scaler.data_max_.tolist())
+print(&quot;Tập mới:&quot;, scaler.transform(test).round(2).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Dùng cùng min và max cho dữ liệu mới</summary><pre>Min đã học: [30.0, 1.0]
+Max đã học: [100.0, 1.0]
+Tập mới: [[-0.14, 0.0], [1.14, 0.0]]</pre></details>
+<p><strong>Đọc kết quả.</strong> Điểm 20 dưới cận huấn luyện nên thành −0,14. Điểm 110 vượt cận nên thành 1,14. Cột SoLanThi hằng trên tập fit và các giá trị mới vẫn là 1, nên cột này nhận 0.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Giá trị mới ngoài khoảng fit có thể vượt [0,1].</p></div>
-<div class="theory-tip"><b>Thực hành 08</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="24"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 08 (PDF tr. 22–26)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-s = pd.Series([30,50,70,90,100])
-print(round(((s-s.min())/(s.max()-s.min())).iloc[1],2))</code></pre><textarea class="py-editor" aria-label="Thực hành 08 (PDF tr. 22–26)" spellcheck="false" hidden>import pandas as pd
-s = pd.Series([30,50,70,90,100])
-print(round(((s-s.min())/(s.max()-s.min())).iloc[1],2))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
-<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 08</summary><pre><code>import pandas as pd
-s = pd.Series([30,50,70,90,100])
-print(round(((s-s.min())/(s.max()-s.min())).iloc[1],2))</code></pre></details>
+<div class="theory-tip">📌 <strong>Thực hành 08</strong> · Tính điểm Min–Max của 70 khi min = 30, max = 100, làm tròn hai chữ số. Kết quả cần là 0.57. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="24"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 08</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">x, min_fit, max_fit = 70, 30, 100
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 08" spellcheck="false" hidden>x, min_fit, max_fit = 70, 30, 100
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 08</summary><pre><code>x, min_fit, max_fit = 70, 30, 100
+ket_qua = round((x - min_fit) / (max_fit - min_fit), 2)
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>0.57</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Min–Max của 50 khi min=30, max=100 gần bằng bao nhiêu?</p><div class="choices"><label class="choice"><input type="radio" name="gate7" value="0"><span><b>A.</b> 0,29</span></label><label class="choice"><input type="radio" name="gate7" value="1"><span><b>B.</b> 0,50</span></label><label class="choice"><input type="radio" name="gate7" value="2"><span><b>C.</b> 1,00</span></label></div><button type="button" class="btn teal" data-check="7">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg7" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="7" disabled>Tiếp tục →</button></div></section>
@@ -431,7 +732,12 @@ print(round(((s-s.min())/(s.max()-s.min())).iloc[1],2))</code></pre></details>
 <div class="concept-box"><p>Z-score dùng (x − mean)/std. Trên tập dùng để fit, kết quả có mean 0 và độ lệch chuẩn tổng thể 1, không bị giới hạn [0,1].</p></div>
 <p>Với D=[30,50,70,90,100], mean=68 và std tổng thể xấp xỉ 25,61; điểm 30 thành khoảng −1,48. StandardScaler dùng ddof=0.</p>
 <p>Z-score không biến phân phối thành phân phối chuẩn; nó chỉ tịnh tiến và co giãn thang đo. Ngoại lệ vẫn ảnh hưởng mean và std.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Diễn giải khoảng cách đến trung bình và chọn thang đo</h3>
+<p>Tính z-score qua hai bước: trừ trung bình để đặt tâm về 0, rồi chia độ lệch chuẩn để đo theo đơn vị độ lệch chuẩn. Với 5 điểm của slide, tổng bình phương khoảng cách đến 68 là 3.280. Nếu dùng quy ước tổng thể, phương sai bằng 3.280/5 = 656 và độ lệch chuẩn xấp xỉ 25,61. Giá trị 100 có z xấp xỉ 1,25 khi làm tròn hai chữ số.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Điểm gốc</th><th scope="col">Hiệu so với mean = 68</th><th scope="col">Z-score gần đúng</th></tr></thead><tbody><tr><td>30</td><td>−38</td><td>−1,48</td></tr><tr><td>50</td><td>−18</td><td>−0,70</td></tr><tr><td>70</td><td>2</td><td>0,08</td></tr><tr><td>90</td><td>22</td><td>0,86</td></tr><tr><td>100</td><td>32</td><td>1,25</td></tr></tbody></table></div>
+<p>Z âm nằm dưới trung bình, z dương nằm trên trung bình. Mean gần 0 và độ lệch chuẩn bằng 1 chỉ được kỳ vọng trên tập fit và với cột có phương sai dương. <code>StandardScaler</code> dùng <code>ddof=0</code>. <code>Series.std()</code> của Pandas mặc định dùng <code>ddof=1</code>. Với cột hằng, scaler vẫn trừ trung bình nhưng dùng hệ số chia 1.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Khi cần</th><th scope="col">Cách cân nhắc</th></tr></thead><tbody><tr><td>Khoảng [0, 1] trên tập fit</td><td>Min–Max. Kiểm tra ảnh hưởng của hai giá trị cực biên</td></tr><tr><td>Thang đo theo đơn vị độ lệch chuẩn</td><td>Z-score. Kiểm tra ngoại lệ kéo mean và std</td></tr><tr><td>Cột số lệch mạnh và có ngoại lệ hợp lệ</td><td>Có thể cân nhắc <code>RobustScaler</code>, dùng trung vị và khoảng tứ phân vị mặc định</td></tr><tr><td>Mô hình cây quyết định</td><td>Thường có thể giữ thang gốc vì điều kiện tách dựa trên thứ tự giá trị</td></tr></tbody></table></div>
+<div class="pitfall-box"><p>⚠️ <strong>Đọc đúng z-score</strong> · Z-score giữ dạng phân phối khi co giãn. Không suy ra dữ liệu có phân phối chuẩn hoặc tự động xóa mọi đơn trên 3 độ lệch chuẩn. Một đơn lớn có thể là hợp đồng hợp lệ.</p></div>
 <h3>Ví dụ 01 (PDF tr. 27–29)</h3>
 <div class="py-playground" data-playground="25"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 27–29)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import numpy as np
 a = np.array([30,50,70,90,100])
@@ -445,6 +751,7 @@ print(np.round((a-a.mean())/a.std(ddof=0),2).tolist())</textarea><div class="py-
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 27–29)</summary><pre>68.0
 25.61
 [-1.48, -0.7, 0.08, 0.86, 1.25]</pre></details>
+<p><strong>Đọc kết quả.</strong> Mean là 68 và std tổng thể làm tròn là 25,61. Điểm 70 hơi cao hơn mean nên có z dương nhỏ.</p>
 <h3>Ví dụ 02 (PDF tr. 27–29)</h3>
 <div class="py-playground" data-playground="26"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 27–29)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">from sklearn.preprocessing import StandardScaler
 import pandas as pd
@@ -457,39 +764,89 @@ print(z.round(2).tolist())
 print(round(float(z.std(ddof=0)),2))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 27–29)</summary><pre>[-1.48, -0.7, 0.08, 0.86, 1.25]
 1.0</pre></details>
+<p><strong>Đọc kết quả.</strong> <code>StandardScaler</code> cho cùng kết quả với phép tính tay. Dùng cùng <code>ddof=0</code> khi kiểm tra độ lệch chuẩn của kết quả.</p>
+<h3>Ví dụ mở rộng 01 · So sánh quy ước độ lệch chuẩn và kiểm tra cột hằng</h3>
+<div class="py-playground" data-playground="39"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · So sánh quy ước độ lệch chuẩn và kiểm tra cột hằng</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+df = pd.DataFrame({&quot;Diem&quot;: [30, 50, 70, 90, 100], &quot;SoLanThi&quot;: [1] * 5})
+z = pd.DataFrame(StandardScaler().fit_transform(df), columns=df.columns)
+print(&quot;Mean:&quot;, round(df[&quot;Diem&quot;].mean(), 2))
+print(&quot;Std tổng thể:&quot;, round(df[&quot;Diem&quot;].std(ddof=0), 2))
+print(&quot;Std mẫu:&quot;, round(df[&quot;Diem&quot;].std(ddof=1), 2))
+print(&quot;Std sau chuẩn hóa:&quot;, z.std(ddof=0).round(2).to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · So sánh quy ước độ lệch chuẩn và kiểm tra cột hằng" spellcheck="false" hidden>import pandas as pd
+from sklearn.preprocessing import StandardScaler
+
+df = pd.DataFrame({&quot;Diem&quot;: [30, 50, 70, 90, 100], &quot;SoLanThi&quot;: [1] * 5})
+z = pd.DataFrame(StandardScaler().fit_transform(df), columns=df.columns)
+print(&quot;Mean:&quot;, round(df[&quot;Diem&quot;].mean(), 2))
+print(&quot;Std tổng thể:&quot;, round(df[&quot;Diem&quot;].std(ddof=0), 2))
+print(&quot;Std mẫu:&quot;, round(df[&quot;Diem&quot;].std(ddof=1), 2))
+print(&quot;Std sau chuẩn hóa:&quot;, z.std(ddof=0).round(2).to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · So sánh quy ước độ lệch chuẩn và kiểm tra cột hằng</summary><pre>Mean: 68.0
+Std tổng thể: 25.61
+Std mẫu: 28.64
+Std sau chuẩn hóa: {&#x27;Diem&#x27;: 1.0, &#x27;SoLanThi&#x27;: 0.0}</pre></details>
+<p><strong>Đọc kết quả.</strong> Độ lệch chuẩn tổng thể là 25,61, còn độ lệch chuẩn mẫu là 28,64. Sau biến đổi, Diem có độ lệch chuẩn tổng thể 1. SoLanThi vẫn là cột hằng nên có độ lệch chuẩn 0.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Kiểm tra std=1 bằng ddof=0 để khớp StandardScaler.</p></div>
-<div class="theory-tip"><b>Thực hành 09</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="27"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 09 (PDF tr. 27–29)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import numpy as np
-a = np.array([30,50,70,90,100])
-print(round(float((a[0]-a.mean())/a.std(ddof=0)),2))</code></pre><textarea class="py-editor" aria-label="Thực hành 09 (PDF tr. 27–29)" spellcheck="false" hidden>import numpy as np
-a = np.array([30,50,70,90,100])
-print(round(float((a[0]-a.mean())/a.std(ddof=0)),2))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
-<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 09</summary><pre><code>import numpy as np
-a = np.array([30,50,70,90,100])
-print(round(float((a[0]-a.mean())/a.std(ddof=0)),2))</code></pre></details>
+<div class="theory-tip">📌 <strong>Thực hành 09</strong> · Tính z-score cho điểm 90 theo quy ước tổng thể. Làm tròn hai chữ số, kết quả cần là 0.86. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="27"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 09</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+s = pd.Series([30, 50, 70, 90, 100])
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 09" spellcheck="false" hidden>import pandas as pd
+
+s = pd.Series([30, 50, 70, 90, 100])
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 09</summary><pre><code>import pandas as pd
+
+s = pd.Series([30, 50, 70, 90, 100])
+ket_qua = round((90 - s.mean()) / s.std(ddof=0), 2)
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>0.86</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Z-score bằng 0 nghĩa là gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate8" value="0"><span><b>A.</b> Giá trị bằng mean</span></label><label class="choice"><input type="radio" name="gate8" value="1"><span><b>B.</b> Giá trị nhỏ nhất</span></label><label class="choice"><input type="radio" name="gate8" value="2"><span><b>C.</b> Giá trị thiếu</span></label></div><button type="button" class="btn teal" data-check="8">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg8" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="8" disabled>Tiếp tục →</button></div></section>
 <section class="lesson card" id="lesson9" data-lesson="9"><div class="stephead"><span class="tag">MỤC 10/10</span><span class="pill">PDF tr. 30–34</span></div>
 <h2>Quy trình chuẩn bị dữ liệu</h2><p class="lead">Tham số fit scaler nên lấy từ đâu?</p><div class="lesson-body">
 <div class="concept-box"><p>Ba bài thực hành cuối slide yêu cầu xử lý thiếu bằng thresh/median/mode; chuẩn hóa tên khách rồi bỏ trùng; thêm bốn cột Min–Max/Z-score cho điểm và giờ học.</p></div>
-<p>Quy trình tái lập: kiểm kê, xác định khóa nghiệp vụ, xử lý thiếu, chuẩn hóa chuỗi, bỏ trùng có lưu dấu vết, rồi fit scaler trên tập huấn luyện.</p>
+<p>Quy trình tái lập bắt đầu bằng kiểm kê, chuẩn hóa kiểu và khóa, rồi đối soát bản sao. Sau đó chọn cách xử lý thiếu và học tham số chuẩn hóa trên tập huấn luyện nếu chuẩn bị dữ liệu cho mô hình.</p>
 <p>Đối soát sau mỗi bước: số dòng thay đổi bao nhiêu, còn ô thiếu không, nhóm nào bị ảnh hưởng và min/max/mean/std có đúng kỳ vọng.</p>
-<div class="visual-flow"><b>Quan sát → quyết định → đối soát</b><p>Kiểm tra dữ liệu gốc, chọn quy tắc có lý do nghiệp vụ, rồi đo tác động sau xử lý.</p></div>
+<h3>Từ slide đến quy trình có thể chạy lại và đối soát</h3>
+<p>Các ví dụ dưới đây dùng dữ liệu minh họa nhỏ theo ba yêu cầu ở trang 31–33. Hãy thử dự đoán số dòng bị loại, trường được điền và các giá trị chuẩn hóa trước khi chạy.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Đầu việc</th><th scope="col">Trước khi xử lý</th><th scope="col">Sau khi xử lý</th></tr></thead><tbody><tr><td>Thiếu dữ liệu sinh viên</td><td>Đếm theo cột và đếm tổng</td><td>Đối chiếu số dòng giữ, số ô đã điền và số ô còn thiếu</td></tr><tr><td>Trùng lặp đơn hàng</td><td>Xác định dòng dư theo khóa gốc, chuẩn hóa tên</td><td>Kiểm tra khóa đã chọn và lưu mã dòng bị loại</td></tr><tr><td>Chuẩn hóa điểm và số giờ học</td><td>Giữ cột gốc và xác định cột số cần biến đổi</td><td>Tạo bốn cột mới, kiểm tra Min–Max và mean/std tổng thể</td></tr></tbody></table></div>
+<div class="visual-flow"><ol><li>Giữ bản gốc và ghi lại đơn vị, kiểu dữ liệu, khóa và các trường bắt buộc.</li><li>Chuẩn hóa cách đọc cột, nhận diện ký hiệu thiếu và xác minh khóa trước khi loại bản sao. Tránh dùng giá trị vừa điền làm bằng chứng hai giao dịch là một.</li><li>Với mô hình, tách tập theo thời gian hoặc nhóm khi phù hợp. Bản sao và các phiên bản của cùng giao dịch không nên nằm ở cả hai tập. Chỉ học median, mode và tham số scaler từ tập huấn luyện.</li><li>Chạy lại bằng cùng quy tắc và đối chiếu số dòng, ô thiếu, khóa trùng, tổng số liệu theo cửa hàng và tham số biến đổi.</li></ol></div>
+<div class="theory-tip"><p>📌 <strong>Báo cáo và mô hình</strong> · Báo cáo doanh thu giữ đơn vị tiền gốc. Chuỗi tiền xử lý cho mô hình sinh đặc trưng mới, nên giữ mã giao dịch để truy vết nhưng loại mã khỏi những cột đưa vào scaler.</p></div>
 <h3>Ví dụ 01 (PDF tr. 30–34)</h3>
 <div class="py-playground" data-playground="28"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 30–34)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30],&#x27;Khach&#x27;:[&#x27;Minh&#x27;,&#x27;minh&#x27;,&#x27;Lan&#x27;]})
-df[&#x27;Gia&#x27;] = df[&#x27;Gia&#x27;].fillna(df[&#x27;Gia&#x27;].median())
-df[&#x27;Key&#x27;] = df[&#x27;Khach&#x27;].str.strip().str.casefold()
-print(int(df.isna().sum().sum()))
-print(df.drop_duplicates(subset=[&#x27;Key&#x27;,&#x27;Gia&#x27;])[&#x27;Ma&#x27;].tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 30–34)" spellcheck="false" hidden>import pandas as pd
-df = pd.DataFrame({&#x27;Ma&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;Gia&#x27;:[20,None,30],&#x27;Khach&#x27;:[&#x27;Minh&#x27;,&#x27;minh&#x27;,&#x27;Lan&#x27;]})
-df[&#x27;Gia&#x27;] = df[&#x27;Gia&#x27;].fillna(df[&#x27;Gia&#x27;].median())
-df[&#x27;Key&#x27;] = df[&#x27;Khach&#x27;].str.strip().str.casefold()
-print(int(df.isna().sum().sum()))
-print(df.drop_duplicates(subset=[&#x27;Key&#x27;,&#x27;Gia&#x27;])[&#x27;Ma&#x27;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
-<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 30–34)</summary><pre>0
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;C&#x27;]</pre></details>
+
+df = pd.DataFrame({
+    &quot;MaDon&quot;: [&quot;A01&quot;, &quot;A01&quot;, &quot;B01&quot;, &quot;C01&quot;],
+    &quot;Gia&quot;: [20, 20, None, 30],
+    &quot;Khach&quot;: [&quot;Minh&quot;, &quot;Minh&quot;, &quot;Lan&quot;, &quot;Mai&quot;],
+})
+can = [&quot;MaDon&quot;, &quot;Gia&quot;]
+doi_soat = df[df[can].isna().any(axis=1)]
+bao_cao = df.dropna(subset=can).drop_duplicates()
+print(&quot;Cần tra lại:&quot;, doi_soat[&quot;MaDon&quot;].tolist())
+print(&quot;Đơn đã xác minh:&quot;, bao_cao[&quot;MaDon&quot;].tolist())
+print(&quot;Doanh thu của đơn đã xác minh:&quot;, int(bao_cao[&quot;Gia&quot;].sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 30–34)" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;MaDon&quot;: [&quot;A01&quot;, &quot;A01&quot;, &quot;B01&quot;, &quot;C01&quot;],
+    &quot;Gia&quot;: [20, 20, None, 30],
+    &quot;Khach&quot;: [&quot;Minh&quot;, &quot;Minh&quot;, &quot;Lan&quot;, &quot;Mai&quot;],
+})
+can = [&quot;MaDon&quot;, &quot;Gia&quot;]
+doi_soat = df[df[can].isna().any(axis=1)]
+bao_cao = df.dropna(subset=can).drop_duplicates()
+print(&quot;Cần tra lại:&quot;, doi_soat[&quot;MaDon&quot;].tolist())
+print(&quot;Đơn đã xác minh:&quot;, bao_cao[&quot;MaDon&quot;].tolist())
+print(&quot;Doanh thu của đơn đã xác minh:&quot;, int(bao_cao[&quot;Gia&quot;].sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 30–34)</summary><pre>Cần tra lại: [&#x27;B01&#x27;]
+Đơn đã xác minh: [&#x27;A01&#x27;, &#x27;C01&#x27;]
+Doanh thu của đơn đã xác minh: 50</pre></details>
+<p><strong>Đọc kết quả.</strong> Mã đơn và giá là hai trường bắt buộc trong báo cáo này. Đơn thiếu giá được tách để tra hóa đơn, rồi mới loại bản sao chính xác và cộng doanh thu đã xác minh.</p>
 <h3>Ví dụ 02 (PDF tr. 30–34)</h3>
 <div class="py-playground" data-playground="29"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 30–34)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
 from sklearn.preprocessing import MinMaxScaler,StandardScaler
@@ -509,19 +866,172 @@ print(z.std(axis=0,ddof=0).round(2).tolist())</textarea><div class="py-output"><
 <details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 30–34)</summary><pre>[0.0, 0.0]
 [0.0, 0.0]
 [1.0, 1.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Mỗi cột được biến đổi riêng. Dòng đầu chứa min của cả hai cột nên nhận hai giá trị 0. Hai cột Z-score có mean gần 0 và std tổng thể gần 1.</p>
+<h3>Ví dụ mở rộng 01 · Slide tr. 31: xử lý bảng điểm sinh viên thiếu dữ liệu</h3>
+<div class="py-playground" data-playground="40"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 01 · Slide tr. 31: xử lý bảng điểm sinh viên thiếu dữ liệu</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;MaSV&quot;: [&quot;SV01&quot;, &quot;SV02&quot;, &quot;SV03&quot;, &quot;SV04&quot;, &quot;SV05&quot;],
+    &quot;DiemToan&quot;: [8, None, 7, None, 9],
+    &quot;DiemLy&quot;: [7, 8, None, None, 9],
+    &quot;DiemHoa&quot;: [6, 8, 9, 9, 7],
+    &quot;Lop&quot;: [&quot;K01&quot;, &quot;K01&quot;, &quot;K02&quot;, &quot;K02&quot;, None],
+})
+diem = [&quot;DiemToan&quot;, &quot;DiemLy&quot;, &quot;DiemHoa&quot;]
+print(&quot;Thiếu theo cột:&quot;, df.isna().sum().to_dict())
+print(&quot;Tổng ô thiếu:&quot;, int(df.isna().sum().sum()))
+sach = df.dropna(thresh=df.shape[1] - 1).copy()
+sach[diem] = sach[diem].fillna(sach[diem].median())
+sach[&quot;Lop&quot;] = sach[&quot;Lop&quot;].fillna(sach[&quot;Lop&quot;].mode().iloc[0])
+print(sach.to_string(index=False))
+print(&quot;Còn thiếu:&quot;, int(sach.isna().sum().sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 01 · Slide tr. 31: xử lý bảng điểm sinh viên thiếu dữ liệu" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;MaSV&quot;: [&quot;SV01&quot;, &quot;SV02&quot;, &quot;SV03&quot;, &quot;SV04&quot;, &quot;SV05&quot;],
+    &quot;DiemToan&quot;: [8, None, 7, None, 9],
+    &quot;DiemLy&quot;: [7, 8, None, None, 9],
+    &quot;DiemHoa&quot;: [6, 8, 9, 9, 7],
+    &quot;Lop&quot;: [&quot;K01&quot;, &quot;K01&quot;, &quot;K02&quot;, &quot;K02&quot;, None],
+})
+diem = [&quot;DiemToan&quot;, &quot;DiemLy&quot;, &quot;DiemHoa&quot;]
+print(&quot;Thiếu theo cột:&quot;, df.isna().sum().to_dict())
+print(&quot;Tổng ô thiếu:&quot;, int(df.isna().sum().sum()))
+sach = df.dropna(thresh=df.shape[1] - 1).copy()
+sach[diem] = sach[diem].fillna(sach[diem].median())
+sach[&quot;Lop&quot;] = sach[&quot;Lop&quot;].fillna(sach[&quot;Lop&quot;].mode().iloc[0])
+print(sach.to_string(index=False))
+print(&quot;Còn thiếu:&quot;, int(sach.isna().sum().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 01 · Slide tr. 31: xử lý bảng điểm sinh viên thiếu dữ liệu</summary><pre>Thiếu theo cột: {&#x27;MaSV&#x27;: 0, &#x27;DiemToan&#x27;: 2, &#x27;DiemLy&#x27;: 2, &#x27;DiemHoa&#x27;: 0, &#x27;Lop&#x27;: 1}
+Tổng ô thiếu: 5
+MaSV  DiemToan  DiemLy  DiemHoa Lop
+SV01       8.0     7.0        6 K01
+SV02       8.0     8.0        8 K01
+SV03       7.0     8.0        9 K02
+SV05       9.0     9.0        7 K01
+Còn thiếu: 0</pre></details>
+<p><strong>Đọc kết quả.</strong> SV04 thiếu hai ô nên bị loại. Median từng cột điểm và mode của Lop được tính trên bốn dòng còn lại. Kiểm tra cuối cho thấy 0 ô thiếu.</p>
+<h3>Ví dụ mở rộng 02 · Slide tr. 32: phát hiện và loại bản sao sau khi chuẩn hóa tên</h3>
+<div class="py-playground" data-playground="41"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 02 · Slide tr. 32: phát hiện và loại bản sao sau khi chuẩn hóa tên</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({
+    &quot;MaDon&quot;: [&quot;DH001&quot;, &quot;DH002&quot;, &quot;DH003&quot;, &quot;DH004&quot;, &quot;DH005&quot;],
+    &quot;KhachHang&quot;: [&quot;Lan&quot;, &quot;Minh&quot;, &quot;Lan&quot;, &quot;An&quot;, &quot;minh&quot;],
+    &quot;SanPham&quot;: [&quot;Latte&quot;, &quot;Trà&quot;, &quot;Latte&quot;, &quot;Bạc xỉu&quot;, &quot;Trà&quot;],
+    &quot;ThanhPho&quot;: [&quot;Hà Nội&quot;, &quot;Hà Nội&quot;, &quot;Hà Nội&quot;, &quot;Huế&quot;, &quot;Hà Nội&quot;],
+})
+khoa = [&quot;KhachHang&quot;, &quot;SanPham&quot;, &quot;ThanhPho&quot;]
+goc = df.duplicated(subset=khoa)
+print(&quot;Dòng dư trước chuẩn hóa:&quot;, int(goc.sum()), df.loc[goc, &quot;MaDon&quot;].tolist())
+print(df.loc[df.duplicated(subset=khoa, keep=False)].to_string(index=False))
+chuan = df.assign(KhachHang=df[&quot;KhachHang&quot;].str.strip().str.casefold())
+du = chuan.duplicated(subset=khoa)
+print(&quot;Dòng dư sau chuẩn hóa:&quot;, int(du.sum()), df.loc[du, &quot;MaDon&quot;].tolist())
+print(df.loc[~du].to_string(index=False))</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 02 · Slide tr. 32: phát hiện và loại bản sao sau khi chuẩn hóa tên" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;MaDon&quot;: [&quot;DH001&quot;, &quot;DH002&quot;, &quot;DH003&quot;, &quot;DH004&quot;, &quot;DH005&quot;],
+    &quot;KhachHang&quot;: [&quot;Lan&quot;, &quot;Minh&quot;, &quot;Lan&quot;, &quot;An&quot;, &quot;minh&quot;],
+    &quot;SanPham&quot;: [&quot;Latte&quot;, &quot;Trà&quot;, &quot;Latte&quot;, &quot;Bạc xỉu&quot;, &quot;Trà&quot;],
+    &quot;ThanhPho&quot;: [&quot;Hà Nội&quot;, &quot;Hà Nội&quot;, &quot;Hà Nội&quot;, &quot;Huế&quot;, &quot;Hà Nội&quot;],
+})
+khoa = [&quot;KhachHang&quot;, &quot;SanPham&quot;, &quot;ThanhPho&quot;]
+goc = df.duplicated(subset=khoa)
+print(&quot;Dòng dư trước chuẩn hóa:&quot;, int(goc.sum()), df.loc[goc, &quot;MaDon&quot;].tolist())
+print(df.loc[df.duplicated(subset=khoa, keep=False)].to_string(index=False))
+chuan = df.assign(KhachHang=df[&quot;KhachHang&quot;].str.strip().str.casefold())
+du = chuan.duplicated(subset=khoa)
+print(&quot;Dòng dư sau chuẩn hóa:&quot;, int(du.sum()), df.loc[du, &quot;MaDon&quot;].tolist())
+print(df.loc[~du].to_string(index=False))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 02 · Slide tr. 32: phát hiện và loại bản sao sau khi chuẩn hóa tên</summary><pre>Dòng dư trước chuẩn hóa: 1 [&#x27;DH003&#x27;]
+MaDon KhachHang SanPham ThanhPho
+DH001       Lan   Latte   Hà Nội
+DH003       Lan   Latte   Hà Nội
+Dòng dư sau chuẩn hóa: 2 [&#x27;DH003&#x27;, &#x27;DH005&#x27;]
+MaDon KhachHang SanPham ThanhPho
+DH001       Lan   Latte   Hà Nội
+DH002      Minh     Trà   Hà Nội
+DH004        An Bạc xỉu      Huế</pre></details>
+<p><strong>Đọc kết quả.</strong> Trước chuẩn hóa chỉ DH003 bị đánh dấu dư. Sau chuẩn hóa, DH005 cũng trùng khóa với DH002. Dữ liệu được giữ vẫn dùng cách viết tên ban đầu. Bảng minh họa giả định đây là bản sao đã được xác minh.</p>
+<h3>Ví dụ mở rộng 03 · Slide tr. 33: chuẩn hóa hai cột và giữ thang gốc</h3>
+<div class="py-playground" data-playground="42"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 03 · Slide tr. 33: chuẩn hóa hai cột và giữ thang gốc</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+df = pd.DataFrame({&quot;DiemThi&quot;: [30, 50, 70, 90, 100], &quot;SoGioHoc&quot;: [2, 4, 6, 8, 10]})
+cot = [&quot;DiemThi&quot;, &quot;SoGioHoc&quot;]
+minmax = [&quot;DiemThi_MinMax&quot;, &quot;SoGioHoc_MinMax&quot;]
+zscore = [&quot;DiemThi_Zscore&quot;, &quot;SoGioHoc_Zscore&quot;]
+df[minmax] = MinMaxScaler().fit_transform(df[cot])
+df[zscore] = StandardScaler().fit_transform(df[cot])
+print(df.round(2).to_string(index=False))
+print(&quot;Min:&quot;, df[minmax].min().tolist(), &quot;Max:&quot;, df[minmax].max().tolist())
+print(&quot;Mean gần 0:&quot;, df[zscore].mean().abs().lt(1e-10).tolist())
+print(&quot;Std tổng thể:&quot;, df[zscore].std(ddof=0).round(2).tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 03 · Slide tr. 33: chuẩn hóa hai cột và giữ thang gốc" spellcheck="false" hidden>import pandas as pd
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
+
+df = pd.DataFrame({&quot;DiemThi&quot;: [30, 50, 70, 90, 100], &quot;SoGioHoc&quot;: [2, 4, 6, 8, 10]})
+cot = [&quot;DiemThi&quot;, &quot;SoGioHoc&quot;]
+minmax = [&quot;DiemThi_MinMax&quot;, &quot;SoGioHoc_MinMax&quot;]
+zscore = [&quot;DiemThi_Zscore&quot;, &quot;SoGioHoc_Zscore&quot;]
+df[minmax] = MinMaxScaler().fit_transform(df[cot])
+df[zscore] = StandardScaler().fit_transform(df[cot])
+print(df.round(2).to_string(index=False))
+print(&quot;Min:&quot;, df[minmax].min().tolist(), &quot;Max:&quot;, df[minmax].max().tolist())
+print(&quot;Mean gần 0:&quot;, df[zscore].mean().abs().lt(1e-10).tolist())
+print(&quot;Std tổng thể:&quot;, df[zscore].std(ddof=0).round(2).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 03 · Slide tr. 33: chuẩn hóa hai cột và giữ thang gốc</summary><pre> DiemThi  SoGioHoc  DiemThi_MinMax  SoGioHoc_MinMax  DiemThi_Zscore  SoGioHoc_Zscore
+      30         2            0.00             0.00           -1.48            -1.41
+      50         4            0.29             0.25           -0.70            -0.71
+      70         6            0.57             0.50            0.08             0.00
+      90         8            0.86             0.75            0.86             0.71
+     100        10            1.00             1.00            1.25             1.41
+Min: [0.0, 0.0] Max: [1.0, 1.0]
+Mean gần 0: [True, True]
+Std tổng thể: [1.0, 1.0]</pre></details>
+<p><strong>Đọc kết quả.</strong> Bảng kết quả có hai cột gốc và bốn cột mới. Ta kiểm tra mean gần 0 với một sai số nhỏ vì các phép tính dùng số thực.</p>
+<h3>Ví dụ mở rộng 04 · Mở rộng: ghép điền khuyết và chuẩn hóa bằng Pipeline</h3>
+<div class="py-playground" data-playground="43"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ mở rộng 04 · Mở rộng: ghép điền khuyết và chuẩn hóa bằng Pipeline</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import MinMaxScaler
+
+train = pd.DataFrame({&quot;Gia&quot;: [20, 30, None, 40], &quot;Ly&quot;: [1, 3, 2, 4]})
+test = pd.DataFrame({&quot;Gia&quot;: [None, 50], &quot;Ly&quot;: [2, 5]})
+tien_xu_ly = make_pipeline(SimpleImputer(strategy=&quot;median&quot;), MinMaxScaler())
+tien_xu_ly.fit(train)
+print(&quot;Median đã học:&quot;, tien_xu_ly.named_steps[&quot;simpleimputer&quot;].statistics_.tolist())
+print(&quot;Tập kiểm tra:&quot;, tien_xu_ly.transform(test).round(2).tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ mở rộng 04 · Mở rộng: ghép điền khuyết và chuẩn hóa bằng Pipeline" spellcheck="false" hidden>import pandas as pd
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import MinMaxScaler
+
+train = pd.DataFrame({&quot;Gia&quot;: [20, 30, None, 40], &quot;Ly&quot;: [1, 3, 2, 4]})
+test = pd.DataFrame({&quot;Gia&quot;: [None, 50], &quot;Ly&quot;: [2, 5]})
+tien_xu_ly = make_pipeline(SimpleImputer(strategy=&quot;median&quot;), MinMaxScaler())
+tien_xu_ly.fit(train)
+print(&quot;Median đã học:&quot;, tien_xu_ly.named_steps[&quot;simpleimputer&quot;].statistics_.tolist())
+print(&quot;Tập kiểm tra:&quot;, tien_xu_ly.transform(test).round(2).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ mở rộng 04 · Mở rộng: ghép điền khuyết và chuẩn hóa bằng Pipeline</summary><pre>Median đã học: [30.0, 2.5]
+Tập kiểm tra: [[0.5, 0.33], [1.5, 1.33]]</pre></details>
+<p><strong>Đọc kết quả.</strong> Giá thiếu ở tập kiểm tra lấy median huấn luyện là 30. Đơn giá 50 và số ly 5 vượt cận huấn luyện nên có thể nhận kết quả lớn hơn 1. Các tham số không thay đổi khi gọi <code>transform</code>.</p>
 <div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Lưu quy tắc và số bản ghi bị ảnh hưởng ở mỗi bước.</p></div>
-<div class="theory-tip"><b>Thực hành 10</b> · Chạy mã rồi giải thích kết quả.</div>
-<div class="py-playground practice" data-playground="30"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 10 (PDF tr. 30–34)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
-df = pd.DataFrame({&#x27;Gia&#x27;:[20,None,30]})
-df[&#x27;Gia&#x27;] = df[&#x27;Gia&#x27;].fillna(df[&#x27;Gia&#x27;].median())
-print(int(df.isna().sum().sum()))</code></pre><textarea class="py-editor" aria-label="Thực hành 10 (PDF tr. 30–34)" spellcheck="false" hidden>import pandas as pd
-df = pd.DataFrame({&#x27;Gia&#x27;:[20,None,30]})
-df[&#x27;Gia&#x27;] = df[&#x27;Gia&#x27;].fillna(df[&#x27;Gia&#x27;].median())
-print(int(df.isna().sum().sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<div class="theory-tip">📌 <strong>Thực hành 10</strong> · Sau khi điền giá, kiểm tra toàn bảng còn bao nhiêu ô thiếu. Kết quả cần là 0. Thay dấu ... rồi chạy lại.</div>
+<div class="py-playground practice" data-playground="30"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 10</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], &quot;Gia&quot;: [20, None, 30]})
+df[&quot;Gia&quot;] = df[&quot;Gia&quot;].fillna(df[&quot;Gia&quot;].median())
+ket_qua = ...
+print(ket_qua)</code></pre><textarea class="py-editor" aria-label="Thực hành 10" spellcheck="false" hidden>import pandas as pd
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], &quot;Gia&quot;: [20, None, 30]})
+df[&quot;Gia&quot;] = df[&quot;Gia&quot;].fillna(df[&quot;Gia&quot;].median())
+ket_qua = ...
+print(ket_qua)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
 <details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 10</summary><pre><code>import pandas as pd
-df = pd.DataFrame({&#x27;Gia&#x27;:[20,None,30]})
-df[&#x27;Gia&#x27;] = df[&#x27;Gia&#x27;].fillna(df[&#x27;Gia&#x27;].median())
-print(int(df.isna().sum().sum()))</code></pre></details>
+
+df = pd.DataFrame({&quot;Ma&quot;: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], &quot;Gia&quot;: [20, None, 30]})
+df[&quot;Gia&quot;] = df[&quot;Gia&quot;].fillna(df[&quot;Gia&quot;].median())
+ket_qua = int(df.isna().sum().sum())
+print(ket_qua)</code></pre><p><strong>Kết quả in ra:</strong> <code>0</code></p></details>
 </div>
 <div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Tham số fit scaler nên lấy từ đâu?</p><div class="choices"><label class="choice"><input type="radio" name="gate9" value="0"><span><b>A.</b> Cả tập test</span></label><label class="choice"><input type="radio" name="gate9" value="1"><span><b>B.</b> Chỉ tập huấn luyện</span></label><label class="choice"><input type="radio" name="gate9" value="2"><span><b>C.</b> Riêng tập test</span></label></div><button type="button" class="btn teal" data-check="9">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg9" aria-live="polite"></p></div>
 <div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="9" disabled>Tiếp tục →</button></div></section>
@@ -530,7 +1040,7 @@ print(int(df.isna().sum().sum()))</code></pre></details>
   <h2>Kiểm tra tổng kết &amp; chứng nhận</h2>
   <p>Hoàn thành cả 10 mục trước khi làm 8 câu kiểm tra tổng kết. Cần <b>ít nhất 7/8 câu đúng</b> để nhận chứng nhận hoàn thành bài học.</p>
   <div id="finalQuestions">
-<fieldset class="final-item"><legend>1. -999 được quy ước là thiếu. Trước khi đếm isna() cần gì?</legend><label class="choice"><input type="radio" name="final0" value="0"><span><b>A.</b> Thay -999 bằng NA</span></label><label class="choice"><input type="radio" name="final0" value="1"><span><b>B.</b> Sắp xếp</span></label><label class="choice"><input type="radio" name="final0" value="2"><span><b>C.</b> Nhân -1</span></label></fieldset><fieldset class="final-item"><legend>2. df.isna().sum().sum() cho biết gì?</legend><label class="choice"><input type="radio" name="final1" value="0"><span><b>A.</b> Số cột</span></label><label class="choice"><input type="radio" name="final1" value="1"><span><b>B.</b> Tổng ô thiếu</span></label><label class="choice"><input type="radio" name="final1" value="2"><span><b>C.</b> Số dòng đủ</span></label></fieldset><fieldset class="final-item"><legend>3. Bảng 4 cột, giữ dòng có ít nhất 3 ô có dữ liệu?</legend><label class="choice"><input type="radio" name="final2" value="0"><span><b>A.</b> dropna(thresh=3)</span></label><label class="choice"><input type="radio" name="final2" value="1"><span><b>B.</b> dropna(how=&quot;all&quot;)</span></label><label class="choice"><input type="radio" name="final2" value="2"><span><b>C.</b> fillna(3)</span></label></fieldset><fieldset class="final-item"><legend>4. Cột giá có ngoại lệ rất lớn. Thống kê nào bền hơn để điền?</legend><label class="choice"><input type="radio" name="final3" value="0"><span><b>A.</b> Mean</span></label><label class="choice"><input type="radio" name="final3" value="1"><span><b>B.</b> Median</span></label><label class="choice"><input type="radio" name="final3" value="2"><span><b>C.</b> Max</span></label></fieldset><fieldset class="final-item"><legend>5. Nhận diện &quot;Minh&quot; và &quot; minh &quot; là cùng tên?</legend><label class="choice"><input type="radio" name="final4" value="0"><span><b>A.</b> strip và casefold</span></label><label class="choice"><input type="radio" name="final4" value="1"><span><b>B.</b> Chỉ sort</span></label><label class="choice"><input type="radio" name="final4" value="2"><span><b>C.</b> Đổi mã</span></label></fieldset><fieldset class="final-item"><legend>6. drop_duplicates(keep=False) xử lý nhóm trùng ra sao?</legend><label class="choice"><input type="radio" name="final5" value="0"><span><b>A.</b> Giữ đầu</span></label><label class="choice"><input type="radio" name="final5" value="1"><span><b>B.</b> Giữ cuối</span></label><label class="choice"><input type="radio" name="final5" value="2"><span><b>C.</b> Loại cả nhóm</span></label></fieldset><fieldset class="final-item"><legend>7. Min–Max của max trên tập fit là?</legend><label class="choice"><input type="radio" name="final6" value="0"><span><b>A.</b> 0</span></label><label class="choice"><input type="radio" name="final6" value="1"><span><b>B.</b> 1</span></label><label class="choice"><input type="radio" name="final6" value="2"><span><b>C.</b> Không xác định</span></label></fieldset><fieldset class="final-item"><legend>8. StandardScaler dùng std với quy ước nào?</legend><label class="choice"><input type="radio" name="final7" value="0"><span><b>A.</b> ddof=0</span></label><label class="choice"><input type="radio" name="final7" value="1"><span><b>B.</b> ddof=1</span></label><label class="choice"><input type="radio" name="final7" value="2"><span><b>C.</b> Không dùng std</span></label></fieldset>
+<fieldset class="final-item"><legend>1. -999 được quy ước là thiếu. Trước khi đếm isna() cần gì?</legend><label class="choice"><input type="radio" name="final0" value="0"><span><b>A.</b> Thay -999 bằng NA</span></label><label class="choice"><input type="radio" name="final0" value="1"><span><b>B.</b> Sắp xếp</span></label><label class="choice"><input type="radio" name="final0" value="2"><span><b>C.</b> Nhân -1</span></label></fieldset><fieldset class="final-item"><legend>2. df.isna().sum().sum() cho biết gì?</legend><label class="choice"><input type="radio" name="final1" value="0"><span><b>A.</b> Số cột</span></label><label class="choice"><input type="radio" name="final1" value="1"><span><b>B.</b> Tổng ô thiếu</span></label><label class="choice"><input type="radio" name="final1" value="2"><span><b>C.</b> Số dòng đủ</span></label></fieldset><fieldset class="final-item"><legend>3. Bảng 4 cột, giữ dòng có ít nhất 3 ô có dữ liệu?</legend><label class="choice"><input type="radio" name="final2" value="0"><span><b>A.</b> dropna(thresh=3)</span></label><label class="choice"><input type="radio" name="final2" value="1"><span><b>B.</b> dropna(how=&quot;all&quot;)</span></label><label class="choice"><input type="radio" name="final2" value="2"><span><b>C.</b> fillna(3)</span></label></fieldset><fieldset class="final-item"><legend>4. Cột giá có ngoại lệ rất lớn. Thống kê nào bền hơn để điền?</legend><label class="choice"><input type="radio" name="final3" value="0"><span><b>A.</b> Mean</span></label><label class="choice"><input type="radio" name="final3" value="1"><span><b>B.</b> Median</span></label><label class="choice"><input type="radio" name="final3" value="2"><span><b>C.</b> Max</span></label></fieldset><fieldset class="final-item"><legend>5. Nhận diện &quot;Minh&quot; và &quot; minh &quot; là cùng tên?</legend><label class="choice"><input type="radio" name="final4" value="0"><span><b>A.</b> strip và casefold</span></label><label class="choice"><input type="radio" name="final4" value="1"><span><b>B.</b> Chỉ sort</span></label><label class="choice"><input type="radio" name="final4" value="2"><span><b>C.</b> Đổi mã</span></label></fieldset><fieldset class="final-item"><legend>6. drop_duplicates(keep=False) xử lý nhóm trùng ra sao?</legend><label class="choice"><input type="radio" name="final5" value="0"><span><b>A.</b> Giữ đầu</span></label><label class="choice"><input type="radio" name="final5" value="1"><span><b>B.</b> Giữ cuối</span></label><label class="choice"><input type="radio" name="final5" value="2"><span><b>C.</b> Loại cả nhóm</span></label></fieldset><fieldset class="final-item"><legend>7. Với cột không hằng và khoảng [0,1], Min–Max của max trên tập fit là?</legend><label class="choice"><input type="radio" name="final6" value="0"><span><b>A.</b> 0</span></label><label class="choice"><input type="radio" name="final6" value="1"><span><b>B.</b> 1</span></label><label class="choice"><input type="radio" name="final6" value="2"><span><b>C.</b> Không xác định</span></label></fieldset><fieldset class="final-item"><legend>8. StandardScaler dùng std với quy ước nào?</legend><label class="choice"><input type="radio" name="final7" value="0"><span><b>A.</b> ddof=0</span></label><label class="choice"><input type="radio" name="final7" value="1"><span><b>B.</b> ddof=1</span></label><label class="choice"><input type="radio" name="final7" value="2"><span><b>C.</b> Không dùng std</span></label></fieldset>
   </div>
   <button id="gradeFinal" type="button" class="btn primary">✓ Chấm kiểm tra tổng kết</button>
   <p id="finalGrade" class="check-result" aria-live="polite"></p>
@@ -549,6 +1059,12 @@ print(int(df.isna().sum().sum()))</code></pre></details>
     </div>
   </div>
 </section>
+<section class="card" aria-labelledby="tai-lieu-6"><h2 id="tai-lieu-6">Tài liệu đọc thêm</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html">pandas · DataFrame.dropna</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html">scikit-learn · MinMaxScaler</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html">scikit-learn · StandardScaler</a></li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn · Tránh rò rỉ dữ liệu</a></li>
+</ul></section>
 </main>
 </div>
 
@@ -712,7 +1228,7 @@ function initEditors() {
 }
 
 const LESSONS = [{"title": "Nhận diện dữ liệu thiếu", "answer": 2, "why": "Sentinel chỉ là một số cho tới khi được định nghĩa là thiếu."}, {"title": "Kiểm kê ô thiếu", "answer": 0, "why": "True được cộng như 1 theo từng cột."}, {"title": "Loại bỏ có kiểm soát", "answer": 1, "why": "thresh là số giá trị không thiếu tối thiểu."}, {"title": "Điền bằng thống kê", "answer": 1, "why": "Median ít bị kéo bởi 100."}, {"title": "Điền theo thứ tự thời gian", "answer": 0, "why": "Forward fill truyền quan sát phía trước."}, {"title": "Phát hiện trùng lặp", "answer": 1, "why": "keep=\"first\" là mặc định."}, {"title": "Loại trùng và giữ bản ghi", "answer": 2, "why": "Mọi dòng có bản sao đều bị loại."}, {"title": "Min–Max Scaling", "answer": 0, "why": "20/70 ≈ 0,29."}, {"title": "Z-score Standardization", "answer": 0, "why": "x−mean bằng 0."}, {"title": "Quy trình chuẩn bị dữ liệu", "answer": 1, "why": "Tập test chỉ được transform."}];
-const FINAL = [["-999 được quy ước là thiếu. Trước khi đếm isna() cần gì?", ["Thay -999 bằng NA", "Sắp xếp", "Nhân -1"], 0], ["df.isna().sum().sum() cho biết gì?", ["Số cột", "Tổng ô thiếu", "Số dòng đủ"], 1], ["Bảng 4 cột, giữ dòng có ít nhất 3 ô có dữ liệu?", ["dropna(thresh=3)", "dropna(how=\"all\")", "fillna(3)"], 0], ["Cột giá có ngoại lệ rất lớn. Thống kê nào bền hơn để điền?", ["Mean", "Median", "Max"], 1], ["Nhận diện \"Minh\" và \" minh \" là cùng tên?", ["strip và casefold", "Chỉ sort", "Đổi mã"], 0], ["drop_duplicates(keep=False) xử lý nhóm trùng ra sao?", ["Giữ đầu", "Giữ cuối", "Loại cả nhóm"], 2], ["Min–Max của max trên tập fit là?", ["0", "1", "Không xác định"], 1], ["StandardScaler dùng std với quy ước nào?", ["ddof=0", "ddof=1", "Không dùng std"], 0]];
+const FINAL = [["-999 được quy ước là thiếu. Trước khi đếm isna() cần gì?", ["Thay -999 bằng NA", "Sắp xếp", "Nhân -1"], 0], ["df.isna().sum().sum() cho biết gì?", ["Số cột", "Tổng ô thiếu", "Số dòng đủ"], 1], ["Bảng 4 cột, giữ dòng có ít nhất 3 ô có dữ liệu?", ["dropna(thresh=3)", "dropna(how=\"all\")", "fillna(3)"], 0], ["Cột giá có ngoại lệ rất lớn. Thống kê nào bền hơn để điền?", ["Mean", "Median", "Max"], 1], ["Nhận diện \"Minh\" và \" minh \" là cùng tên?", ["strip và casefold", "Chỉ sort", "Đổi mã"], 0], ["drop_duplicates(keep=False) xử lý nhóm trùng ra sao?", ["Giữ đầu", "Giữ cuối", "Loại cả nhóm"], 2], ["Với cột không hằng và khoảng [0,1], Min–Max của max trên tập fit là?", ["0", "1", "Không xác định"], 1], ["StandardScaler dùng std với quy ước nào?", ["ddof=0", "ddof=1", "Không dùng std"], 0]];
 
 const PROFILE_KEY = 'ds_course_student_profile_v1';
 const STORE = 'ds6_lesson_progress_';
