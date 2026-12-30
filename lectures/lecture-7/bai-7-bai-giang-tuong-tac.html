@@ -1,0 +1,1029 @@
+﻿<!doctype html>
+<html lang="vi" data-code-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bài 7 · Sắp xếp và biến đổi dữ liệu | NeuTech Coffee</title>
+<style>
+:root{--navy:#12365b;--navy2:#0c5074;--teal:#087f86;--teal-light:#e6f5f4;--orange:#eb8b39;--bg:#f3f6fa;--surface:#fff;--line:#dbe4ee;--text:#182d43;--muted:#64768b;--green:#127b54;--red:#b83e55;--shadow:0 8px 28px #17395611;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif}h1,h2,h3{line-height:1.25;letter-spacing:-.025em}h1{font-size:clamp(2rem,4vw,3.1rem);margin:.3em 0}h2{font-size:clamp(1.4rem,2.4vw,2.05rem)}p{margin:0 0 14px}a{color:inherit}button,input,select{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid #efad58;outline-offset:2px}button:disabled{opacity:.48;cursor:not-allowed}.muted{color:var(--muted)}.small{font-size:.85rem}
+.top{position:sticky;top:0;z-index:20;background:#ffffffed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.topin{max-width:1250px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 22px}.logo{font-weight:850;color:var(--navy);text-decoration:none;white-space:nowrap}.dot{color:var(--teal)}.links{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}.links a{text-decoration:none;padding:7px 11px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;font-size:.84rem}.links a[aria-current]{background:var(--navy);color:white}
+.container{max-width:1250px;margin:auto;padding:26px 22px 80px}.hero{background:linear-gradient(125deg,#12385f,#086c80);color:white;padding:clamp(26px,5vw,56px);border-radius:24px;box-shadow:0 18px 40px #12385f20}.hero p{max-width:770px;color:#e1eff9}.badge{display:inline-block;border-radius:10px;background:#ffffff24;padding:5px 11px;font-size:.77rem;font-weight:800;letter-spacing:.04em}.metrics{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.metrics span{border-radius:999px;background:#ffffff1c;border:1px solid #ffffff30;padding:6px 14px;font-size:.87rem}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;margin-top:23px;align-items:start}.side{position:sticky;top:80px;background:white;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);padding:16px;max-height:calc(100vh - 96px);overflow:auto}.side h3{font-size:1.05rem;margin:5px 2px 12px}.side button{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:10px;font-size:.87rem;color:#294962;background:transparent;margin:2px 0}.side button.current{background:var(--navy);color:white;font-weight:800}.side button:disabled{color:#899baa;opacity:1;background:#f6f8fb}.progress{width:100%;height:10px;overflow:hidden;border-radius:20px;background:#e5ecf1}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,#12a2ac,#2ac899);transition:width .24s}
+.card{background:white;padding:clamp(19px,2.8vw,33px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:18px}.lead{color:var(--muted);font-size:1.07rem}.tag{display:inline-block;font-weight:850;color:#0c7380;background:#e6f5f5;border-radius:8px;padding:4px 11px;font-size:.74rem;letter-spacing:.06em}.pill{font-size:.79rem;padding:5px 10px;border:1px solid var(--line);border-radius:30px;color:#56718d}.stephead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.lesson{display:none}.lesson.active{display:block}.lesson-body p{margin:13px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:19px 0}.mini{border:1px solid var(--line);background:#f7fafc;border-radius:14px;padding:16px}.mini h3{color:#116f82;margin:0 0 7px;font-size:1rem}.mini p{margin:0}.note{background:#eff7fa;border-left:4px solid var(--teal);padding:14px 16px;border-radius:9px;margin:18px 0}
+.checkpoint{background:#f7fafa;border:1px solid #d3e5e9;border-radius:15px;margin-top:27px;padding:19px}.checkpoint h3{margin:0 0 9px}.choices{display:grid;gap:9px;margin:14px 0}.choice{display:flex;align-items:flex-start;gap:8px;cursor:pointer;border:1px solid #dae5ec;border-radius:11px;padding:10px 13px;background:#fff}.choice:hover{border-color:var(--teal)}.choice input{margin-top:6px;accent-color:var(--teal)}.choice span{flex:1}.btn{border:1px solid #c8d7e1;border-radius:11px;background:white;padding:10px 18px;font-weight:800;color:#184263}.btn.primary{color:white;background:#0a6887;border-color:#0a6887}.btn.teal{color:white;background:#078883;border-color:#078883}.btn.secondary{background:#edf5f8}.toolbar,.lesson-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:16px}.check-result{font-weight:750;margin-top:13px;min-height:16px}.ok{color:#148352}.bad{color:#be4654}.hint{background:#fff7e8;padding:16px;border-radius:12px;margin-top:10px}.hint summary{cursor:pointer;font-weight:750}.profile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.profile label{font-weight:700;color:#294a62;font-size:.88rem}.profile input{display:block;width:100%;margin-top:4px;border:1px solid #b8cddd;padding:9px 12px;border-radius:9px}.final-item{border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:13px}.final-item legend{font-weight:700;padding:0 7px}.cert-actions{padding:15px;background:#f4faf7;border-radius:14px;margin-top:15px}#certCanvas{display:block;width:100%;height:auto;border-radius:9px;margin-top:16px;border:1px solid #d4e0e8}.footer{text-align:center;color:#6b7b89;margin-top:30px;font-size:.85rem}
+.theory{margin:24px 0 12px;border-top:2px solid #e2eaf2;padding-top:18px}.theory>h3{font-size:1.22rem;margin:22px 0 11px;color:var(--navy)}.theory>p{line-height:1.82;color:#29425b}.theory code:not(.py-highlight),.lesson-body code:not(.py-highlight){background:#edf3f8;border-radius:5px;padding:1px 5px;font:600 .91em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.responsive-table{overflow-x:auto;border:1px solid #dce7ef;border-radius:12px;margin:14px 0 22px}.responsive-table table,.summary-table{border-collapse:collapse;width:100%;min-width:560px;background:#fff}.responsive-table th,.summary-table th{background:#e9f4f8;color:#173b57;text-align:left;padding:10px 12px;border-bottom:1px solid #cfe0ed}.responsive-table td,.summary-table td{padding:10px 12px;border-bottom:1px solid #e7edf2;vertical-align:top}.responsive-table tr:nth-child(even) td,.summary-table tr:nth-child(even) td{background:#fafcfe}
+.theory-tip{padding:15px 17px;background:#fffaea;border-left:4px solid #e7a32d;border-radius:9px;margin:18px 0;color:#59431d}.theory-h4{font-size:1.08rem;margin:18px 0 8px;color:var(--navy2);font-weight:750}
+.concept-box{background:#f8fbfe;border:1px solid #cce0f0;border-left:4px solid var(--navy);border-radius:10px;padding:14px 16px;margin:16px 0}.pitfall-box{background:#fff5f5;border:1px solid #fed7d7;border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;margin:16px 0;color:#742a2a}.business-box{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--green);border-radius:10px;padding:14px 16px;margin:16px 0;color:#166534}.concept-box p:last-child,.pitfall-box p:last-child,.business-box p:last-child{margin-bottom:0}
+.theory-badge{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:6px;margin-right:6px}.tb-concept{background:#e1effe;color:#1e429f}.tb-deep{background:#ede9fe;color:#5b21b6}.tb-pitfall{background:#fee2e2;color:#991b1b}.tb-biz{background:#dcfce7;color:#15803d}.tb-rule{background:#fef3c7;color:#92400e}
+.reason-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:12px 0 20px}.reason-grid>div{background:#f1f8fc;border:1px solid #c8e4eb;padding:14px;border-radius:12px}.reason-grid p{margin:7px 0 0}
+.code-walkthrough{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}.code-walkthrough th{background:#e8f1f8;color:var(--navy);padding:8px 12px;border:1px solid #cfe0ed;text-align:left}.code-walkthrough td{padding:9px 12px;border:1px solid #dbe6ef;vertical-align:top}.code-walkthrough tr:nth-child(even) td{background:#fbfdfd}
+.visual-flow,.visual-pipeline,.visual-memory,.visual-hierarchy,.visual-risk{border-radius:14px;padding:18px 20px;margin:20px 0;border:1px solid #c8d9e6;background:#fdfefe;box-shadow:0 4px 16px rgba(18,54,91,.05)}
+.visual-flow-title,.pipeline-title,.memory-title,.hierarchy-title,.risk-title{font-size:.88rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:8px}.visual-flow-title::before,.pipeline-title::before,.memory-title::before,.hierarchy-title::before,.risk-title::before{content:"◆";color:var(--teal)}
+.flow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.flow-grid.cols-4{grid-template-columns:repeat(4,1fr)}.flow-step{background:#f3f8fc;border:1px solid #d0e2ef;border-radius:11px;padding:13px}.flow-badge{display:inline-block;font-size:.72rem;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:2px 8px;margin-bottom:8px}.flow-name{font-weight:800;color:var(--navy2);font-size:.95rem;margin-bottom:5px}.flow-desc{font-size:.84rem;color:#35506b;line-height:1.5;margin:0}
+.pipeline-grid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pipe-node{flex:1 1 135px;background:#f7fafc;border:1px solid #d4e2ed;border-radius:12px;padding:13px 10px;text-align:center}.pipe-node.highlight{background:#eef9f6;border-color:#9fe0cb}.pipe-icon{font-size:1.45rem;margin-bottom:4px}.pipe-name{font-weight:800;font-size:.88rem;color:var(--navy)}.pipe-sub{font-size:.78rem;color:var(--muted);margin-top:3px}.pipe-arrow{color:var(--teal);font-size:1.2rem;font-weight:900;text-align:center;line-height:1.2}.pipe-arrow span{display:block;font-size:.7rem;font-weight:700;color:var(--muted)}
+.memory-grid{display:flex;flex-direction:column;gap:14px}.mem-scenario{background:#f5f9fc;border:1px solid #cfe0ee;border-radius:12px;padding:13px 16px}.mem-label{font-size:.88rem;font-weight:800;color:var(--navy);margin-bottom:10px}.mem-flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mem-tag{background:#12365b;color:#fff;padding:6px 12px;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:.88rem;font-weight:700}.mem-pointer{color:var(--teal);font-weight:800;font-size:.9rem}.mem-pointer.new{color:#d97706}.mem-obj{background:#fff;border:1px solid #a8c8e1;border-radius:9px;padding:8px 14px;display:flex;flex-direction:column}.mem-addr{font-size:.73rem;color:#6e8498;font-family:ui-monospace,Consolas,monospace}.mem-gc-note{margin-top:10px;font-size:.82rem;color:#b45309;background:#fffbeb;padding:7px 11px;border-radius:7px;border:1px solid #fed7aa}
+.tier-list{display:flex;flex-direction:column;gap:10px}.tier-item{display:grid;grid-template-columns:165px 230px 1fr;align-items:center;gap:14px;padding:12px 16px;border-radius:10px;border:1px solid #d8e5ef;background:#f9fbfd}.tier-item.t1{border-left:5px solid #087f86;background:#f0fdf9}.tier-item.t2{border-left:5px solid #2563eb;background:#f4f8fe}.tier-item.t3{border-left:5px solid #d97706;background:#fffdf5}.tier-badge{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}.tier-code{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.92rem;color:var(--navy2)}.tier-desc{font-size:.85rem;color:#35506b}
+.risk-context{font-size:.88rem;color:var(--navy2);background:#f1f7fc;padding:10px 14px;border-radius:8px;margin-bottom:12px}.risk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.risk-card{border-radius:11px;padding:14px;display:flex;flex-direction:column}.risk-card.bad{background:#fffaf0;border:1px solid #feebc8}.risk-card.fatal{background:#fff5f5;border:1px solid #fed7d7}.risk-card.safe{background:#f0fdf4;border:1px solid #bbf7d0}.risk-head{font-weight:800;font-size:.88rem;margin-bottom:6px}.risk-card.bad .risk-head{color:#b7791f}.risk-card.fatal .risk-head{color:#c53030}.risk-card.safe .risk-head{color:#15803d}.risk-code{font-family:ui-monospace,Consolas,monospace;background:rgba(0,0,0,.05);padding:6px 9px;border-radius:6px;font-weight:700;font-size:.86rem;margin-bottom:6px;white-space:pre-wrap}.risk-res{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:.85rem;margin-bottom:6px}.risk-card.bad .risk-res{color:#b7791f}.risk-card.fatal .risk-res{color:#e53e3e}.risk-card.safe .risk-res{color:#15803d}.risk-explain{font-size:.82rem;color:#4a5568;line-height:1.45}
+
+/* Playground & Theme */
+html[data-code-theme="light"]{--py-bg:#ffffff;--py-fg:#193149;--py-toolbar:#edf4fa;--py-toolbar-fg:#244c67;--py-border:#c6d7e5;--py-button-bg:#ffffff;--py-button-fg:#184b70;--py-output-bg:#f3fafb;--py-output-fg:#174357;--py-note:#4e6880;--py-key:#8a2bb1;--py-string:#137a46;--py-number:#a44900;--py-func:#006fb7;--py-comment:#718096}
+html[data-code-theme="dark"]{--py-bg:#111e2b;--py-fg:#edf5fc;--py-toolbar:#263f56;--py-toolbar-fg:#e5f4ff;--py-border:#29475e;--py-button-bg:#3b5f78;--py-button-fg:#f5fcff;--py-output-bg:#0c1823;--py-output-fg:#effbee;--py-note:#adc2ce;--py-key:#dfadf8;--py-string:#a7e7ac;--py-number:#ffc98a;--py-func:#8bd7f7;--py-comment:#9bb6c9}
+.code-theme-toggle{flex-shrink:0;min-width:128px;border:1px solid #b8cbd9;background:#f3f9fc;color:#134563;padding:8px 12px;border-radius:10px;font-weight:760;font-size:.83rem;white-space:nowrap}
+.code-theme-toggle:hover{border-color:#078883;background:#e6f5f4}
+.py-playground{border-radius:15px;overflow:hidden;border:1px solid var(--py-border);box-shadow:0 8px 24px #183d5911;background:var(--py-bg);margin:18px 0 22px}
+.py-playground.practice{border:2px solid var(--teal);box-shadow:0 4px 18px #087f8615}
+.py-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;background:var(--py-toolbar);border-bottom:1px solid var(--py-border)}
+.py-caption{color:var(--py-toolbar-fg);letter-spacing:.07em;font-size:.75rem;font-weight:800}.py-playground.practice .py-caption{color:var(--teal);font-weight:850}
+.py-actions{display:flex;gap:6px;flex-wrap:wrap}.py-actions .btn{font-size:.78rem;padding:7px 10px;border-radius:8px;color:var(--py-button-fg);background:var(--py-button-bg);border:1px solid var(--py-border)}.py-actions .py-run{background:#087f78;border-color:#087f78;color:#fff;font-weight:800}.py-actions .btn:hover{filter:brightness(1.08)}
+.py-preview,.py-editor{margin:0;padding:19px 22px;font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,Monaco,monospace;white-space:pre;overflow:auto;tab-size:4;color:var(--py-fg);min-height:85px;max-height:430px;background:var(--py-bg);width:100%;border:0;display:block;caret-color:var(--py-fg)}
+.py-editor[hidden],.py-preview[hidden]{display:none}.py-editor{resize:vertical;outline-offset:-3px;min-height:155px}
+.py-highlight .tok-key{color:var(--py-key)}.py-highlight .tok-str{color:var(--py-string)}.py-highlight .tok-num{color:var(--py-number)}.py-highlight .tok-fn{color:var(--py-func)}.py-highlight .tok-comment{color:var(--py-comment);font-style:italic}
+.py-output{border-top:1px solid var(--py-border);background:var(--py-output-bg);padding:11px 18px 13px;color:var(--py-output-fg)}.py-out-title{font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--py-note);font-weight:800}.py-state{font-weight:500;color:var(--py-note);text-transform:none;letter-spacing:normal}.py-result{white-space:pre;overflow-x:auto;font:13.5px/1.66 ui-monospace,SFMono-Regular,Consolas,monospace;margin:6px 0 0;min-height:20px;color:var(--py-output-fg)}.py-output.error .py-result{color:#bc3244}
+html[data-code-theme="dark"] .py-output.error .py-result{color:#ffb8b7}
+html[data-code-theme="dark"] .concept-box{background:#162638;border-color:#2b4966;border-left-color:#60a5fa;color:#e2eaf4}
+html[data-code-theme="dark"] .pitfall-box{background:#2d181e;border-color:#5c242e;border-left-color:#f87171;color:#fecaca}
+html[data-code-theme="dark"] .business-box{background:#132a22;border-color:#1f5442;border-left-color:#34d399;color:#d1fae5}
+html[data-code-theme="dark"] .visual-flow,html[data-code-theme="dark"] .visual-pipeline,html[data-code-theme="dark"] .visual-memory,html[data-code-theme="dark"] .visual-hierarchy,html[data-code-theme="dark"] .visual-risk{background:#132232;border-color:#27415a}
+html[data-code-theme="dark"] .flow-step,html[data-code-theme="dark"] .pipe-node,html[data-code-theme="dark"] .reason-grid>div{background:#192d42;border-color:#2b4b6a;color:#dbeafe}
+html[data-code-theme="dark"] .flow-name,html[data-code-theme="dark"] .pipe-name,html[data-code-theme="dark"] .visual-flow-title,html[data-code-theme="dark"] .pipeline-title,html[data-code-theme="dark"] .memory-title,html[data-code-theme="dark"] .hierarchy-title,html[data-code-theme="dark"] .risk-title{color:#e1effa}
+html[data-code-theme="dark"] .flow-desc,html[data-code-theme="dark"] .risk-explain{color:#c4d7e8}
+html[data-code-theme="dark"] .code-walkthrough th,html[data-code-theme="dark"] .summary-table th{background:#1b2e42;color:#d6e8f7;border-color:#2e4863}
+html[data-code-theme="dark"] .code-walkthrough td,html[data-code-theme="dark"] .summary-table td{border-color:#2e4863;color:#dbe4ee}
+html[data-code-theme="dark"] .code-walkthrough tr:nth-child(even) td,html[data-code-theme="dark"] .summary-table tr:nth-child(even) td{background:#142232}
+html[data-code-theme="dark"] .theory-h4{color:#8bd7f7}
+html[data-code-theme="dark"] .tb-deep{background:#2e1065;color:#c4b5fd}
+html[data-code-theme="dark"] .mem-scenario{background:#172a3e;border-color:#294766}
+html[data-code-theme="dark"] .mem-obj{background:#122131;border-color:#2f5275;color:#e2eaf2}
+html[data-code-theme="dark"] .mem-gc-note{background:#322111;border-color:#5d3f22;color:#fbd38d}
+html[data-code-theme="dark"] .tier-item{background:#16283b;border-color:#274563}
+html[data-code-theme="dark"] .tier-item.t1{background:#0e2b2c;border-left-color:#14b8a6}
+html[data-code-theme="dark"] .tier-item.t2{background:#132742;border-left-color:#60a5fa}
+html[data-code-theme="dark"] .tier-item.t3{background:#2d2212;border-left-color:#f59e0b}
+html[data-code-theme="dark"] .tier-badge{color:#dbeafe}
+html[data-code-theme="dark"] .tier-code{color:#93c5fd}
+html[data-code-theme="dark"] .tier-desc{color:#cbd5e1}
+html[data-code-theme="dark"] .risk-context{background:#182e44;color:#bfdbfe}
+html[data-code-theme="dark"] .risk-card.bad{background:#2e2314;border-color:#5c4424}
+html[data-code-theme="dark"] .risk-card.fatal{background:#33151b;border-color:#662530}
+html[data-code-theme="dark"] .risk-card.safe{background:#132a22;border-color:#1f5442}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{position:static;max-height:none}.side .navitems{display:flex;overflow:auto;gap:7px}.side button{min-width:185px}.profile,.flow-grid,.flow-grid.cols-4,.reason-grid,.risk-grid{grid-template-columns:1fr}.tier-item{grid-template-columns:1fr;gap:6px}}
+@media(max-width:530px){.container{padding:14px 11px 60px}.topin{padding:9px 13px;flex-wrap:wrap}.links{margin-left:0}.hero{padding:26px 21px}.card{padding:17px}.cards{grid-template-columns:1fr}.py-preview,.py-editor{font-size:13px;padding:13px 12px}}
+@media print{.side,.top,.checkpoint,.lesson-footer,.code-theme-toggle{display:none!important}.lesson{display:block!important}.card{break-inside:avoid;box-shadow:none}}
+
+.shell > *, .lesson-body, .py-playground, .responsive-table, .hint {min-width:0;max-width:100%}
+.lesson-body p, .lesson-body td, .lesson-body th, .lesson-body li, .checkpoint, .final-item {overflow-wrap:anywhere}
+.final-item {min-width:0}
+@media(max-width:760px){
+  .shell {grid-template-columns:minmax(0,1fr)}
+  .topin, .links, .py-toolbar, .py-actions, .stephead, .lesson-footer {flex-wrap:wrap}
+  .py-toolbar, .lesson-footer {gap:8px}
+  .py-preview, .py-result, .hint pre {overflow-x:auto;max-width:100%}
+  .responsive-table {overflow-x:auto}
+  .responsive-table .code-walkthrough {min-width:440px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="logo" href="../../index.html">NEU · <span class="dot">DS</span> / Buổi 7</a><nav class="links"><a href="../../index.html">Trang chủ</a><a href="bai-7-bai-giang-tuong-tac.html" aria-current="page">Bài giảng</a><a href="bai-7-quiz-tu-cham.html">Quiz 100 điểm</a><a href="bai-7-bai-tap-tu-lam.html">Bài tập 100 điểm</a></nav><button type="button" id="codeThemeToggle" class="code-theme-toggle" aria-label="Đổi giao diện khối code sáng hoặc tối" aria-pressed="false">☀ Code: Sáng</button></div></header>
+
+<div class="container">
+<section class="hero">
+  <span class="badge">BÀI 7 · KHÓA HỌC TUẦN TỰ</span>
+  <h1>Sắp xếp và biến đổi dữ liệu</h1>
+<p>NeuTech Coffee tổng hợp dữ liệu từ nhiều cửa hàng, bảng khách hàng và chiến dịch marketing. Hãy dùng MultiIndex, merge/concat và stack/unstack để sắp xếp, ghép nối và tái cấu trúc bảng dữ liệu.</p>
+<p>Sau bài học, bạn có thể giải thích vì sao dữ liệu bị thiếu, chọn quy tắc điền hoặc loại, xác định bản ghi trùng theo khóa nghiệp vụ, tính Min–Max và Z-score, rồi kiểm tra kết quả trước khi dùng dữ liệu cho báo cáo hoặc mô hình.</p>
+<p><a href="B%C3%A0i%206_L%C3%A0m%20s%E1%BA%A1ch%20v%C3%A0%20chu%E1%BA%A9n%20b%E1%BB%8B%20d%E1%BB%AF%20li%E1%BB%87u.pdf">Slide PDF</a> · <a href="bai-7-bai-giang-tuong-tac.md">Bản Markdown</a></p>
+  <div class="metrics"><span>10 mục học</span><span>10 câu mở khóa</span><span>33 ví dụ có Run</span><span>10 bài thực hành có Run</span><span>8 câu tổng kết</span><span>Chứng nhận PNG</span><span>Lưu tiến độ theo mã SV</span></div>
+</section>
+
+<div class="shell">
+<aside class="side">
+  <h3>Lộ trình học tập</h3>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p id="progressStatus" class="small muted">0/10 mục hoàn thành</p>
+  <div class="navitems" id="sideNav"></div>
+</aside>
+
+<main>
+<section class="card">
+  <span class="tag">Thông tin sinh viên</span>
+  <h2>Hồ sơ học tập</h2>
+  <p class="muted">Điền thông tin trước khi học. Khi đổi mã SV, tiến độ sẽ tách riêng trên cùng trình duyệt.</p>
+  <div class="profile">
+    <label>Họ và tên<input id="studentName" type="text" maxlength="100" placeholder="Nguyễn Văn A"></label>
+    <label>Mã sinh viên<input id="studentId" type="text" maxlength="40" placeholder="1126xxxxx"></label>
+    <label>Mã lớp<input id="classCode" type="text" maxlength="50" placeholder="KHDL_01"></label>
+  </div>
+  <p id="profileMessage" class="small muted">Thông tin lưu tự động tại trình duyệt.</p>
+</section>
+
+<section class="lesson card" id="lesson0" data-lesson="0"><div class="stephead"><span class="tag">MỤC 01/10</span><span class="pill">PDF tr. 1–4</span></div>
+<h2>Chỉ số phân cấp (MultiIndex) là gì?</h2><p class="lead">Khi nào nên dùng MultiIndex trong Pandas?</p><div class="lesson-body">
+<div class="concept-box"><p>Trong Pandas, chỉ số phân cấp (MultiIndex) cho phép một trục (thường là trục hàng) có từ 2 cấp nhãn trở lên, thay vì chỉ một cột chỉ số phẳng duy nhất.</p></div>
+<p>Khi dữ liệu có cấu trúc lồng nhau tự nhiên — chẳng hạn Quốc gia → Thành phố, Kênh → Chiến dịch, hoặc Khu vực → Cửa hàng — MultiIndex giúp biểu diễn mối quan hệ cha–con trực tiếp trên chỉ số của DataFrame hoặc Series.</p>
+<p>Bốn thao tác nền tảng làm việc với MultiIndex gồm: set_index() để tạo chỉ số phân cấp, sort_index() để sắp xếp theo cấp, groupby(level=...) để tổng hợp theo cấp, và reset_index() để đưa chỉ số về lại thành cột thường.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Thao tác</th><th scope="col">Cú pháp mẫu</th><th scope="col">Công dụng chính</th></tr></thead><tbody><tr><td>Tạo MultiIndex</td><td>df.set_index([&#x27;Country&#x27;, &#x27;City&#x27;])</td><td>Chuyển các cột phân cấp thành chỉ số nhiều tầng</td></tr><tr><td>Sắp xếp theo cấp</td><td>df_multi.sort_index()</td><td>Sắp xếp tăng dần từ cấp ngoài vào cấp trong</td></tr><tr><td>Tổng hợp theo cấp</td><td>df_multi.groupby(level=&#x27;Country&#x27;).sum()</td><td>Tính thống kê theo một cấp chỉ số cụ thể</td></tr><tr><td>Làm phẳng chỉ số</td><td>df_multi.reset_index()</td><td>Đưa các cấp chỉ số trở lại thành cột bình thường</td></tr></tbody></table></div>
+<div class="visual-flow"><b>Cấu trúc phân cấp: Cột phẳng → MultiIndex → Truy xuất &amp; Tổng hợp</b><p>Chuyển cột cha–con thành MultiIndex bằng set_index(), dùng loc/xs để lọc nhanh theo nhóm, rồi reset_index() khi cần xuất bảng.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · NeuTech Coffee quản lý doanh thu theo Khu vực (Bắc, Trung, Nam) và Mã cửa hàng (HN01, SG01...). Dùng MultiIndex giúp xem ngay tổng doanh thu từng khu vực mà vẫn giữ chi tiết từng cửa hàng.</p></div>
+<h3>Ví dụ 01 (PDF tr. 1–4)</h3>
+<div class="py-playground" data-playground="1"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 1–4)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;UK&#x27;,&#x27;UK&#x27;,&#x27;USA&#x27;,&#x27;Vietnam&#x27;],&#x27;City&#x27;:[&#x27;London&#x27;,&#x27;Manchester&#x27;,&#x27;Los Angeles&#x27;,&#x27;Hanoi&#x27;],&#x27;Sales&#x27;:[1300,1100,1800,1000]})
+df_multi = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;])
+print(&#x27;Tên các cấp:&#x27;, df_multi.index.names)
+print(&#x27;Số cấp chỉ số:&#x27;, df_multi.index.nlevels)</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 1–4)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;UK&#x27;,&#x27;UK&#x27;,&#x27;USA&#x27;,&#x27;Vietnam&#x27;],&#x27;City&#x27;:[&#x27;London&#x27;,&#x27;Manchester&#x27;,&#x27;Los Angeles&#x27;,&#x27;Hanoi&#x27;],&#x27;Sales&#x27;:[1300,1100,1800,1000]})
+df_multi = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;])
+print(&#x27;Tên các cấp:&#x27;, df_multi.index.names)
+print(&#x27;Số cấp chỉ số:&#x27;, df_multi.index.nlevels)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 1–4)</summary><pre>Tên các cấp: [&#x27;Country&#x27;, &#x27;City&#x27;]
+Số cấp chỉ số: 2</pre></details>
+<h3>Ví dụ 02 (PDF tr. 1–4)</h3>
+<div class="py-playground" data-playground="2"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 1–4)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Bắc&#x27;,&#x27;Nam&#x27;],&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;HN02&#x27;,&#x27;SG01&#x27;],&#x27;DoanhThu&#x27;:[45,38,62]})
+m = df.set_index([&#x27;Khu&#x27;,&#x27;CuaHang&#x27;])
+print(&#x27;Cửa hàng miền Bắc:&#x27;, m.loc[&#x27;Bắc&#x27;][&#x27;DoanhThu&#x27;].to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 1–4)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Bắc&#x27;,&#x27;Nam&#x27;],&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;HN02&#x27;,&#x27;SG01&#x27;],&#x27;DoanhThu&#x27;:[45,38,62]})
+m = df.set_index([&#x27;Khu&#x27;,&#x27;CuaHang&#x27;])
+print(&#x27;Cửa hàng miền Bắc:&#x27;, m.loc[&#x27;Bắc&#x27;][&#x27;DoanhThu&#x27;].to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 1–4)</summary><pre>Cửa hàng miền Bắc: {&#x27;HN01&#x27;: 45, &#x27;HN02&#x27;: 38}</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Không nên tạo MultiIndex quá nhiều cấp (3–4 cấp trở lên) nếu chỉ cần lọc đơn giản bằng cột thông thường.</p></div>
+<div class="theory-tip"><b>Thực hành 01 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="3" data-expected="[&#x27;Khu&#x27;, &#x27;CuaHang&#x27;]"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 01 (PDF tr. 1–4)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Bắc&#x27;],&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;SG01&#x27;,&#x27;HN02&#x27;],&#x27;DoanhThu&#x27;:[45,62,38]})
+# Điền danh sách 2 cột [&#x27;Khu&#x27;, &#x27;CuaHang&#x27;] vào set_index
+m = df.set_index(___)
+print(list(m.index.names))</code></pre><textarea class="py-editor" aria-label="Thực hành 01 (PDF tr. 1–4)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Bắc&#x27;],&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;SG01&#x27;,&#x27;HN02&#x27;],&#x27;DoanhThu&#x27;:[45,62,38]})
+# Điền danh sách 2 cột [&#x27;Khu&#x27;, &#x27;CuaHang&#x27;] vào set_index
+m = df.set_index(___)
+print(list(m.index.names))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 01</summary><pre><code>import pandas as pd
+df = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Bắc&#x27;],&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;SG01&#x27;,&#x27;HN02&#x27;],&#x27;DoanhThu&#x27;:[45,62,38]})
+m = df.set_index([&#x27;Khu&#x27;,&#x27;CuaHang&#x27;])
+print(list(m.index.names))</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Khi nào nên dùng MultiIndex trong Pandas?</p><div class="choices"><label class="choice"><input type="radio" name="gate0" value="0"><span><b>A.</b> Khi dữ liệu có cấu trúc phân cấp nhiều chiều</span></label><label class="choice"><input type="radio" name="gate0" value="1"><span><b>B.</b> Chỉ khi bảng có đúng 1 cột</span></label><label class="choice"><input type="radio" name="gate0" value="2"><span><b>C.</b> Khi muốn xóa toàn bộ chỉ số</span></label></div><button type="button" class="btn teal" data-check="0">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg0" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="0" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson1" data-lesson="1"><div class="stephead"><span class="tag">MỤC 02/10</span><span class="pill">PDF tr. 5</span></div>
+<h2>Tạo và sắp xếp MultiIndex</h2><p class="lead">Hàm sort_index() trên MultiIndex mặc định làm gì?</p><div class="lesson-body">
+<div class="concept-box"><p>Gọi df.set_index([&#x27;Country&#x27;, &#x27;City&#x27;]) để chuyển hai cột thành hai cấp chỉ số. Thứ tự trong danh sách rất quan trọng: cột đứng trước là cấp ngoài (level 0), cột đứng sau là cấp trong (level 1).</p></div>
+<p>Sau khi tạo MultiIndex, các dòng vẫn giữ nguyên thứ tự gốc. Gọi sort_index() sẽ sắp xếp dữ liệu theo thứ tự tăng dần (alphabet hoặc số) từ cấp 0 trước rồi đến cấp 1.</p>
+<p>Sắp xếp MultiIndex không chỉ giúp bảng trình bày gọn gàng theo nhóm mà còn là điều kiện bắt buộc nếu bạn muốn cắt lát (slice) theo khoảng nhãn bằng loc (ví dụ loc[&#x27;UK&#x27;:&#x27;USA&#x27;]).</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Tham số / Lệnh</th><th scope="col">Ý nghĩa</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>set_index([c1, c2])</td><td>Đặt c1 làm level 0, c2 làm level 1</td><td>df.set_index([&#x27;Country&#x27;, &#x27;City&#x27;])</td></tr><tr><td>sort_index()</td><td>Sắp xếp tăng dần tất cả các cấp</td><td>df_multi.sort_index()</td></tr><tr><td>sort_index(level=...)</td><td>Chỉ sắp xếp theo một cấp chỉ định</td><td>df_multi.sort_index(level=&#x27;City&#x27;)</td></tr><tr><td>sort_index(ascending=False)</td><td>Sắp xếp giảm dần theo chỉ số</td><td>df_multi.sort_index(ascending=False)</td></tr></tbody></table></div>
+<div class="visual-flow"><b>Bảng lộn xộn → set_index([cấp 0, cấp 1]) → sort_index()</b><p>Nhờ sort_index(), các thành phố cùng quốc gia được gom liền kề nhau theo thứ tự alphabet.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Khi gộp dữ liệu bán hàng từ nhiều chi nhánh NeuTech Coffee, thứ tự dòng thường bị xáo trộn. Đặt MultiIndex (Kênh, Chiến dịch) rồi sort_index() giúp kiểm tra nhanh từng nhóm chiến dịch.</p></div>
+<h3>Ví dụ 01 (PDF tr. 5)</h3>
+<div class="py-playground" data-playground="4"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;Vietnam&#x27;,&#x27;UK&#x27;,&#x27;USA&#x27;,&#x27;UK&#x27;],&#x27;City&#x27;:[&#x27;Hanoi&#x27;,&#x27;Manchester&#x27;,&#x27;Los Angeles&#x27;,&#x27;London&#x27;],&#x27;Sales&#x27;:[1000,1100,1800,1300]})
+df_sorted = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;]).sort_index()
+print(df_sorted.index.tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 5)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;Vietnam&#x27;,&#x27;UK&#x27;,&#x27;USA&#x27;,&#x27;UK&#x27;],&#x27;City&#x27;:[&#x27;Hanoi&#x27;,&#x27;Manchester&#x27;,&#x27;Los Angeles&#x27;,&#x27;London&#x27;],&#x27;Sales&#x27;:[1000,1100,1800,1300]})
+df_sorted = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;]).sort_index()
+print(df_sorted.index.tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 5)</summary><pre>[(&#x27;UK&#x27;, &#x27;London&#x27;), (&#x27;UK&#x27;, &#x27;Manchester&#x27;), (&#x27;USA&#x27;, &#x27;Los Angeles&#x27;), (&#x27;Vietnam&#x27;, &#x27;Hanoi&#x27;)]</pre></details>
+<h3>Ví dụ 02 (PDF tr. 5)</h3>
+<div class="py-playground" data-playground="5"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Kenh&#x27;:[&#x27;Google&#x27;,&#x27;Email&#x27;,&#x27;Facebook&#x27;],&#x27;ChienDich&#x27;:[&#x27;Tet&#x27;,&#x27;He&#x27;,&#x27;Tet&#x27;],&#x27;ChiPhi&#x27;:[1100,300,800]})
+df_sorted = df.set_index([&#x27;Kenh&#x27;,&#x27;ChienDich&#x27;]).sort_index()
+print(df_sorted[&#x27;ChiPhi&#x27;].to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 5)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Kenh&#x27;:[&#x27;Google&#x27;,&#x27;Email&#x27;,&#x27;Facebook&#x27;],&#x27;ChienDich&#x27;:[&#x27;Tet&#x27;,&#x27;He&#x27;,&#x27;Tet&#x27;],&#x27;ChiPhi&#x27;:[1100,300,800]})
+df_sorted = df.set_index([&#x27;Kenh&#x27;,&#x27;ChienDich&#x27;]).sort_index()
+print(df_sorted[&#x27;ChiPhi&#x27;].to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 5)</summary><pre>{(&#x27;Email&#x27;, &#x27;He&#x27;): 300, (&#x27;Facebook&#x27;, &#x27;Tet&#x27;): 800, (&#x27;Google&#x27;, &#x27;Tet&#x27;): 1100}</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Nếu MultiIndex chưa sắp xếp, thao tác cắt lát theo khoảng nhãn bằng loc có thể phát sinh lỗi UnsortedIndexError.</p></div>
+<div class="theory-tip"><b>Thực hành 02 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="6" data-expected="[(&#x27;UK&#x27;, &#x27;London&#x27;), (&#x27;UK&#x27;, &#x27;Manchester&#x27;), (&#x27;Vietnam&#x27;, &#x27;Hanoi&#x27;)]"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 02 (PDF tr. 5)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;Vietnam&#x27;,&#x27;UK&#x27;,&#x27;UK&#x27;],&#x27;City&#x27;:[&#x27;Hanoi&#x27;,&#x27;Manchester&#x27;,&#x27;London&#x27;],&#x27;Sales&#x27;:[1000,1100,1300]})
+# Tạo MultiIndex [&#x27;Country&#x27;,&#x27;City&#x27;] rồi gọi sort_index()
+df_sorted = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;]).___()
+print(df_sorted.index.tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 02 (PDF tr. 5)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;Vietnam&#x27;,&#x27;UK&#x27;,&#x27;UK&#x27;],&#x27;City&#x27;:[&#x27;Hanoi&#x27;,&#x27;Manchester&#x27;,&#x27;London&#x27;],&#x27;Sales&#x27;:[1000,1100,1300]})
+# Tạo MultiIndex [&#x27;Country&#x27;,&#x27;City&#x27;] rồi gọi sort_index()
+df_sorted = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;]).___()
+print(df_sorted.index.tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 02</summary><pre><code>import pandas as pd
+df = pd.DataFrame({&#x27;Country&#x27;:[&#x27;Vietnam&#x27;,&#x27;UK&#x27;,&#x27;UK&#x27;],&#x27;City&#x27;:[&#x27;Hanoi&#x27;,&#x27;Manchester&#x27;,&#x27;London&#x27;],&#x27;Sales&#x27;:[1000,1100,1300]})
+df_sorted = df.set_index([&#x27;Country&#x27;,&#x27;City&#x27;]).sort_index()
+print(df_sorted.index.tolist())</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Hàm sort_index() trên MultiIndex mặc định làm gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate1" value="0"><span><b>A.</b> Sắp xếp theo thứ tự tăng dần ở từng cấp chỉ số</span></label><label class="choice"><input type="radio" name="gate1" value="1"><span><b>B.</b> Xóa cấp chỉ số thứ hai</span></label><label class="choice"><input type="radio" name="gate1" value="2"><span><b>C.</b> Chuyển chỉ số thành cột</span></label></div><button type="button" class="btn teal" data-check="1">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg1" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="1" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson2" data-lesson="2"><div class="stephead"><span class="tag">MỤC 03/10</span><span class="pill">PDF tr. 6</span></div>
+<h2>Thống kê tóm tắt theo cấp &amp; reset_index</h2><p class="lead">Lệnh nào chuyển các cấp MultiIndex về lại thành cột thường?</p><div class="lesson-body">
+<div class="concept-box"><p>Với DataFrame có MultiIndex, lệnh df.groupby(level=&#x27;Channel&#x27;).sum() cho phép cộng dồn trực tiếp theo một cấp chỉ số mà không cần đưa cấp đó trở lại thành cột.</p></div>
+<p>Bạn có thể truyền tên cấp (level=&#x27;Channel&#x27;) hoặc số thứ tự cấp (level=0). Để trích xuất nhanh một nhãn ở cấp bên trong mà không cần chỉ định cấp ngoài, dùng phương thức df.xs(key, level=...).</p>
+<p>Trước khi nối bảng (merge) hoặc xuất dữ liệu ra CSV/Excel cho báo cáo phẳng, hãy gọi reset_index() để biến toàn bộ các cấp MultiIndex trở lại thành các cột bình thường.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Lệnh</th><th scope="col">Tác dụng</th><th scope="col">Khi nào dùng</th></tr></thead><tbody><tr><td>df.groupby(level=&#x27;Channel&#x27;).sum()</td><td>Tính tổng các cột số theo cấp Channel</td><td>Tổng hợp doanh thu/chi phí theo nhóm cấp cao</td></tr><tr><td>df.xs(&#x27;London&#x27;, level=&#x27;City&#x27;)</td><td>Lấy dữ liệu có City = London ở bất kỳ Country nào</td><td>Truy xuất nhanh theo cấp bên trong</td></tr><tr><td>df.reset_index()</td><td>Chuyển mọi cấp index về cột thường</td><td>Trước khi pd.merge() hoặc xuất file báo cáo</td></tr></tbody></table></div>
+<div class="visual-flow"><b>MultiIndex (Channel, Campaign) → groupby(level=&quot;Channel&quot;).sum() → reset_index()</b><p>Tính tổng nhanh theo từng kênh, sau đó làm phẳng bảng để dễ ghép nối hoặc lưu trữ.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Bộ phận Marketing của NeuTech Coffee theo dõi chi phí và lượt hiển thị ở cấp Chiến dịch. Nhờ groupby(level=&quot;Channel&quot;).sum(), quản lý thấy ngay tổng chi phí của Email (300), Facebook (800) và Google (1100).</p></div>
+<h3>Ví dụ 01 (PDF tr. 6)</h3>
+<div class="py-playground" data-playground="7"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 6)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Email&#x27;,&#x27;C2&#x27;),(&#x27;Facebook&#x27;,&#x27;C3&#x27;),(&#x27;Google&#x27;,&#x27;C4&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[100,200,800,1100],&#x27;Impressions&#x27;:[3000,5000,18000,27000]}, index=idx)
+summary = df.groupby(level=&#x27;Channel&#x27;).sum()
+print(summary[&#x27;Spend&#x27;].to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 6)" spellcheck="false" hidden>import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Email&#x27;,&#x27;C2&#x27;),(&#x27;Facebook&#x27;,&#x27;C3&#x27;),(&#x27;Google&#x27;,&#x27;C4&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[100,200,800,1100],&#x27;Impressions&#x27;:[3000,5000,18000,27000]}, index=idx)
+summary = df.groupby(level=&#x27;Channel&#x27;).sum()
+print(summary[&#x27;Spend&#x27;].to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 6)</summary><pre>{&#x27;Email&#x27;: 300, &#x27;Facebook&#x27;: 800, &#x27;Google&#x27;: 1100}</pre></details>
+<h3>Ví dụ 02 (PDF tr. 6)</h3>
+<div class="py-playground" data-playground="8"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 6)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Facebook&#x27;,&#x27;C2&#x27;),(&#x27;Google&#x27;,&#x27;C3&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[300,800,1100]}, index=idx)
+print(df.reset_index().columns.tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 6)" spellcheck="false" hidden>import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Facebook&#x27;,&#x27;C2&#x27;),(&#x27;Google&#x27;,&#x27;C3&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[300,800,1100]}, index=idx)
+print(df.reset_index().columns.tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 6)</summary><pre>[&#x27;Channel&#x27;, &#x27;Campaign&#x27;, &#x27;Spend&#x27;]</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Nhớ reset_index() trước khi xuất bảng tổng hợp sang hệ thống khác hoặc merge theo cột.</p></div>
+<div class="theory-tip"><b>Thực hành 03 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="9" data-expected="{&#x27;Email&#x27;: 300, &#x27;Google&#x27;: 900}"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 03 (PDF tr. 6)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Email&#x27;,&#x27;C2&#x27;),(&#x27;Google&#x27;,&#x27;C3&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[120,180,900]}, index=idx)
+# Điền tên cấp &#x27;Channel&#x27; vào tham số level
+sum_df = df.groupby(level=___)[&#x27;Spend&#x27;].sum()
+print(sum_df.to_dict())</code></pre><textarea class="py-editor" aria-label="Thực hành 03 (PDF tr. 6)" spellcheck="false" hidden>import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Email&#x27;,&#x27;C2&#x27;),(&#x27;Google&#x27;,&#x27;C3&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[120,180,900]}, index=idx)
+# Điền tên cấp &#x27;Channel&#x27; vào tham số level
+sum_df = df.groupby(level=___)[&#x27;Spend&#x27;].sum()
+print(sum_df.to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 03</summary><pre><code>import pandas as pd
+idx = pd.MultiIndex.from_tuples([(&#x27;Email&#x27;,&#x27;C1&#x27;),(&#x27;Email&#x27;,&#x27;C2&#x27;),(&#x27;Google&#x27;,&#x27;C3&#x27;)], names=[&#x27;Channel&#x27;,&#x27;Campaign&#x27;])
+df = pd.DataFrame({&#x27;Spend&#x27;:[120,180,900]}, index=idx)
+sum_df = df.groupby(level=&#x27;Channel&#x27;)[&#x27;Spend&#x27;].sum()
+print(sum_df.to_dict())</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Lệnh nào chuyển các cấp MultiIndex về lại thành cột thường?</p><div class="choices"><label class="choice"><input type="radio" name="gate2" value="0"><span><b>A.</b> reset_index()</span></label><label class="choice"><input type="radio" name="gate2" value="1"><span><b>B.</b> sort_index()</span></label><label class="choice"><input type="radio" name="gate2" value="2"><span><b>C.</b> set_index()</span></label></div><button type="button" class="btn teal" data-check="2">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg2" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="2" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson3" data-lesson="3"><div class="stephead"><span class="tag">MỤC 04/10</span><span class="pill">PDF tr. 7–8</span></div>
+<h2>Kết hợp bảng với pd.merge() — 4 kiểu nối</h2><p class="lead">Kiểu nối nào giữ toàn bộ dòng của bảng trái và điền NaN nếu bảng phải không khớp?</p><div class="lesson-body">
+<div class="concept-box"><p>pd.merge() kết hợp hai DataFrame theo một hoặc nhiều cột khóa chung, hoạt động tương tự phép JOIN trong SQL. Tham số how quyết định các dòng nào được giữ lại trong bảng kết quả.</p></div>
+<p>Có 4 kiểu nối: inner (mặc định — chỉ giữ key xuất hiện ở cả hai bảng), left (giữ toàn bộ bảng trái, điền NaN nếu bảng phải không khớp), right (giữ toàn bộ bảng phải) và outer (giữ tất cả dòng của cả hai bảng).</p>
+<p>Nếu cột khóa ở hai bảng có tên khác nhau, truyền left_on=&#x27;ten_cot_trai&#x27; và right_on=&#x27;ten_cot_phai&#x27;. Trong phân tích thực tế, ưu tiên left join từ bảng giao dịch chính để không làm mất dữ liệu.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Kiểu nối (how)</th><th scope="col">Dòng được giữ lại</th><th scope="col">Giá trị khi không khớp</th></tr></thead><tbody><tr><td>how=&#x27;inner&#x27; (mặc định)</td><td>Chỉ key có mặt ở CẢ hai bảng</td><td>Bị loại bỏ</td></tr><tr><td>how=&#x27;left&#x27;</td><td>Toàn bộ dòng của bảng TRÁI</td><td>Cột bảng phải điền NaN</td></tr><tr><td>how=&#x27;right&#x27;</td><td>Toàn bộ dòng của bảng PHẢI</td><td>Cột bảng trái điền NaN</td></tr><tr><td>how=&#x27;outer&#x27;</td><td>Tất cả dòng của CẢ HAI bảng</td><td>Ô thiếu ở mỗi bên điền NaN</td></tr></tbody></table></div>
+<div class="visual-flow"><b>Bảng trái (left) + Bảng phải (right) → pd.merge(..., on=khóa, how=kiểu)</b><p>Chọn how=&quot;left&quot; khi muốn bảo toàn 100% số dòng của bảng giao dịch chính.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Tại NeuTech Coffee, bảng Đơn hàng là bảng chính. Khi ghép thêm bảng Mã giảm giá bằng left join, các đơn hàng không dùng mã vẫn được giữ nguyên với mức giảm là NaN.</p></div>
+<h3>Ví dụ 01 (PDF tr. 7–8)</h3>
+<div class="py-playground" data-playground="10"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 7–8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+left = pd.DataFrame({&#x27;key&#x27;:[&#x27;K1&#x27;,&#x27;K2&#x27;,&#x27;K3&#x27;],&#x27;gia&#x27;:[30,45,50]})
+right = pd.DataFrame({&#x27;key&#x27;:[&#x27;K2&#x27;,&#x27;K3&#x27;,&#x27;K4&#x27;],&#x27;giam&#x27;:[5,10,15]})
+print(&#x27;inner:&#x27;, pd.merge(left, right, on=&#x27;key&#x27;, how=&#x27;inner&#x27;)[&#x27;key&#x27;].tolist())
+print(&#x27;left:&#x27;, pd.merge(left, right, on=&#x27;key&#x27;, how=&#x27;left&#x27;)[&#x27;key&#x27;].tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 7–8)" spellcheck="false" hidden>import pandas as pd
+left = pd.DataFrame({&#x27;key&#x27;:[&#x27;K1&#x27;,&#x27;K2&#x27;,&#x27;K3&#x27;],&#x27;gia&#x27;:[30,45,50]})
+right = pd.DataFrame({&#x27;key&#x27;:[&#x27;K2&#x27;,&#x27;K3&#x27;,&#x27;K4&#x27;],&#x27;giam&#x27;:[5,10,15]})
+print(&#x27;inner:&#x27;, pd.merge(left, right, on=&#x27;key&#x27;, how=&#x27;inner&#x27;)[&#x27;key&#x27;].tolist())
+print(&#x27;left:&#x27;, pd.merge(left, right, on=&#x27;key&#x27;, how=&#x27;left&#x27;)[&#x27;key&#x27;].tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 7–8)</summary><pre>inner: [&#x27;K2&#x27;, &#x27;K3&#x27;]
+left: [&#x27;K1&#x27;, &#x27;K2&#x27;, &#x27;K3&#x27;]</pre></details>
+<h3>Ví dụ 02 (PDF tr. 7–8)</h3>
+<div class="py-playground" data-playground="11"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 7–8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+khach = pd.DataFrame({&#x27;id&#x27;:[1,2],&#x27;ten&#x27;:[&#x27;An&#x27;,&#x27;Bình&#x27;]})
+don = pd.DataFrame({&#x27;cust_id&#x27;:[2,3],&#x27;tien&#x27;:[50,70]})
+m = pd.merge(don, khach, left_on=&#x27;cust_id&#x27;, right_on=&#x27;id&#x27;, how=&#x27;left&#x27;)
+print(m[[&#x27;cust_id&#x27;,&#x27;ten&#x27;]].to_dict(orient=&#x27;records&#x27;))</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 7–8)" spellcheck="false" hidden>import pandas as pd
+khach = pd.DataFrame({&#x27;id&#x27;:[1,2],&#x27;ten&#x27;:[&#x27;An&#x27;,&#x27;Bình&#x27;]})
+don = pd.DataFrame({&#x27;cust_id&#x27;:[2,3],&#x27;tien&#x27;:[50,70]})
+m = pd.merge(don, khach, left_on=&#x27;cust_id&#x27;, right_on=&#x27;id&#x27;, how=&#x27;left&#x27;)
+print(m[[&#x27;cust_id&#x27;,&#x27;ten&#x27;]].to_dict(orient=&#x27;records&#x27;))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 7–8)</summary><pre>[{&#x27;cust_id&#x27;: 2, &#x27;ten&#x27;: &#x27;Bình&#x27;}, {&#x27;cust_id&#x27;: 3, &#x27;ten&#x27;: nan}]</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Kiểm tra xem khóa ở bảng phải có bị trùng lặp không trước khi merge; nếu trùng, số dòng bảng trái có thể bị nhân bản gây sai tổng doanh thu.</p></div>
+<div class="theory-tip"><b>Thực hành 04 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="12" data-expected="4"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 04 (PDF tr. 7–8)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+left = pd.DataFrame({&#x27;key&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;val&#x27;:[1,2,3]})
+right = pd.DataFrame({&#x27;key&#x27;:[&#x27;B&#x27;,&#x27;D&#x27;],&#x27;tag&#x27;:[&#x27;x&#x27;,&#x27;y&#x27;]})
+# Điền kiểu nối &#x27;outer&#x27; để giữ tất cả key từ cả hai bảng
+m = pd.merge(left, right, on=&#x27;key&#x27;, how=___)
+print(len(m))</code></pre><textarea class="py-editor" aria-label="Thực hành 04 (PDF tr. 7–8)" spellcheck="false" hidden>import pandas as pd
+left = pd.DataFrame({&#x27;key&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;val&#x27;:[1,2,3]})
+right = pd.DataFrame({&#x27;key&#x27;:[&#x27;B&#x27;,&#x27;D&#x27;],&#x27;tag&#x27;:[&#x27;x&#x27;,&#x27;y&#x27;]})
+# Điền kiểu nối &#x27;outer&#x27; để giữ tất cả key từ cả hai bảng
+m = pd.merge(left, right, on=&#x27;key&#x27;, how=___)
+print(len(m))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 04</summary><pre><code>import pandas as pd
+left = pd.DataFrame({&#x27;key&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;,&#x27;C&#x27;],&#x27;val&#x27;:[1,2,3]})
+right = pd.DataFrame({&#x27;key&#x27;:[&#x27;B&#x27;,&#x27;D&#x27;],&#x27;tag&#x27;:[&#x27;x&#x27;,&#x27;y&#x27;]})
+m = pd.merge(left, right, on=&#x27;key&#x27;, how=&#x27;outer&#x27;)
+print(len(m))</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Kiểu nối nào giữ toàn bộ dòng của bảng trái và điền NaN nếu bảng phải không khớp?</p><div class="choices"><label class="choice"><input type="radio" name="gate3" value="0"><span><b>A.</b> left</span></label><label class="choice"><input type="radio" name="gate3" value="1"><span><b>B.</b> inner</span></label><label class="choice"><input type="radio" name="gate3" value="2"><span><b>C.</b> right</span></label></div><button type="button" class="btn teal" data-check="3">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg3" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="3" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson4" data-lesson="4"><div class="stephead"><span class="tag">MỤC 05/10</span><span class="pill">PDF tr. 9</span></div>
+<h2>Nối 3 bảng: Khách hàng, Giao dịch, Chiến dịch</h2><p class="lead">Vì sao ví dụ nối 3 bảng ưu tiên how=&quot;left&quot; khi ghép chiến dịch vào giao dịch?</p><div class="lesson-body">
+<div class="concept-box"><p>Trong hệ thống dữ liệu kinh doanh, thông tin thường được chuẩn hóa thành nhiều bảng riêng: Giao dịch (transactions), Khách hàng (customers) và Chiến dịch (campaigns).</p></div>
+<p>Để phân tích doanh thu theo kênh chiến dịch, ta nối theo 2 bước: Bước 1 ghép transactions với customers qua customer_id (how=&#x27;left&#x27;); Bước 2 ghép kết quả với campaigns qua campaign_id (how=&#x27;left&#x27;).</p>
+<p>Việc dùng how=&#x27;left&#x27; ở cả hai bước đảm bảo toàn bộ 6 giao dịch ban đầu đều được giữ lại — kể cả các giao dịch tự nhiên không gắn campaign_id — giúp tổng doanh thu không bị thất thoát.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Bước</th><th scope="col">Lệnh thực hiện</th><th scope="col">Mục đích</th></tr></thead><tbody><tr><td>Bước 1</td><td>df1 = pd.merge(transactions, customers, on=&#x27;customer_id&#x27;, how=&#x27;left&#x27;)</td><td>Gắn thông tin khách hàng vào từng giao dịch</td></tr><tr><td>Bước 2</td><td>df2 = pd.merge(df1, campaigns, on=&#x27;campaign_id&#x27;, how=&#x27;left&#x27;)</td><td>Gắn kênh chiến dịch, giữ cả giao dịch không có campaign</td></tr><tr><td>Bước 3</td><td>df2.groupby(&#x27;channel&#x27;)[&#x27;amount&#x27;].sum()</td><td>Tính tổng doanh thu theo từng kênh chiến dịch</td></tr></tbody></table></div>
+<div class="visual-flow"><b>transactions ──(customer_id)──▶ customers ──(campaign_id)──▶ campaigns</b><p>Luôn xuất phát từ bảng sự kiện/giao dịch làm bảng trái và dùng left join để bảo toàn doanh thu.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Nếu dùng inner join khi nối với bảng Chiến dịch, các đơn khách tự đến quán NeuTech Coffee (campaign_id = NaN) sẽ bị loại bỏ, làm báo cáo tổng doanh thu bị thiếu hụt nghiêm trọng.</p></div>
+<h3>Ví dụ 01 (PDF tr. 9)</h3>
+<div class="py-playground" data-playground="13"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 9)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+transactions = pd.DataFrame({&#x27;tx_id&#x27;:[1,2,3,4,5,6],&#x27;customer_id&#x27;:[101,102,101,103,102,104],&#x27;campaign_id&#x27;:[&#x27;C1&#x27;,None,&#x27;C2&#x27;,&#x27;C1&#x27;,None,&#x27;C2&#x27;],&#x27;amount&#x27;:[50,40,60,70,30,80]})
+customers = pd.DataFrame({&#x27;customer_id&#x27;:[101,102,103,104],&#x27;tier&#x27;:[&#x27;Gold&#x27;,&#x27;Silver&#x27;,&#x27;Gold&#x27;,&#x27;New&#x27;]})
+campaigns = pd.DataFrame({&#x27;campaign_id&#x27;:[&#x27;C1&#x27;,&#x27;C2&#x27;],&#x27;channel&#x27;:[&#x27;Email&#x27;,&#x27;Facebook&#x27;]})
+df1 = pd.merge(transactions, customers, on=&#x27;customer_id&#x27;, how=&#x27;left&#x27;)
+df2 = pd.merge(df1, campaigns, on=&#x27;campaign_id&#x27;, how=&#x27;left&#x27;)
+print(&#x27;Số giao dịch:&#x27;, len(df2), &#x27;| Tổng doanh thu:&#x27;, int(df2[&#x27;amount&#x27;].sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 9)" spellcheck="false" hidden>import pandas as pd
+transactions = pd.DataFrame({&#x27;tx_id&#x27;:[1,2,3,4,5,6],&#x27;customer_id&#x27;:[101,102,101,103,102,104],&#x27;campaign_id&#x27;:[&#x27;C1&#x27;,None,&#x27;C2&#x27;,&#x27;C1&#x27;,None,&#x27;C2&#x27;],&#x27;amount&#x27;:[50,40,60,70,30,80]})
+customers = pd.DataFrame({&#x27;customer_id&#x27;:[101,102,103,104],&#x27;tier&#x27;:[&#x27;Gold&#x27;,&#x27;Silver&#x27;,&#x27;Gold&#x27;,&#x27;New&#x27;]})
+campaigns = pd.DataFrame({&#x27;campaign_id&#x27;:[&#x27;C1&#x27;,&#x27;C2&#x27;],&#x27;channel&#x27;:[&#x27;Email&#x27;,&#x27;Facebook&#x27;]})
+df1 = pd.merge(transactions, customers, on=&#x27;customer_id&#x27;, how=&#x27;left&#x27;)
+df2 = pd.merge(df1, campaigns, on=&#x27;campaign_id&#x27;, how=&#x27;left&#x27;)
+print(&#x27;Số giao dịch:&#x27;, len(df2), &#x27;| Tổng doanh thu:&#x27;, int(df2[&#x27;amount&#x27;].sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 9)</summary><pre>Số giao dịch: 6 | Tổng doanh thu: 330</pre></details>
+<h3>Ví dụ 02 (PDF tr. 9)</h3>
+<div class="py-playground" data-playground="14"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 9)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df2 = pd.DataFrame({&#x27;channel&#x27;:[&#x27;Email&#x27;,None,&#x27;Facebook&#x27;,&#x27;Email&#x27;,None,&#x27;Facebook&#x27;],&#x27;amount&#x27;:[50,40,60,70,30,80]})
+print(&#x27;Theo kênh (bỏ NaN):&#x27;, df2.groupby(&#x27;channel&#x27;)[&#x27;amount&#x27;].sum().to_dict())
+print(&#x27;Tổng toàn bộ bảng:&#x27;, int(df2[&#x27;amount&#x27;].sum()))</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 9)" spellcheck="false" hidden>import pandas as pd
+df2 = pd.DataFrame({&#x27;channel&#x27;:[&#x27;Email&#x27;,None,&#x27;Facebook&#x27;,&#x27;Email&#x27;,None,&#x27;Facebook&#x27;],&#x27;amount&#x27;:[50,40,60,70,30,80]})
+print(&#x27;Theo kênh (bỏ NaN):&#x27;, df2.groupby(&#x27;channel&#x27;)[&#x27;amount&#x27;].sum().to_dict())
+print(&#x27;Tổng toàn bộ bảng:&#x27;, int(df2[&#x27;amount&#x27;].sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 9)</summary><pre>Theo kênh (bỏ NaN): {&#x27;Email&#x27;: 120, &#x27;Facebook&#x27;: 140}
+Tổng toàn bộ bảng: 330</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Lưu ý groupby(&quot;channel&quot;) mặc định bỏ qua nhóm NaN; dùng dropna=False nếu muốn hiển thị riêng phần doanh thu không gắn chiến dịch.</p></div>
+<div class="theory-tip"><b>Thực hành 05 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="15" data-expected="3 150"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 05 (PDF tr. 9)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+tx = pd.DataFrame({&#x27;id&#x27;:[1,2,3],&#x27;cid&#x27;:[&#x27;C1&#x27;,None,&#x27;C2&#x27;],&#x27;amt&#x27;:[50,40,60]})
+cmp = pd.DataFrame({&#x27;cid&#x27;:[&#x27;C1&#x27;,&#x27;C2&#x27;],&#x27;ch&#x27;:[&#x27;Email&#x27;,&#x27;FB&#x27;]})
+# Điền kiểu nối &#x27;left&#x27; để giữ đủ 3 giao dịch
+res = pd.merge(tx, cmp, on=&#x27;cid&#x27;, how=___)
+print(len(res), int(res[&#x27;amt&#x27;].sum()))</code></pre><textarea class="py-editor" aria-label="Thực hành 05 (PDF tr. 9)" spellcheck="false" hidden>import pandas as pd
+tx = pd.DataFrame({&#x27;id&#x27;:[1,2,3],&#x27;cid&#x27;:[&#x27;C1&#x27;,None,&#x27;C2&#x27;],&#x27;amt&#x27;:[50,40,60]})
+cmp = pd.DataFrame({&#x27;cid&#x27;:[&#x27;C1&#x27;,&#x27;C2&#x27;],&#x27;ch&#x27;:[&#x27;Email&#x27;,&#x27;FB&#x27;]})
+# Điền kiểu nối &#x27;left&#x27; để giữ đủ 3 giao dịch
+res = pd.merge(tx, cmp, on=&#x27;cid&#x27;, how=___)
+print(len(res), int(res[&#x27;amt&#x27;].sum()))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 05</summary><pre><code>import pandas as pd
+tx = pd.DataFrame({&#x27;id&#x27;:[1,2,3],&#x27;cid&#x27;:[&#x27;C1&#x27;,None,&#x27;C2&#x27;],&#x27;amt&#x27;:[50,40,60]})
+cmp = pd.DataFrame({&#x27;cid&#x27;:[&#x27;C1&#x27;,&#x27;C2&#x27;],&#x27;ch&#x27;:[&#x27;Email&#x27;,&#x27;FB&#x27;]})
+res = pd.merge(tx, cmp, on=&#x27;cid&#x27;, how=&#x27;left&#x27;)
+print(len(res), int(res[&#x27;amt&#x27;].sum()))</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Vì sao ví dụ nối 3 bảng ưu tiên how=&quot;left&quot; khi ghép chiến dịch vào giao dịch?</p><div class="choices"><label class="choice"><input type="radio" name="gate4" value="0"><span><b>A.</b> Để không mất các giao dịch không thuộc chiến dịch nào</span></label><label class="choice"><input type="radio" name="gate4" value="1"><span><b>B.</b> Để tự động xóa giao dịch có NaN</span></label><label class="choice"><input type="radio" name="gate4" value="2"><span><b>C.</b> Để sắp xếp bảng theo alphabet</span></label></div><button type="button" class="btn teal" data-check="4">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg4" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="4" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson5" data-lesson="5"><div class="stephead"><span class="tag">MỤC 06/10</span><span class="pill">PDF tr. 10</span></div>
+<h2>Nối dữ liệu theo trục với pd.concat()</h2><p class="lead">Sự khác biệt chính giữa pd.concat() và pd.merge() là gì?</p><div class="lesson-body">
+<div class="concept-box"><p>Khác với pd.merge() nối theo giá trị cột khóa, pd.concat() xếp chồng các bảng theo trục: axis=0 nối dọc theo hàng (dùng cho nhiều bảng cùng cấu trúc cột), còn axis=1 nối ngang theo cột (dựa trên chỉ số dòng).</p></div>
+<p>Khi nối dọc nhiều nguồn dữ liệu, tham số keys=[...] kết hợp với names=[...] tự động tạo thêm một cấp MultiIndex ở ngoài cùng giúp phân biệt rõ từng dòng đến từ bảng nào.</p>
+<p>Tham số join=&#x27;outer&#x27; (mặc định) giữ lại tất cả các cột có ở ít nhất một bảng và điền NaN vào cột thiếu; ngược lại, join=&#x27;inner&#x27; chỉ giữ lại các cột chung có mặt ở mọi bảng.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Tham số pd.concat()</th><th scope="col">Giá trị thường dùng</th><th scope="col">Tác dụng</th></tr></thead><tbody><tr><td>objs</td><td>[df1, df2, df3]</td><td>Danh sách các DataFrame/Series cần ghép</td></tr><tr><td>axis</td><td>0 (dọc) hoặc 1 (ngang)</td><td>0: ghép thêm hàng; 1: ghép thêm cột</td></tr><tr><td>join</td><td>&#x27;outer&#x27; (mặc định) / &#x27;inner&#x27;</td><td>outer giữ mọi cột; inner chỉ giữ cột chung</td></tr><tr><td>keys &amp; names</td><td>keys=[&#x27;N1&#x27;,&#x27;N2&#x27;], names=[&#x27;Nguon&#x27;]</td><td>Tạo MultiIndex đánh dấu nguồn gốc dữ liệu</td></tr></tbody></table></div>
+<div class="visual-flow"><b>[df_dn, df_hd, df_bs] ──(axis=0, keys=...)──▶ 1 DataFrame có MultiIndex nguồn</b><p>concat ghép bảng cùng cấu trúc theo trục; merge nối bảng khác cấu trúc theo cột khóa chung.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · NeuTech Coffee có 3 tệp khách hàng từ các nguồn khác nhau (Doanh nghiệp, Hợp đồng, Bổ sung). Dùng pd.concat(..., axis=0, keys=[...]) giúp gộp thành một danh sách chung mà vẫn truy vết được nguồn.</p></div>
+<h3>Ví dụ 01 (PDF tr. 10)</h3>
+<div class="py-playground" data-playground="16"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 10)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df_dn = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;GiaTri&#x27;:[100,200]})
+df_hd = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;C&#x27;],&#x27;GiaTri&#x27;:[150]})
+df_bs = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;D&#x27;],&#x27;GiaTri&#x27;:[90],&#x27;GhiChu&#x27;:[&#x27;Moi&#x27;]})
+out = pd.concat([df_dn, df_hd, df_bs], axis=0, join=&#x27;outer&#x27;, keys=[&#x27;Doanh nghiep&#x27;,&#x27;Hop dong&#x27;,&#x27;Bo sung&#x27;], names=[&#x27;Nguon du lieu&#x27;])
+print(&#x27;Nguồn:&#x27;, out.index.get_level_values(&#x27;Nguon du lieu&#x27;).tolist())
+print(&#x27;Cột:&#x27;, out.columns.tolist())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 10)" spellcheck="false" hidden>import pandas as pd
+df_dn = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;A&#x27;,&#x27;B&#x27;],&#x27;GiaTri&#x27;:[100,200]})
+df_hd = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;C&#x27;],&#x27;GiaTri&#x27;:[150]})
+df_bs = pd.DataFrame({&#x27;Khach&#x27;:[&#x27;D&#x27;],&#x27;GiaTri&#x27;:[90],&#x27;GhiChu&#x27;:[&#x27;Moi&#x27;]})
+out = pd.concat([df_dn, df_hd, df_bs], axis=0, join=&#x27;outer&#x27;, keys=[&#x27;Doanh nghiep&#x27;,&#x27;Hop dong&#x27;,&#x27;Bo sung&#x27;], names=[&#x27;Nguon du lieu&#x27;])
+print(&#x27;Nguồn:&#x27;, out.index.get_level_values(&#x27;Nguon du lieu&#x27;).tolist())
+print(&#x27;Cột:&#x27;, out.columns.tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 10)</summary><pre>Nguồn: [&#x27;Doanh nghiep&#x27;, &#x27;Doanh nghiep&#x27;, &#x27;Hop dong&#x27;, &#x27;Bo sung&#x27;]
+Cột: [&#x27;Khach&#x27;, &#x27;GiaTri&#x27;, &#x27;GhiChu&#x27;]</pre></details>
+<h3>Ví dụ 02 (PDF tr. 10)</h3>
+<div class="py-playground" data-playground="17"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 10)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+a = pd.DataFrame({&#x27;DoanhThu&#x27;:[100,120]}, index=[&#x27;T1&#x27;,&#x27;T2&#x27;])
+b = pd.DataFrame({&#x27;ChiPhi&#x27;:[40,50]}, index=[&#x27;T1&#x27;,&#x27;T2&#x27;])
+print(pd.concat([a, b], axis=1).to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 10)" spellcheck="false" hidden>import pandas as pd
+a = pd.DataFrame({&#x27;DoanhThu&#x27;:[100,120]}, index=[&#x27;T1&#x27;,&#x27;T2&#x27;])
+b = pd.DataFrame({&#x27;ChiPhi&#x27;:[40,50]}, index=[&#x27;T1&#x27;,&#x27;T2&#x27;])
+print(pd.concat([a, b], axis=1).to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 10)</summary><pre>{&#x27;DoanhThu&#x27;: {&#x27;T1&#x27;: 100, &#x27;T2&#x27;: 120}, &#x27;ChiPhi&#x27;: {&#x27;T1&#x27;: 40, &#x27;T2&#x27;: 50}}</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Khi nối dọc nhiều bảng bằng concat(axis=0) mà không dùng keys, nên truyền ignore_index=True để đánh lại số thứ tự 0, 1, 2... tránh trùng index.</p></div>
+<div class="theory-tip"><b>Thực hành 06 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="18" data-expected="[&#x27;N1&#x27;, &#x27;N2&#x27;]"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 06 (PDF tr. 10)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+a = pd.DataFrame({&#x27;Ten&#x27;:[&#x27;An&#x27;]})
+b = pd.DataFrame({&#x27;Ten&#x27;:[&#x27;Bình&#x27;]})
+# Điền axis=0 để nối dọc 2 bảng
+c = pd.concat([a, b], axis=___, keys=[&#x27;N1&#x27;,&#x27;N2&#x27;], names=[&#x27;Nguon&#x27;])
+print(c.index.get_level_values(&#x27;Nguon&#x27;).tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 06 (PDF tr. 10)" spellcheck="false" hidden>import pandas as pd
+a = pd.DataFrame({&#x27;Ten&#x27;:[&#x27;An&#x27;]})
+b = pd.DataFrame({&#x27;Ten&#x27;:[&#x27;Bình&#x27;]})
+# Điền axis=0 để nối dọc 2 bảng
+c = pd.concat([a, b], axis=___, keys=[&#x27;N1&#x27;,&#x27;N2&#x27;], names=[&#x27;Nguon&#x27;])
+print(c.index.get_level_values(&#x27;Nguon&#x27;).tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 06</summary><pre><code>import pandas as pd
+a = pd.DataFrame({&#x27;Ten&#x27;:[&#x27;An&#x27;]})
+b = pd.DataFrame({&#x27;Ten&#x27;:[&#x27;Bình&#x27;]})
+c = pd.concat([a, b], axis=0, keys=[&#x27;N1&#x27;,&#x27;N2&#x27;], names=[&#x27;Nguon&#x27;])
+print(c.index.get_level_values(&#x27;Nguon&#x27;).tolist())</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Sự khác biệt chính giữa pd.concat() và pd.merge() là gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate5" value="0"><span><b>A.</b> concat ghép theo trục hàng/cột; merge nối theo cột khóa chung</span></label><label class="choice"><input type="radio" name="gate5" value="1"><span><b>B.</b> concat chỉ dùng cho 2 bảng; merge dùng cho 1 bảng</span></label><label class="choice"><input type="radio" name="gate5" value="2"><span><b>C.</b> merge không hỗ trợ left join</span></label></div><button type="button" class="btn teal" data-check="5">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg5" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="5" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson6" data-lesson="6"><div class="stephead"><span class="tag">MỤC 07/10</span><span class="pill">PDF tr. 11–12</span></div>
+<h2>Xoay trục dữ liệu với stack() và unstack()</h2><p class="lead">stack() chuyển dữ liệu theo hướng nào?</p><div class="lesson-body">
+<div class="concept-box"><p>stack() xoay các cột thành hàng — chuyển bảng từ dạng Rộng (Wide) sang dạng Dài (Long). Kết quả trả về là một Series có chỉ số phân cấp MultiIndex (với chỉ số dòng cũ ở cấp 0 và tên cột cũ ở cấp 1).</p></div>
+<p>Sau khi gọi stack(), ta nên đặt tên rõ ràng cho các cấp chỉ số bằng index.set_names([&#x27;Linh_vuc&#x27;, &#x27;Nam&#x27;]) và đặt tên cho Series giá trị bằng df_long.name = &#x27;So_vu_xu_phat&#x27;.</p>
+<p>unstack() thực hiện phép xoay ngược lại: đưa cấp chỉ số trong cùng lên thành các cột, khôi phục dữ liệu từ dạng Dài trở về dạng Rộng ban đầu.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Lệnh</th><th scope="col">Chiều biến đổi</th><th scope="col">Kết quả</th></tr></thead><tbody><tr><td>df.stack()</td><td>Rộng (cột) → Dài (hàng)</td><td>Series có MultiIndex (index cũ, tên cột cũ)</td></tr><tr><td>s.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])</td><td>Đặt tên cho 2 cấp chỉ số</td><td>Giúp gọi groupby(level=&quot;Nam&quot;) dễ dàng</td></tr><tr><td>s.name = &#x27;So_vu_xu_phat&#x27;</td><td>Đặt tên cho cột giá trị của Series</td><td>Hữu ích khi reset_index() thành DataFrame</td></tr><tr><td>s.unstack()</td><td>Dài (hàng) → Rộng (cột)</td><td>DataFrame dạng bảng chéo ban đầu</td></tr></tbody></table></div>
+<div class="visual-flow"><b>Dạng Rộng (nhiều cột năm) ──stack()──▶ Dạng Dài (MultiIndex) ──unstack()──▶ Dạng Rộng</b><p>Trước khi stack(), nhớ đặt cột định danh làm index bằng set_index() để giữ nguyên khóa dòng.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Bảng doanh thu NeuTech Coffee theo từng quý (Q1, Q2, Q3, Q4 nằm ngang) rất dễ đọc, nhưng để vẽ biểu đồ xu hướng theo thời gian ta cần stack() thành 1 cột Quy và 1 cột DoanhThu.</p></div>
+<h3>Ví dụ 01 (PDF tr. 11–12)</h3>
+<div class="py-playground" data-playground="19"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 11–12)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[120,80],&#x27;2022&#x27;:[140,95]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+df_long.name = &#x27;So_vu_xu_phat&#x27;
+print(&#x27;2 dòng đầu:&#x27;, df_long.head(2).to_dict())
+print(&#x27;Tên Series:&#x27;, df_long.name)</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 11–12)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[120,80],&#x27;2022&#x27;:[140,95]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+df_long.name = &#x27;So_vu_xu_phat&#x27;
+print(&#x27;2 dòng đầu:&#x27;, df_long.head(2).to_dict())
+print(&#x27;Tên Series:&#x27;, df_long.name)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 11–12)</summary><pre>2 dòng đầu: {(&#x27;Thương mại&#x27;, &#x27;2021&#x27;): 120, (&#x27;Thương mại&#x27;, &#x27;2022&#x27;): 140}
+Tên Series: So_vu_xu_phat</pre></details>
+<h3>Ví dụ 02 (PDF tr. 11–12)</h3>
+<div class="py-playground" data-playground="20"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 11–12)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[120,80],&#x27;2022&#x27;:[140,95]}).set_index(&#x27;Linh_vuc&#x27;)
+df_wide = df.stack().unstack()
+print(&#x27;Khớp bảng gốc:&#x27;, df_wide.equals(df))</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 11–12)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[120,80],&#x27;2022&#x27;:[140,95]}).set_index(&#x27;Linh_vuc&#x27;)
+df_wide = df.stack().unstack()
+print(&#x27;Khớp bảng gốc:&#x27;, df_wide.equals(df))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 11–12)</summary><pre>Khớp bảng gốc: True</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Nếu quên set_index() cột định danh trước khi stack(), cả cột định danh cũng bị xoay vào cùng giá trị số!</p></div>
+<div class="theory-tip"><b>Thực hành 07 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="21" data-expected="4"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 07 (PDF tr. 11–12)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Cà phê&#x27;],&#x27;T1&#x27;:[10,20],&#x27;T2&#x27;:[15,25]}).set_index(&#x27;Mon&#x27;)
+# Gọi phương thức stack() để xoay các cột T1, T2 thành hàng
+long_s = df.___()
+print(len(long_s))</code></pre><textarea class="py-editor" aria-label="Thực hành 07 (PDF tr. 11–12)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Cà phê&#x27;],&#x27;T1&#x27;:[10,20],&#x27;T2&#x27;:[15,25]}).set_index(&#x27;Mon&#x27;)
+# Gọi phương thức stack() để xoay các cột T1, T2 thành hàng
+long_s = df.___()
+print(len(long_s))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 07</summary><pre><code>import pandas as pd
+df = pd.DataFrame({&#x27;Mon&#x27;:[&#x27;Trà&#x27;,&#x27;Cà phê&#x27;],&#x27;T1&#x27;:[10,20],&#x27;T2&#x27;:[15,25]}).set_index(&#x27;Mon&#x27;)
+long_s = df.stack()
+print(len(long_s))</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>stack() chuyển dữ liệu theo hướng nào?</p><div class="choices"><label class="choice"><input type="radio" name="gate6" value="0"><span><b>A.</b> Từ dạng rộng (Wide) sang dạng dài (Long)</span></label><label class="choice"><input type="radio" name="gate6" value="1"><span><b>B.</b> Từ dạng dài sang dạng rộng</span></label><label class="choice"><input type="radio" name="gate6" value="2"><span><b>C.</b> Xóa toàn bộ cột số</span></label></div><button type="button" class="btn teal" data-check="6">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg6" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="6" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson7" data-lesson="7"><div class="stephead"><span class="tag">MỤC 08/10</span><span class="pill">PDF tr. 13</span></div>
+<h2>Dạng Rộng (Wide) và Dạng Dài (Long) — Khi nào dùng?</h2><p class="lead">Theo nguyên tắc thực hành, dữ liệu nên được lưu trữ lâu dài ở dạng nào?</p><div class="lesson-body">
+<div class="concept-box"><p>Dạng Rộng (Wide Format) trình bày mỗi đối tượng trên một hàng và các mốc thời gian/biến số nằm trên nhiều cột. Ưu điểm là dễ đọc bằng mắt thường, phù hợp làm báo cáo, bảng Excel, pivot table; thường tạo bằng unstack() hoặc pivot_table().</p></div>
+<p>Dạng Dài (Long / Tidy Format) tuân thủ nguyên tắc: mỗi hàng là một quan sát duy nhất, mỗi cột là một thuộc tính. Đây là định dạng chuẩn mà groupby(), seaborn và plotly yêu cầu; thường tạo bằng stack() hoặc melt().</p>
+<p>Nguyên tắc thực hành trong Khoa học Dữ liệu: luôn lưu trữ và xử lý dữ liệu ở dạng Dài (tidy), chỉ xoay sang dạng Rộng ở bước cuối cùng khi cần xuất báo cáo hoặc so sánh ngang theo thời gian.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Tiêu chí</th><th scope="col">Dạng Rộng (Wide)</th><th scope="col">Dạng Dài (Long / Tidy)</th></tr></thead><tbody><tr><td>Cấu trúc</td><td>Nhiều cột cùng loại (2021, 2022, 2023)</td><td>1 cột phân loại (Nam) + 1 cột giá trị</td></tr><tr><td>Hàm tạo trong Pandas</td><td>unstack(), pivot_table()</td><td>stack(), melt()</td></tr><tr><td>Phù hợp cho</td><td>Báo cáo, Excel, đọc bằng mắt</td><td>groupby(), seaborn, plotly, lưu trữ lâu dài</td></tr></tbody></table></div>
+<div class="visual-flow"><b>Lưu trữ &amp; Phân tích (Dạng Dài / Tidy) ──unstack()──▶ Trình bày Báo cáo (Dạng Rộng)</b><p>Giữ dữ liệu ở dạng Tidy giúp pipeline phân tích ổn định khi có thêm năm hoặc danh mục mới.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Nếu NeuTech Coffee lưu bảng doanh thu theo từng cột tháng (T1..T12), sang năm mới phải sửa cấu trúc bảng. Lưu dạng Dài (CuaHang, Thang, DoanhThu) giúp thêm tháng mới mà không đổi schema.</p></div>
+<h3>Ví dụ 01 (PDF tr. 13)</h3>
+<div class="py-playground" data-playground="22"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 13)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+wide = pd.DataFrame({&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;SG01&#x27;],&#x27;2022&#x27;:[500,650],&#x27;2023&#x27;:[540,720]}).set_index(&#x27;CuaHang&#x27;)
+tidy = wide.stack().rename_axis([&#x27;CuaHang&#x27;,&#x27;Nam&#x27;]).reset_index(name=&#x27;DoanhThu&#x27;)
+print(tidy.to_dict(orient=&#x27;records&#x27;))</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 13)" spellcheck="false" hidden>import pandas as pd
+wide = pd.DataFrame({&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;SG01&#x27;],&#x27;2022&#x27;:[500,650],&#x27;2023&#x27;:[540,720]}).set_index(&#x27;CuaHang&#x27;)
+tidy = wide.stack().rename_axis([&#x27;CuaHang&#x27;,&#x27;Nam&#x27;]).reset_index(name=&#x27;DoanhThu&#x27;)
+print(tidy.to_dict(orient=&#x27;records&#x27;))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 13)</summary><pre>[{&#x27;CuaHang&#x27;: &#x27;HN01&#x27;, &#x27;Nam&#x27;: &#x27;2022&#x27;, &#x27;DoanhThu&#x27;: 500}, {&#x27;CuaHang&#x27;: &#x27;HN01&#x27;, &#x27;Nam&#x27;: &#x27;2023&#x27;, &#x27;DoanhThu&#x27;: 540}, {&#x27;CuaHang&#x27;: &#x27;SG01&#x27;, &#x27;Nam&#x27;: &#x27;2022&#x27;, &#x27;DoanhThu&#x27;: 650}, {&#x27;CuaHang&#x27;: &#x27;SG01&#x27;, &#x27;Nam&#x27;: &#x27;2023&#x27;, &#x27;DoanhThu&#x27;: 720}]</pre></details>
+<h3>Ví dụ 02 (PDF tr. 13)</h3>
+<div class="py-playground" data-playground="23"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 13)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+tidy = pd.DataFrame({&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;HN01&#x27;,&#x27;SG01&#x27;,&#x27;SG01&#x27;],&#x27;Nam&#x27;:[&#x27;2022&#x27;,&#x27;2023&#x27;,&#x27;2022&#x27;,&#x27;2023&#x27;],&#x27;DoanhThu&#x27;:[500,540,650,720]})
+print(&#x27;TB theo năm:&#x27;, tidy.groupby(&#x27;Nam&#x27;)[&#x27;DoanhThu&#x27;].mean().to_dict())
+print(&#x27;Dạng rộng:&#x27;, tidy.set_index([&#x27;CuaHang&#x27;,&#x27;Nam&#x27;])[&#x27;DoanhThu&#x27;].unstack().to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 13)" spellcheck="false" hidden>import pandas as pd
+tidy = pd.DataFrame({&#x27;CuaHang&#x27;:[&#x27;HN01&#x27;,&#x27;HN01&#x27;,&#x27;SG01&#x27;,&#x27;SG01&#x27;],&#x27;Nam&#x27;:[&#x27;2022&#x27;,&#x27;2023&#x27;,&#x27;2022&#x27;,&#x27;2023&#x27;],&#x27;DoanhThu&#x27;:[500,540,650,720]})
+print(&#x27;TB theo năm:&#x27;, tidy.groupby(&#x27;Nam&#x27;)[&#x27;DoanhThu&#x27;].mean().to_dict())
+print(&#x27;Dạng rộng:&#x27;, tidy.set_index([&#x27;CuaHang&#x27;,&#x27;Nam&#x27;])[&#x27;DoanhThu&#x27;].unstack().to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 13)</summary><pre>TB theo năm: {&#x27;2022&#x27;: 575.0, &#x27;2023&#x27;: 630.0}
+Dạng rộng: {&#x27;2022&#x27;: {&#x27;HN01&#x27;: 500, &#x27;SG01&#x27;: 650}, &#x27;2023&#x27;: {&#x27;HN01&#x27;: 540, &#x27;SG01&#x27;: 720}}</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Khi unstack() nếu bảng có nhiều kiểu dữ liệu hỗn hợp (chữ và số), cột kết quả có thể bị ép về kiểu object.</p></div>
+<div class="theory-tip"><b>Thực hành 08 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="24" data-expected="[&#x27;2022&#x27;, &#x27;2023&#x27;]"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 08 (PDF tr. 13)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+tidy = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Nam&#x27;],&#x27;Nam&#x27;:[&#x27;2022&#x27;,&#x27;2023&#x27;,&#x27;2022&#x27;,&#x27;2023&#x27;],&#x27;SoDon&#x27;:[10,14,12,18]})
+# Xoay từ dạng dài về dạng rộng bằng unstack()
+wide = tidy.set_index([&#x27;Khu&#x27;,&#x27;Nam&#x27;])[&#x27;SoDon&#x27;].___()
+print(wide.columns.tolist())</code></pre><textarea class="py-editor" aria-label="Thực hành 08 (PDF tr. 13)" spellcheck="false" hidden>import pandas as pd
+tidy = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Nam&#x27;],&#x27;Nam&#x27;:[&#x27;2022&#x27;,&#x27;2023&#x27;,&#x27;2022&#x27;,&#x27;2023&#x27;],&#x27;SoDon&#x27;:[10,14,12,18]})
+# Xoay từ dạng dài về dạng rộng bằng unstack()
+wide = tidy.set_index([&#x27;Khu&#x27;,&#x27;Nam&#x27;])[&#x27;SoDon&#x27;].___()
+print(wide.columns.tolist())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 08</summary><pre><code>import pandas as pd
+tidy = pd.DataFrame({&#x27;Khu&#x27;:[&#x27;Bắc&#x27;,&#x27;Bắc&#x27;,&#x27;Nam&#x27;,&#x27;Nam&#x27;],&#x27;Nam&#x27;:[&#x27;2022&#x27;,&#x27;2023&#x27;,&#x27;2022&#x27;,&#x27;2023&#x27;],&#x27;SoDon&#x27;:[10,14,12,18]})
+wide = tidy.set_index([&#x27;Khu&#x27;,&#x27;Nam&#x27;])[&#x27;SoDon&#x27;].unstack()
+print(wide.columns.tolist())</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Theo nguyên tắc thực hành, dữ liệu nên được lưu trữ lâu dài ở dạng nào?</p><div class="choices"><label class="choice"><input type="radio" name="gate7" value="0"><span><b>A.</b> Dạng Dài (Long / Tidy)</span></label><label class="choice"><input type="radio" name="gate7" value="1"><span><b>B.</b> Dạng Rộng (Wide)</span></label><label class="choice"><input type="radio" name="gate7" value="2"><span><b>C.</b> Dạng ảnh PNG</span></label></div><button type="button" class="btn teal" data-check="7">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg7" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="7" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson8" data-lesson="8"><div class="stephead"><span class="tag">MỤC 09/10</span><span class="pill">PDF tr. 14</span></div>
+<h2>Thực hành tổng hợp: Báo cáo vi phạm hành chính</h2><p class="lead">Sau khi stack() bảng có chỉ số Linh_vuc và các cột năm, lệnh nào tính trung bình số vụ mỗi năm?</p><div class="lesson-body">
+<div class="concept-box"><p>Bài thực hành trang 14 sử dụng dữ liệu Báo cáo vi phạm hành chính gồm 3 lĩnh vực (Thương mại, Tài chính, Lao động) qua 3 năm 2021–2023.</p></div>
+<p>Quy trình 4 bước cơ bản gồm: (1) gọi set_index(&#x27;Linh_vuc&#x27;), (2) gọi stack() chuyển sang dạng dài, đặt tên cấp [&#x27;Linh_vuc&#x27;, &#x27;Nam&#x27;] và tên Series là So_vu_xu_phat, (3) gọi groupby(level=&#x27;Nam&#x27;).mean() tính trung bình số vụ mỗi năm, (4) gọi unstack() đưa về dạng rộng.</p>
+<p>Cuối cùng, dùng phương thức df_wide.equals(df) để kiểm chứng quá trình xoay từ Rộng → Dài → Rộng bảo toàn nguyên vẹn giá trị và cấu trúc bảng ban đầu.</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Bước</th><th scope="col">Yêu cầu bài tập (PDF tr. 14)</th><th scope="col">Lệnh Pandas tương ứng</th></tr></thead><tbody><tr><td>1</td><td>Đặt Linh_vuc làm chỉ số</td><td>df = df.set_index(&#x27;Linh_vuc&#x27;)</td></tr><tr><td>2</td><td>Xoay sang dạng dài &amp; đặt tên</td><td>df_long = df.stack(); df_long.name = &#x27;So_vu_xu_phat&#x27;</td></tr><tr><td>3</td><td>Tính trung bình số vụ mỗi năm</td><td>df_long.groupby(level=&#x27;Nam&#x27;).mean()</td></tr><tr><td>4</td><td>Xoay về dạng rộng &amp; đối chiếu</td><td>df_wide = df_long.unstack(); df_wide.equals(df)</td></tr></tbody></table></div>
+<div class="visual-flow"><b>Bước 1: set_index → Bước 2: stack() → Bước 3: groupby(level=&quot;Nam&quot;).mean() → Bước 4: unstack()</b><p>Kiểm tra đối soát bằng equals() sau bước 4 để chắc chắn không có sai lệch dữ liệu.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Quy trình 4 bước này áp dụng trực tiếp khi xử lý bảng báo cáo nhiều năm từ Tổng cục Thống kê hoặc Sở Công Thương trước khi đưa vào mô hình dự báo.</p></div>
+<h3>Ví dụ 01 (PDF tr. 14)</h3>
+<div class="py-playground" data-playground="25"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;,&#x27;Lao động&#x27;],&#x27;2021&#x27;:[120,80,60],&#x27;2022&#x27;:[140,95,75],&#x27;2023&#x27;:[150,105,85]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+df_long.name = &#x27;So_vu_xu_phat&#x27;
+print(&#x27;TB mỗi năm:&#x27;, df_long.groupby(level=&#x27;Nam&#x27;).mean().round(2).to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 14)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;,&#x27;Lao động&#x27;],&#x27;2021&#x27;:[120,80,60],&#x27;2022&#x27;:[140,95,75],&#x27;2023&#x27;:[150,105,85]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+df_long.name = &#x27;So_vu_xu_phat&#x27;
+print(&#x27;TB mỗi năm:&#x27;, df_long.groupby(level=&#x27;Nam&#x27;).mean().round(2).to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 14)</summary><pre>TB mỗi năm: {&#x27;2021&#x27;: 86.67, &#x27;2022&#x27;: 103.33, &#x27;2023&#x27;: 113.33}</pre></details>
+<h3>Ví dụ 02 (PDF tr. 14)</h3>
+<div class="py-playground" data-playground="26"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;,&#x27;Lao động&#x27;],&#x27;2021&#x27;:[120,80,60],&#x27;2022&#x27;:[140,95,75],&#x27;2023&#x27;:[150,105,85]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+df_wide = df_long.unstack()
+print(&#x27;Khớp dữ liệu gốc:&#x27;, df_wide.equals(df))</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 14)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;,&#x27;Lao động&#x27;],&#x27;2021&#x27;:[120,80,60],&#x27;2022&#x27;:[140,95,75],&#x27;2023&#x27;:[150,105,85]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+df_wide = df_long.unstack()
+print(&#x27;Khớp dữ liệu gốc:&#x27;, df_wide.equals(df))</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 14)</summary><pre>Khớp dữ liệu gốc: True</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Kiểm tra tên cấp chỉ số bằng df_long.index.names trước khi gọi groupby(level=...) để tránh lỗi KeyError.</p></div>
+<div class="theory-tip"><b>Thực hành 09 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="27" data-expected="{&#x27;2021&#x27;: 90.0, &#x27;2022&#x27;: 110.0}"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 09 (PDF tr. 14)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[100,80],&#x27;2022&#x27;:[120,100]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+# Điền tên cấp &#x27;Nam&#x27; vào groupby(level=...)
+print(df_long.groupby(level=___).mean().to_dict())</code></pre><textarea class="py-editor" aria-label="Thực hành 09 (PDF tr. 14)" spellcheck="false" hidden>import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[100,80],&#x27;2022&#x27;:[120,100]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+# Điền tên cấp &#x27;Nam&#x27; vào groupby(level=...)
+print(df_long.groupby(level=___).mean().to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 09</summary><pre><code>import pandas as pd
+df = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2021&#x27;:[100,80],&#x27;2022&#x27;:[120,100]}).set_index(&#x27;Linh_vuc&#x27;)
+df_long = df.stack()
+df_long.index = df_long.index.set_names([&#x27;Linh_vuc&#x27;,&#x27;Nam&#x27;])
+print(df_long.groupby(level=&#x27;Nam&#x27;).mean().to_dict())</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Sau khi stack() bảng có chỉ số Linh_vuc và các cột năm, lệnh nào tính trung bình số vụ mỗi năm?</p><div class="choices"><label class="choice"><input type="radio" name="gate8" value="0"><span><b>A.</b> groupby(level=&quot;Nam&quot;).mean()</span></label><label class="choice"><input type="radio" name="gate8" value="1"><span><b>B.</b> groupby(level=&quot;Linh_vuc&quot;).mean()</span></label><label class="choice"><input type="radio" name="gate8" value="2"><span><b>C.</b> unstack().sum()</span></label></div><button type="button" class="btn teal" data-check="8">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg8" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="8" disabled>Tiếp tục →</button></div></section>
+<section class="lesson card" id="lesson9" data-lesson="9"><div class="stephead"><span class="tag">MỤC 10/10</span><span class="pill">PDF tr. 14–15</span></div>
+<h2>Nâng cao &amp; Tổng kết quy trình biến đổi dữ liệu</h2><p class="lead">Tham số keys trong pd.concat() tạo ra cấu trúc gì?</p><div class="lesson-body">
+<div class="concept-box"><p>Phần nâng cao ở trang 14 yêu cầu tạo thêm 2 bảng (vi phạm Dân sự và vi phạm Hình sự) rồi dùng pd.concat() ghép cả 3 bảng với keys=[&#x27;Hanh chinh&#x27;, &#x27;Dan su&#x27;, &#x27;Hinh su&#x27;] để quản lý tập trung trên một DataFrame MultiIndex.</p></div>
+<p>Nhờ MultiIndex từ tham số keys, ta có thể tính tổng số vụ theo từng nhóm vi phạm bằng groupby(level=&#x27;Nhom_vi_pham&#x27;).sum() hoặc đưa về bảng phẳng bằng reset_index() để xuất báo cáo.</p>
+<p>Tổng kết 3 trụ cột của Bài 7 (trang 15): (1) MultiIndex (set_index, sort_index, groupby theo level, reset_index); (2) Kết hợp bảng (pd.merge và pd.concat); (3) Xoay trục giữa dạng rộng và dạng dài (stack và unstack).</p>
+<div class="responsive-table"><table><thead><tr><th scope="col">Trụ cột Bài 7</th><th scope="col">Hàm cốt lõi</th><th scope="col">Mục tiêu sử dụng</th></tr></thead><tbody><tr><td>1. Chỉ số phân cấp</td><td>set_index, sort_index, groupby(level=...), reset_index</td><td>Tổ chức và tổng hợp dữ liệu đa tầng</td></tr><tr><td>2. Kết hợp tập dữ liệu</td><td>pd.merge(..., how=...), pd.concat(..., axis=..., keys=...)</td><td>Ghép bảng theo khóa chung hoặc theo trục</td></tr><tr><td>3. Tái cấu trúc bảng</td><td>stack(), unstack()</td><td>Xoay trục giữa dạng Rộng (Wide) và Dài (Long)</td></tr></tbody></table></div>
+<div class="visual-flow"><b>3 bảng (Hành chính, Dân sự, Hình sự) ──concat(keys=...)──▶ MultiIndex ──groupby(level=...)──▶ Báo cáo tổng hợp</b><p>Kết hợp cả 3 trụ cột của Bài 7 tạo thành quy trình chuẩn bị dữ liệu hoàn chỉnh trước khi trực quan hóa ở Bài 8.</p></div>
+<div class="business-box"><p>💼 <strong>NeuTech Coffee</strong> · Tại NeuTech Coffee, kết hợp concat (gộp nhiều cửa hàng) → merge (gắn thông tin khách/chiến dịch) → stack/unstack (chuẩn hóa dạng tidy) là quy trình chuẩn cho mọi báo cáo quản trị.</p></div>
+<h3>Ví dụ 01 (PDF tr. 14–15)</h3>
+<div class="py-playground" data-playground="28"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 01 (PDF tr. 14–15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+hc = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2022&#x27;:[140,95],&#x27;2023&#x27;:[150,105]}).set_index(&#x27;Linh_vuc&#x27;)
+ds = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Hợp đồng&#x27;,&#x27;Đất đai&#x27;],&#x27;2022&#x27;:[60,40],&#x27;2023&#x27;:[70,45]}).set_index(&#x27;Linh_vuc&#x27;)
+hs = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Kinh tế&#x27;],&#x27;2022&#x27;:[25],&#x27;2023&#x27;:[30]}).set_index(&#x27;Linh_vuc&#x27;)
+all_vp = pd.concat([hc, ds, hs], keys=[&#x27;Hanh chinh&#x27;,&#x27;Dan su&#x27;,&#x27;Hinh su&#x27;], names=[&#x27;Nhom_vi_pham&#x27;,&#x27;Linh_vuc&#x27;])
+print(&#x27;Tổng năm 2023 theo nhóm:&#x27;, all_vp.groupby(level=&#x27;Nhom_vi_pham&#x27;)[&#x27;2023&#x27;].sum().to_dict())</code></pre><textarea class="py-editor" aria-label="Ví dụ 01 (PDF tr. 14–15)" spellcheck="false" hidden>import pandas as pd
+hc = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;],&#x27;2022&#x27;:[140,95],&#x27;2023&#x27;:[150,105]}).set_index(&#x27;Linh_vuc&#x27;)
+ds = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Hợp đồng&#x27;,&#x27;Đất đai&#x27;],&#x27;2022&#x27;:[60,40],&#x27;2023&#x27;:[70,45]}).set_index(&#x27;Linh_vuc&#x27;)
+hs = pd.DataFrame({&#x27;Linh_vuc&#x27;:[&#x27;Kinh tế&#x27;],&#x27;2022&#x27;:[25],&#x27;2023&#x27;:[30]}).set_index(&#x27;Linh_vuc&#x27;)
+all_vp = pd.concat([hc, ds, hs], keys=[&#x27;Hanh chinh&#x27;,&#x27;Dan su&#x27;,&#x27;Hinh su&#x27;], names=[&#x27;Nhom_vi_pham&#x27;,&#x27;Linh_vuc&#x27;])
+print(&#x27;Tổng năm 2023 theo nhóm:&#x27;, all_vp.groupby(level=&#x27;Nhom_vi_pham&#x27;)[&#x27;2023&#x27;].sum().to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 01 (PDF tr. 14–15)</summary><pre>Tổng năm 2023 theo nhóm: {&#x27;Dan su&#x27;: 115, &#x27;Hanh chinh&#x27;: 255, &#x27;Hinh su&#x27;: 30}</pre></details>
+<h3>Ví dụ 02 (PDF tr. 14–15)</h3>
+<div class="py-playground" data-playground="29"><div class="py-toolbar"><span class="py-caption">PANDAS · Ví dụ 02 (PDF tr. 14–15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+hc = pd.DataFrame({&#x27;2022&#x27;:[140,95],&#x27;2023&#x27;:[150,105]}, index=[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;])
+ds = pd.DataFrame({&#x27;2022&#x27;:[60,40],&#x27;2023&#x27;:[70,45]}, index=[&#x27;Hợp đồng&#x27;,&#x27;Đất đai&#x27;])
+all_vp = pd.concat([hc, ds], keys=[&#x27;Hanh chinh&#x27;,&#x27;Dan su&#x27;], names=[&#x27;Nhom_vi_pham&#x27;,&#x27;Linh_vuc&#x27;])
+print(&#x27;Kích thước sau reset_index:&#x27;, all_vp.reset_index().shape)</code></pre><textarea class="py-editor" aria-label="Ví dụ 02 (PDF tr. 14–15)" spellcheck="false" hidden>import pandas as pd
+hc = pd.DataFrame({&#x27;2022&#x27;:[140,95],&#x27;2023&#x27;:[150,105]}, index=[&#x27;Thương mại&#x27;,&#x27;Tài chính&#x27;])
+ds = pd.DataFrame({&#x27;2022&#x27;:[60,40],&#x27;2023&#x27;:[70,45]}, index=[&#x27;Hợp đồng&#x27;,&#x27;Đất đai&#x27;])
+all_vp = pd.concat([hc, ds], keys=[&#x27;Hanh chinh&#x27;,&#x27;Dan su&#x27;], names=[&#x27;Nhom_vi_pham&#x27;,&#x27;Linh_vuc&#x27;])
+print(&#x27;Kích thước sau reset_index:&#x27;, all_vp.reset_index().shape)</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>Đối chiếu kết quả Ví dụ 02 (PDF tr. 14–15)</summary><pre>Kích thước sau reset_index: (4, 4)</pre></details>
+<div class="pitfall-box"><b>Lưu ý khi áp dụng</b><p>Đặt tên cấp chỉ số rõ ràng bằng names=[...] để thuận tiện khi gọi groupby(level=...) hoặc reset_index() về sau.</p></div>
+<div class="theory-tip"><b>Thực hành 10 (Tự chấm)</b> · Sửa mã (thay phần <code>___</code>), bấm <b>▶ Run</b> để tự động đối chiếu kết quả.</div>
+<div class="py-playground practice" data-playground="30" data-expected="{&#x27;N1&#x27;: 10, &#x27;N2&#x27;: 20}"><div class="py-toolbar"><span class="py-caption">PANDAS · Thực hành 10 (PDF tr. 14–15)</span><div class="py-actions"><button type="button" class="btn py-run">▶ Run</button><button type="button" class="btn py-edit">✎ Sửa code</button><button type="button" class="btn py-reset">↺ Khôi phục</button><button type="button" class="btn py-copy">⧉ Copy</button></div></div><pre class="py-preview"><code class="py-highlight">import pandas as pd
+a = pd.DataFrame({&#x27;2023&#x27;:[10]}, index=[&#x27;X&#x27;])
+b = pd.DataFrame({&#x27;2023&#x27;:[20]}, index=[&#x27;Y&#x27;])
+# Điền tham số keys=[&#x27;N1&#x27;,&#x27;N2&#x27;] vào pd.concat
+c = pd.concat([a, b], keys=___, names=[&#x27;Nhom&#x27;,&#x27;Muc&#x27;])
+print(c.groupby(level=&#x27;Nhom&#x27;)[&#x27;2023&#x27;].sum().to_dict())</code></pre><textarea class="py-editor" aria-label="Thực hành 10 (PDF tr. 14–15)" spellcheck="false" hidden>import pandas as pd
+a = pd.DataFrame({&#x27;2023&#x27;:[10]}, index=[&#x27;X&#x27;])
+b = pd.DataFrame({&#x27;2023&#x27;:[20]}, index=[&#x27;Y&#x27;])
+# Điền tham số keys=[&#x27;N1&#x27;,&#x27;N2&#x27;] vào pd.concat
+c = pd.concat([a, b], keys=___, names=[&#x27;Nhom&#x27;,&#x27;Muc&#x27;])
+print(c.groupby(level=&#x27;Nhom&#x27;)[&#x27;2023&#x27;].sum().to_dict())</textarea><div class="py-output"><div class="py-out-title">Kết quả chạy <span class="py-state">· chưa chạy</span></div><pre class="py-result" aria-live="polite">Bấm Run để chạy Pandas trực tiếp.</pre></div></div>
+<details class="hint"><summary>💡 Xem lời giải mẫu Thực hành 10</summary><pre><code>import pandas as pd
+a = pd.DataFrame({&#x27;2023&#x27;:[10]}, index=[&#x27;X&#x27;])
+b = pd.DataFrame({&#x27;2023&#x27;:[20]}, index=[&#x27;Y&#x27;])
+c = pd.concat([a, b], keys=[&#x27;N1&#x27;,&#x27;N2&#x27;], names=[&#x27;Nhom&#x27;,&#x27;Muc&#x27;])
+print(c.groupby(level=&#x27;Nhom&#x27;)[&#x27;2023&#x27;].sum().to_dict())</code></pre></details>
+</div>
+<div class="checkpoint gate-box"><h3>Kiểm tra trước khi qua mục tiếp theo</h3><p>Tham số keys trong pd.concat() tạo ra cấu trúc gì?</p><div class="choices"><label class="choice"><input type="radio" name="gate9" value="0"><span><b>A.</b> Một cấp MultiIndex phân biệt nguồn dữ liệu</span></label><label class="choice"><input type="radio" name="gate9" value="1"><span><b>B.</b> Một file CSV mới</span></label><label class="choice"><input type="radio" name="gate9" value="2"><span><b>C.</b> Một phép inner join</span></label></div><button type="button" class="btn teal" data-check="9">✓ Kiểm tra câu trả lời</button><p class="check-result" id="gateMsg9" aria-live="polite"></p></div>
+<div class="lesson-footer"><span class="small muted">Hoàn thành câu kiểm tra để mở mục tiếp theo.</span><button type="button" class="btn primary" data-next="9" disabled>Tiếp tục →</button></div></section>
+<section id="finalLesson" class="lesson card" style="display:none">
+  <span class="tag">ĐÁNH GIÁ CUỐI BÀI</span>
+  <h2>Kiểm tra tổng kết &amp; chứng nhận</h2>
+  <p>Hoàn thành cả 10 mục trước khi làm 8 câu kiểm tra tổng kết. Cần <b>ít nhất 7/8 câu đúng</b> để nhận chứng nhận hoàn thành bài học.</p>
+  <div id="finalQuestions">
+<fieldset class="final-item"><legend>1. Phương thức nào tạo MultiIndex từ hai cột Country và City?</legend><label class="choice"><input type="radio" name="final0" value="0"><span><b>A.</b> set_index([&quot;Country&quot;,&quot;City&quot;])</span></label><label class="choice"><input type="radio" name="final0" value="1"><span><b>B.</b> reset_index([&quot;Country&quot;,&quot;City&quot;])</span></label><label class="choice"><input type="radio" name="final0" value="2"><span><b>C.</b> sort_values([&quot;Country&quot;,&quot;City&quot;])</span></label></fieldset><fieldset class="final-item"><legend>2. Hàm nào sắp xếp các cấp của MultiIndex theo thứ tự tăng dần?</legend><label class="choice"><input type="radio" name="final1" value="0"><span><b>A.</b> sort_index()</span></label><label class="choice"><input type="radio" name="final1" value="1"><span><b>B.</b> stack()</span></label><label class="choice"><input type="radio" name="final1" value="2"><span><b>C.</b> unstack()</span></label></fieldset><fieldset class="final-item"><legend>3. Trước khi merge hoặc xuất CSV từ bảng có MultiIndex, nên gọi gì để đưa chỉ số về cột?</legend><label class="choice"><input type="radio" name="final2" value="0"><span><b>A.</b> reset_index()</span></label><label class="choice"><input type="radio" name="final2" value="1"><span><b>B.</b> groupby(level=0)</span></label><label class="choice"><input type="radio" name="final2" value="2"><span><b>C.</b> dropna()</span></label></fieldset><fieldset class="final-item"><legend>4. Kiểu nối nào của pd.merge() giữ toàn bộ dòng của bảng trái?</legend><label class="choice"><input type="radio" name="final3" value="0"><span><b>A.</b> left</span></label><label class="choice"><input type="radio" name="final3" value="1"><span><b>B.</b> inner</span></label><label class="choice"><input type="radio" name="final3" value="2"><span><b>C.</b> right</span></label></fieldset><fieldset class="final-item"><legend>5. Khi tên cột khóa ở hai bảng khác nhau (id và cust_id), dùng tham số nào trong pd.merge()?</legend><label class="choice"><input type="radio" name="final4" value="0"><span><b>A.</b> left_on và right_on</span></label><label class="choice"><input type="radio" name="final4" value="1"><span><b>B.</b> axis=1</span></label><label class="choice"><input type="radio" name="final4" value="2"><span><b>C.</b> keys</span></label></fieldset><fieldset class="final-item"><legend>6. Để nối dọc nhiều bảng cùng cấu trúc và đánh dấu nguồn dữ liệu, dùng hàm và tham số nào?</legend><label class="choice"><input type="radio" name="final5" value="0"><span><b>A.</b> pd.concat(..., axis=0, keys=[...])</span></label><label class="choice"><input type="radio" name="final5" value="1"><span><b>B.</b> pd.merge(..., how=&quot;outer&quot;)</span></label><label class="choice"><input type="radio" name="final5" value="2"><span><b>C.</b> stack()</span></label></fieldset><fieldset class="final-item"><legend>7. Hàm nào xoay cột thành hàng, chuyển bảng từ dạng Rộng (Wide) sang dạng Dài (Long)?</legend><label class="choice"><input type="radio" name="final6" value="0"><span><b>A.</b> stack()</span></label><label class="choice"><input type="radio" name="final6" value="1"><span><b>B.</b> unstack()</span></label><label class="choice"><input type="radio" name="final6" value="2"><span><b>C.</b> reset_index()</span></label></fieldset><fieldset class="final-item"><legend>8. Định dạng nào yêu cầu mỗi hàng là một quan sát duy nhất, phù hợp cho groupby() và seaborn?</legend><label class="choice"><input type="radio" name="final7" value="0"><span><b>A.</b> Dạng Dài (Long / Tidy)</span></label><label class="choice"><input type="radio" name="final7" value="1"><span><b>B.</b> Dạng Rộng (Wide)</span></label><label class="choice"><input type="radio" name="final7" value="2"><span><b>C.</b> Bảng nhiều tiêu đề gộp ô</span></label></fieldset>
+  </div>
+  <button id="gradeFinal" type="button" class="btn primary">✓ Chấm kiểm tra tổng kết</button>
+  <p id="finalGrade" class="check-result" aria-live="polite"></p>
+  <div id="certActions" class="cert-actions" style="display:none">
+    <h3>Hoàn thành bài học</h3>
+    <p>Bạn đã đạt yêu cầu. Nhấn nút để cấp chứng nhận và xuất ảnh.</p>
+    <button type="button" class="btn primary" id="issueCert">🎓 Hoàn thành bài học – Cấp chứng nhận</button>
+    <div id="certPane" style="display:none">
+      <canvas id="certCanvas" width="1600" height="1000" role="img" aria-label="Chứng nhận hoàn thành bài học"></canvas>
+      <div class="toolbar" style="justify-content:flex-start">
+        <button type="button" class="btn primary" id="downloadCert">↓ Tải chứng nhận PNG</button>
+        <button type="button" class="btn" id="copyCertImage">▣ Sao chép ảnh</button>
+        <button type="button" class="btn" id="renewCert">↻ Cập nhật thông tin / cấp lại</button>
+      </div>
+      <p id="certStatus" class="check-result" role="status" aria-live="polite" style="font-size:.89rem;margin:10px 0 0"></p>
+    </div>
+  </div>
+</section>
+<section class="card" aria-labelledby="tai-lieu-6"><h2 id="tai-lieu-6">Tài liệu đọc thêm</h2><ul>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html">pandas · DataFrame.dropna</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html">scikit-learn · MinMaxScaler</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html">scikit-learn · StandardScaler</a></li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html#data-leakage">scikit-learn · Tránh rò rỉ dữ liệu</a></li>
+</ul></section>
+</main>
+</div>
+
+<p class="footer">Tài liệu được biên soạn dựa trên PDF Bài 7 – Sắp xếp và biến đổi dữ liệu (15 trang).</p>
+</div>
+
+<script>
+// Pyodide WebWorker runner with real pandas package
+const PandasRunner = (() => {
+  const cdn = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+  const workerCode = String.raw`
+let excelReady;
+async function ensureExcel(py, source) {
+  if (!/read_excel|ExcelWriter|to_excel|openpyxl/.test(source)) return;
+  if (!excelReady) excelReady = (async () => {
+    await py.loadPackage('micropip');
+    await py.runPythonAsync("import micropip\nawait micropip.install('openpyxl==3.1.5')");
+  })();
+  try { await excelReady; } catch (error) { excelReady = null; throw error; }
+}
+let pyPromise = null;
+async function getPy() {
+  if (!pyPromise) pyPromise = (async () => {
+    importScripts('${cdn}pyodide.js');
+    const py = await loadPyodide({ indexURL: '${cdn}' });
+    await py.loadPackage('pandas');
+    await py.runPythonAsync("import pandas as pd\npd.set_option('display.max_columns', None)\npd.set_option('display.width', 1000)");
+    return py;
+  })();
+  try { return await pyPromise; } catch (err) { pyPromise = null; throw err; }
+}
+onmessage = async e => {
+  const { id, code } = e.data;
+  try {
+    const py = await getPy();
+    await ensureExcel(py, code);
+    const prog = [
+      'import io, contextlib, json',
+      '_buf = io.StringIO()',
+      '_scope = {"__name__": "__main__"}',
+      'try:',
+      '    with contextlib.redirect_stdout(_buf):',
+      '        exec(compile(' + JSON.stringify(code) + ', "<bai_giang>", "exec"), _scope)',
+      '    _res = {"ok": True, "output": _buf.getvalue()}',
+      'except Exception as exc:',
+      '    _res = {"ok": False, "output": _buf.getvalue(), "error": type(exc).__name__ + ": " + str(exc)}',
+      'json.dumps(_res, ensure_ascii=False)'
+    ].join('\n');
+    const out = JSON.parse(await py.runPythonAsync(prog));
+    postMessage({ id, result: out });
+  } catch (err) {
+    postMessage({ id, error: String(err?.message || err) });
+  }
+};
+`;
+  let worker = null, seq = 0;
+  const pending = new Map();
+  function resetWorker() {
+    if (worker) { worker.terminate(); worker = null; }
+    for (const [, item] of pending) { clearTimeout(item.timeout); item.reject(new Error('Bộ chạy đã khởi tạo lại.')); }
+    pending.clear();
+  }
+  function getWorker() {
+    if (!worker) {
+      const blob = new Blob([workerCode], { type: 'text/javascript' }), url = URL.createObjectURL(blob);
+      worker = new Worker(url); URL.revokeObjectURL(url);
+      worker.onmessage = e => {
+        const { id, result, error } = e.data;
+        const item = pending.get(id); if (!item) return;
+        clearTimeout(item.timeout); pending.delete(id);
+        error ? item.reject(new Error(error)) : item.resolve(result);
+      };
+      worker.onerror = () => resetWorker();
+    }
+    return worker;
+  }
+  function run(code) {
+    return new Promise((resolve, reject) => {
+      const id = ++seq, w = getWorker();
+      const timeout = setTimeout(() => { reject(new Error('Không kết nối được Pyodide CDN (cần Internet cho lần nạp Pandas đầu tiên). Hãy sao chép mã sang Google Colab để chạy.')); resetWorker(); }, 300000);
+      pending.set(id, { resolve, reject, timeout });
+      w.postMessage({ id, code });
+    });
+  }
+  return { run };
+})();
+
+function pyEscape(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function highlightPython(src) {
+  const keywords = new Set(['import', 'from', 'as', 'if', 'elif', 'else', 'for', 'in', 'while', 'def', 'return', 'and', 'or', 'not', 'True', 'False', 'None', 'break', 'continue', 'is']);
+  const functions = new Set(['print', 'len', 'int', 'float', 'str', 'bool', 'list', 'tuple', 'set', 'dict', 'range', 'sum', 'round', 'min', 'max', 'type', 'Series', 'DataFrame', 'head', 'tail', 'sample', 'info', 'describe', 'mean', 'notna', 'get']);
+  let html = '', i = 0;
+  while (i < src.length) {
+    const c = src[i];
+    if (c === '#') { const nl = src.indexOf('\n', i), end = nl < 0 ? src.length : nl; html += '<span class="tok-comment">' + pyEscape(src.slice(i, end)) + '</span>'; i = end; continue; }
+    if (c === '"' || c === "'") {
+      let j = i + 1; while (j < src.length) { if (src[j] === '\\') { j += 2; continue; } if (src[j] === c) { j++; break; } j++; }
+      html += '<span class="tok-str">' + pyEscape(src.slice(i, j)) + '</span>'; i = j; continue;
+    }
+    const num = src.slice(i).match(/^\d+(\.\d+)?/);
+    if (num && (i === 0 || !/[a-zA-Z0-9_]/.test(src[i - 1]))) { html += '<span class="tok-num">' + num[0] + '</span>'; i += num[0].length; continue; }
+    const m = src.slice(i).match(/^[a-zA-Z_]\w*/);
+    if (m) { const v = m[0]; html += (keywords.has(v) ? '<span class="tok-key">' : functions.has(v) ? '<span class="tok-fn">' : '') + pyEscape(v) + (keywords.has(v) || functions.has(v) ? '</span>' : ''); i += v.length; continue; }
+    html += pyEscape(c); i++;
+  }
+  return html;
+}
+
+function initEditors() {
+  document.querySelectorAll('.py-playground').forEach(box => {
+    const code = box.querySelector('.py-highlight'), preview = box.querySelector('.py-preview'), editor = box.querySelector('.py-editor'), res = box.querySelector('.py-result'), out = box.querySelector('.py-output'), status = box.querySelector('.py-state'), runBtn = box.querySelector('.py-run');
+    const original = editor.value;
+    const refresh = () => { code.innerHTML = highlightPython(editor.value); };
+    refresh();
+    function toggle(force) {
+      const editing = typeof force === 'boolean' ? force : editor.hidden;
+      editor.hidden = !editing; preview.hidden = editing;
+      box.querySelector('.py-edit').textContent = editing ? '✓ Xem code đẹp' : '✎ Sửa code';
+      if (editing) editor.focus(); else refresh();
+    }
+    box.querySelector('.py-edit').addEventListener('click', () => toggle());
+    runBtn.addEventListener('click', async () => {
+      out.classList.remove('error');
+      runBtn.disabled = true;
+      status.textContent = '· đang nạp/chạy Pandas...';
+      res.textContent = 'Đang chạy trên Pyodide (lần đầu nạp gói pandas mất vài giây)...';
+      try {
+        const r = await PandasRunner.run(editor.value);
+        if (r.ok) {
+          res.textContent = r.output ? r.output.trimEnd() : '(Đã chạy thành công, chưa có lệnh print)';
+          status.textContent = '· đã chạy Pandas';
+        if (r.ok && box.classList.contains('practice') && box.dataset.expected !== undefined) {
+          const actual = (r.output || '').trimEnd();
+          const expected = box.dataset.expected.trimEnd();
+          if (actual === expected) {
+            status.textContent = '· ✅ Đạt yêu cầu thực hành';
+            res.textContent = actual + '\n\n✅ Chính xác! Kết quả khớp với đáp án chuẩn.';
+          } else {
+            out.classList.add('error');
+            status.textContent = '· ⚠️ Chưa khớp đáp án';
+            res.textContent = (actual || '(Chưa có output)') + '\n\n⚠️ Kết quả chưa khớp đáp án chuẩn. Hãy kiểm tra lại chỗ ___ hoặc mở Lời giải mẫu bên dưới.';
+          }
+        }
+        } else {
+          out.classList.add('error');
+          res.textContent = (r.output ? r.output + '\n' : '') + r.error;
+          status.textContent = '· có lỗi';
+        }
+      } catch (e) {
+        out.classList.add('error');
+        res.textContent = e.message || String(e);
+        status.textContent = '· không chạy được';
+      } finally {
+        runBtn.disabled = false;
+        if (editor.hidden) refresh();
+      }
+    });
+    box.querySelector('.py-reset').addEventListener('click', () => {
+      editor.value = original; refresh();
+      res.textContent = 'Đã khôi phục ví dụ. Bấm Run để chạy.'; status.textContent = '· chưa chạy'; out.classList.remove('error');
+    });
+    box.querySelector('.py-copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(editor.value); }
+      catch { const tmp = document.createElement('textarea'); tmp.value = editor.value; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); tmp.remove(); }
+      status.textContent = '· đã copy mã';
+    });
+    editor.addEventListener('input', refresh);
+    editor.addEventListener('keydown', e => {
+      if (e.key === 'Tab') { e.preventDefault(); const a = editor.selectionStart, b = editor.selectionEnd; editor.setRangeText('    ', a, b, 'end'); refresh(); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runBtn.click(); }
+    });
+  });
+}
+
+const LESSONS = [{"title": "Chỉ số phân cấp (MultiIndex) là gì?", "answer": 0, "why": "MultiIndex phù hợp cho dữ liệu phân cấp như Quốc gia → Thành phố hoặc Kênh → Chiến dịch."}, {"title": "Tạo và sắp xếp MultiIndex", "answer": 0, "why": "sort_index() sắp xếp từ cấp ngoài vào cấp trong theo thứ tự tăng dần."}, {"title": "Thống kê tóm tắt theo cấp & reset_index", "answer": 0, "why": "reset_index() đưa các cấp chỉ số trở lại thành cột dữ liệu."}, {"title": "Kết hợp bảng với pd.merge() — 4 kiểu nối", "answer": 0, "why": "left join giữ nguyên mọi dòng của bảng trái."}, {"title": "Nối 3 bảng: Khách hàng, Giao dịch, Chiến dịch", "answer": 0, "why": "inner join sẽ làm rơi giao dịch có campaign_id là NaN và làm hụt doanh thu."}, {"title": "Nối dữ liệu theo trục với pd.concat()", "answer": 0, "why": "concat xếp chồng các bảng cùng cấu trúc, còn merge đối chiếu khóa giữa các bảng."}, {"title": "Xoay trục dữ liệu với stack() và unstack()", "answer": 0, "why": "stack() nén các cột vào chỉ số hàng, tạo cấu trúc dài."}, {"title": "Dạng Rộng (Wide) và Dạng Dài (Long) — Khi nào dùng?", "answer": 0, "why": "Dạng Dài giúp groupby, lọc và vẽ biểu đồ nhất quán; chỉ xoay sang Rộng khi trình bày báo cáo."}, {"title": "Thực hành tổng hợp: Báo cáo vi phạm hành chính", "answer": 0, "why": "Đặt tên cấp chỉ số là Nam rồi groupby theo level=\"Nam\"."}, {"title": "Nâng cao & Tổng kết quy trình biến đổi dữ liệu", "answer": 0, "why": "keys gắn nhãn nguồn cho từng bảng con trong MultiIndex kết quả."}];
+const FINAL = [["Phương thức nào tạo MultiIndex từ hai cột Country và City?", ["set_index([\"Country\",\"City\"])", "reset_index([\"Country\",\"City\"])", "sort_values([\"Country\",\"City\"])"], 0], ["Hàm nào sắp xếp các cấp của MultiIndex theo thứ tự tăng dần?", ["sort_index()", "stack()", "unstack()"], 0], ["Trước khi merge hoặc xuất CSV từ bảng có MultiIndex, nên gọi gì để đưa chỉ số về cột?", ["reset_index()", "groupby(level=0)", "dropna()"], 0], ["Kiểu nối nào của pd.merge() giữ toàn bộ dòng của bảng trái?", ["left", "inner", "right"], 0], ["Khi tên cột khóa ở hai bảng khác nhau (id và cust_id), dùng tham số nào trong pd.merge()?", ["left_on và right_on", "axis=1", "keys"], 0], ["Để nối dọc nhiều bảng cùng cấu trúc và đánh dấu nguồn dữ liệu, dùng hàm và tham số nào?", ["pd.concat(..., axis=0, keys=[...])", "pd.merge(..., how=\"outer\")", "stack()"], 0], ["Hàm nào xoay cột thành hàng, chuyển bảng từ dạng Rộng (Wide) sang dạng Dài (Long)?", ["stack()", "unstack()", "reset_index()"], 0], ["Định dạng nào yêu cầu mỗi hàng là một quan sát duy nhất, phù hợp cho groupby() và seaborn?", ["Dạng Dài (Long / Tidy)", "Dạng Rộng (Wide)", "Bảng nhiều tiêu đề gộp ô"], 0]];
+
+const PROFILE_KEY = 'ds_course_student_profile_v1';
+const STORE = 'ds7_lesson_progress_';
+const $ = id => document.getElementById(id);
+function safeText(v) { return String(v || '').trim().slice(0, 100); }
+function defaultProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}'); } catch { return {}; } }
+let profile = defaultProfile(), progress = { done: [], finalPassed: false, finalScore: 0, certificate: null }, current = 0;
+function stateKey() { return STORE + (profile.studentId || 'anonymous').trim().toLowerCase(); }
+function readState() { try { const p = JSON.parse(localStorage.getItem(stateKey()) || '{}'); return { done: Array.isArray(p.done) ? p.done : [], finalPassed: !!p.finalPassed, finalScore: p.finalScore || 0, certificate: p.certificate || null }; } catch { return { done: [], finalPassed: false, finalScore: 0, certificate: null }; } }
+function saveState() { try { localStorage.setItem(stateKey(), JSON.stringify(progress)); } catch {} }
+function saveProfile() { profile = { fullName: safeText($('studentName').value), studentId: safeText($('studentId').value), classCode: safeText($('classCode').value) }; try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {} $('profileMessage').textContent = 'Thông tin đã tự lưu cục bộ.'; }
+function openLimit() { let limit = 0; for (let i = 0; i < LESSONS.length; i++) { if (progress.done.includes(i)) limit = i + 1; else break; } return Math.min(limit, LESSONS.length); }
+function show(i) {
+  const limit = openLimit(); if (i > limit) return; current = i;
+  document.querySelectorAll('.lesson').forEach(el => { el.classList.remove('active'); el.style.display = 'none'; });
+  if (i === LESSONS.length) { $('finalLesson').style.display = 'block'; } else { const el = $('lesson' + i); el.style.display = 'block'; el.classList.add('active'); }
+  drawNav(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function drawNav() {
+  const limit = openLimit();
+  $('progressBar').style.width = (progress.done.length / LESSONS.length * 100) + '%';
+  $('progressStatus').textContent = progress.done.length + '/' + LESSONS.length + ' mục đã hoàn thành';
+  $('sideNav').innerHTML = LESSONS.map((x, i) => `<button type="button" data-jump="${i}" class="${current === i ? 'current' : ''}" ${i > limit ? 'disabled' : ''}>${progress.done.includes(i) ? '✓' : i > limit ? '🔒' : '▶'} ${String(i + 1).padStart(2, '0')}. ${x.title}</button>`).join('') + `<button type="button" data-jump="${LESSONS.length}" class="${current === LESSONS.length ? 'current' : ''}" ${limit < LESSONS.length ? 'disabled' : ''}>${progress.finalPassed ? '✓' : limit === LESSONS.length ? '▶' : '🔒'} Kiểm tra cuối bài</button>`;
+  $('sideNav').querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(Number(b.dataset.jump))));
+  LESSONS.forEach((_, i) => { const btn = document.querySelector('[data-next="' + i + '"]'); if (btn) btn.disabled = !progress.done.includes(i); });
+  if (progress.finalPassed) { $('certActions').style.display = 'block'; $('finalGrade').textContent = 'Đã đạt ' + progress.finalScore + '/8 câu; đủ điều kiện nhận chứng nhận.'; if (progress.certificate) renderCertificate(progress.certificate); }
+}
+function checkGate(i) {
+  const val = document.querySelector('input[name="gate' + i + '"]:checked'), msg = $('gateMsg' + i);
+  if (!val) { msg.className = 'check-result bad'; msg.textContent = 'Hãy chọn một đáp án trước khi kiểm tra.'; return; }
+  if (Number(val.value) !== LESSONS[i].answer) { msg.className = 'check-result bad'; msg.textContent = 'Chưa đúng. Gợi ý: xem lại nội dung phần này rồi thử lại.'; return; }
+  if (!progress.done.includes(i)) progress.done.push(i);
+  progress.done.sort((a, b) => a - b); saveState(); msg.className = 'check-result ok'; msg.textContent = 'Chính xác! ' + LESSONS[i].why + ' Đã mở mục tiếp theo.'; drawNav();
+}
+function gradeFinal() {
+  const responses = FINAL.map((q, i) => { const x = document.querySelector('input[name="final' + i + '"]:checked'); return x ? Number(x.value) : null; });
+  const answered = responses.filter(x => x !== null).length;
+  if (answered < FINAL.length) { $('finalGrade').className = 'check-result bad'; $('finalGrade').textContent = 'Cần trả lời đủ ' + FINAL.length + ' câu rồi mới chấm. Đã chọn ' + answered + '/' + FINAL.length + '.'; return; }
+  const score = responses.reduce((s, x, i) => s + (x === FINAL[i][2] ? 1 : 0), 0);
+  progress.finalScore = score; progress.finalPassed = score >= 7;
+  document.querySelectorAll('.final-item').forEach((box, i) => {
+    const old = box.querySelector('.grade-feedback'); if (old) old.remove();
+    const d = document.createElement('p'); d.className = 'grade-feedback ' + (responses[i] === FINAL[i][2] ? 'ok' : 'bad');
+    d.textContent = (responses[i] === FINAL[i][2] ? '✓ Đúng.' : '✗ Chưa đúng.') + ' Đáp án: ' + FINAL[i][1][FINAL[i][2]]; box.appendChild(d);
+  });
+  $('finalGrade').className = 'check-result ' + (progress.finalPassed ? 'ok' : 'bad');
+  $('finalGrade').textContent = 'Kết quả ' + score + '/8. ' + (progress.finalPassed ? 'Đã đạt yêu cầu (từ 7/8). Bạn có thể nhận chứng nhận.' : 'Chưa đạt mức 7/8. Ôn lại và thử lại.');
+  if (!progress.finalPassed) { progress.certificate = null; $('certActions').style.display = 'none'; } else { $('certActions').style.display = 'block'; }
+  saveState(); drawNav();
+}
+function codeCertificate(item) {
+  return ['CHỨNG NHẬN HOÀN THÀNH BÀI HỌC', 'Bài 7: Sắp xếp và biến đổi dữ liệu', 'Họ và tên: ' + item.fullName, 'Mã học viên: ' + item.studentId, 'Lớp / Khóa: ' + item.classCode, 'Hoàn thành: 10/10 mục học và ' + item.score + '/8 câu kiểm tra cuối bài', 'Ngày hoàn thành: ' + certificateDate(item), 'Mã chứng nhận: ' + item.id, 'Hình thức: tự đánh giá offline trong trình duyệt; hoàn thành lộ trình bài học.'].join('\n');
+}
+function certId() {
+  const bytes = new Uint8Array(7);
+  if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return 'B7-' + new Date().getFullYear() + '-' + Array.from(bytes, x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function certificateDate(item) {
+  const d = new Date(item.date);
+  return Number.isNaN(+d) ? 'Không xác định' : d.toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function certStatus(text, isError = false) {
+  const el = $('certStatus');
+  if (el) { el.textContent = text; el.style.color = isError ? '#be4654' : '#148352'; }
+}
+function issueCert() {
+  if (!progress.finalPassed || openLimit() < LESSONS.length) { alert('Bạn chưa hoàn thành đủ yêu cầu bài học.'); return; }
+  if (!profile.fullName || !profile.studentId || !profile.classCode) { alert('Hãy nhập đầy đủ họ tên, mã sinh viên, mã lớp trước khi nhận chứng nhận.'); $('studentName').focus(); return; }
+  let cert = progress.certificate;
+  if (!cert || cert.studentId !== profile.studentId) { cert = { fullName: profile.fullName, studentId: profile.studentId, classCode: profile.classCode, date: new Date().toISOString(), score: progress.finalScore, id: certId() }; }
+  else { cert.fullName = profile.fullName; cert.classCode = profile.classCode; cert.score = progress.finalScore; }
+  progress.certificate = cert; saveState(); renderCertificate(cert);
+  certStatus('✓ Đã tạo chứng nhận. Có thể sao chép ảnh hoặc tải file PNG.');
+}
+function renewCert() {
+  if (!progress.finalPassed || openLimit() < LESSONS.length) return;
+  if (!confirm('Cấp lại chứng nhận với họ tên, mã sinh viên và mã lớp hiện tại? Mã chứng nhận và ngày tạo cũ sẽ được thay thế trong trình duyệt này.')) return;
+  progress.certificate = null; saveState(); issueCert();
+}
+function drawCertSeal(ctx, cx, cy) {
+  ctx.save();
+  ctx.beginPath();
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2, r = i % 2 === 0 ? 42 : 36, px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.fillStyle = '#f8eed5'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#cda452'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, 28, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#cda452'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#104774'; ctx.font = '800 13px "Segoe UI", Arial, sans-serif'; ctx.fillText('KHDL', cx, cy - 6);
+  ctx.fillStyle = '#b8892d'; ctx.font = '700 8px "Segoe UI", Arial, sans-serif'; ctx.fillText('HOÀN THÀNH', cx, cy + 8);
+  ctx.restore();
+}
+function renderCertificate(cert) {
+  if (!cert) return;
+  const canvas = $('certCanvas'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#fbfcff'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#edf5fa'; ctx.beginPath(); ctx.arc(1460, 140, 220, 0, 2 * Math.PI); ctx.fill();
+  ctx.fillStyle = '#eef8fc'; ctx.beginPath(); ctx.arc(140, 860, 200, 0, 2 * Math.PI); ctx.fill();
+  const grad = ctx.createLinearGradient(0, 0, w, 0);
+  grad.addColorStop(0, '#0c2f54'); grad.addColorStop(0.35, '#1b6ea8'); grad.addColorStop(0.75, '#0b949f'); grad.addColorStop(1, '#2fb9b0');
+  ctx.fillStyle = grad; ctx.fillRect(0, 0, w, 20);
+  ctx.lineWidth = 4; ctx.strokeStyle = '#cda452'; ctx.strokeRect(36, 36, w - 72, h - 72);
+  ctx.lineWidth = 1.2; ctx.strokeStyle = '#b6cddf'; ctx.strokeRect(48, 48, w - 96, h - 98);
+  ctx.lineWidth = 1; ctx.strokeStyle = '#d8b970'; ctx.strokeRect(55, 55, w - 110, h - 112);
+  function drawCorner(x, y, dx, dy) {
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#cda452'; ctx.beginPath();
+    ctx.moveTo(x + dx * 28, y); ctx.lineTo(x, y); ctx.lineTo(x, y + dy * 28); ctx.stroke();
+  }
+  drawCorner(64, 64, 1, 1); drawCorner(w - 64, 64, -1, 1); drawCorner(64, h - 64, 1, -1); drawCorner(w - 64, h - 64, -1, -1);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  function ctext(t, y, size, color, weight = '500', max = 1370, min = 18) {
+    size = Math.min(size, 90);
+    while (size > min) { ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif'; if (ctx.measureText(t).width <= max) break; size -= 1.5; }
+    ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif';
+    let content = String(t);
+    while (ctx.measureText(content).width > max && content.length > 4) content = content.slice(0, -2) + '…';
+    ctx.fillStyle = color; ctx.fillText(content, 800, y);
+  }
+  ctext('HỌC LIỆU TƯƠNG TÁC  •  BÀI 07', 124, 28, '#214e75', '700', 1250);
+  ctx.fillStyle = '#cda452'; ctx.fillRect(660, 148, 280, 3.5);
+  ctext('CHỨNG NHẬN', 238, 78, '#0b3258', '800');
+  ctext('HOÀN THÀNH BÀI HỌC', 296, 40, '#186896', '700');
+  ctext('Trân trọng xác nhận học viên', 370, 27, '#516c81', '500');
+  ctext(cert.fullName, 452, 62, '#0d2847', '800', 1320, 30);
+  ctx.strokeStyle = '#cda452'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(320, 476); ctx.lineTo(1280, 476); ctx.stroke();
+  ctext('Mã học viên: ' + cert.studentId + '     •     Lớp / Khóa: ' + cert.classCode, 524, 27, '#2c4b69', '650', 1300, 22);
+  ctext('đã hoàn thành lộ trình tương tác của', 584, 27, '#506980', '500');
+  ctext('Bài 7: Sắp xếp và biến đổi dữ liệu', 640, 40, '#0c5283', '750', 1330, 25);
+  ctx.fillStyle = '#edf5fa'; ctx.fillRect(200, 684, 1200, 86);
+  ctx.lineWidth = 1; ctx.strokeStyle = '#c5dbec'; ctx.strokeRect(200, 684, 1200, 86);
+  ctext('10 / 10 mục hoàn thành      •      8 / 8 câu đã làm      •      ' + cert.score + ' / 8 câu đúng', 736, 28, '#12547b', '700', 1140, 20);
+  ctext('Ngày tạo: ' + certificateDate(cert) + '       •       Mã chứng nhận: ' + cert.id, 824, 24, '#48657f', '600', 1200, 18);
+  ctx.strokeStyle = '#d4e1ed'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(160, 874); ctx.lineTo(1440, 874); ctx.stroke();
+  ctext('Chứng nhận hoàn thành nội dung Bài 7: Sắp xếp và biến đổi dữ liệu', 912, 18, '#66798a', '500', 1360, 15);
+  drawCertSeal(ctx, 1425, 815);
+  ctx.textAlign = 'left'; $('certPane').style.display = 'block'; $('certPane').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function downloadCertificate() {
+  if (!progress.certificate) return;
+  renderCertificate(progress.certificate);
+  const a = document.createElement('a'); a.href = $('certCanvas').toDataURL('image/png');
+  a.download = 'chung_nhan_hoan_thanh_bai_7_' + (profile.studentId || 'sv').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 45) + '.png'; a.click();
+  certStatus('✓ Đã xuất file chứng nhận PNG.');
+}
+async function copyImage() {
+  if (!progress.certificate) return;
+  if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
+    certStatus('Trình duyệt hiện không hỗ trợ sao chép ảnh. Hãy dùng nút Tải chứng nhận PNG.', true); return;
+  }
+  try { renderCertificate(progress.certificate); const blob = await new Promise(r => $('certCanvas').toBlob(r, 'image/png')); await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); certStatus('✓ Đã sao chép ảnh chứng nhận; có thể dán vào Word hoặc ứng dụng hỗ trợ ảnh.'); }
+  catch { certStatus('Không thể sao chép ảnh trong môi trường hiện tại. Hãy tải PNG rồi chèn vào tài liệu.', true); }
+}
+function init() {
+  const fields = [['studentName', 'fullName'], ['studentId', 'studentId'], ['classCode', 'classCode']];
+  fields.forEach(([id, key]) => { $(id).value = profile[key] || ''; });
+  progress = readState();
+  fields.forEach(([id]) => $(id).addEventListener('change', () => {
+    const oldKey = stateKey(); saveProfile();
+    if (stateKey() !== oldKey) { progress = readState(); current = 0; document.querySelectorAll('.check-result').forEach(x => x.textContent = ''); $('certPane').style.display = 'none'; $('certActions').style.display = 'none'; show(0); }
+    else saveState();
+  }));
+  fields.forEach(([id]) => $(id).addEventListener('input', () => { $('profileMessage').textContent = 'Thông tin đã chỉnh sửa. Rời ô nhập để lưu tiến độ theo mã sinh viên.'; }));
+  document.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => checkGate(Number(b.dataset.check))));
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => show(Number(b.dataset.next) + 1)));
+  $('gradeFinal').addEventListener('click', gradeFinal); $('issueCert').addEventListener('click', issueCert); $('downloadCert').addEventListener('click', downloadCertificate); $('copyCertImage').addEventListener('click', copyImage); $('renewCert').addEventListener('click', renewCert);
+  show(Math.min(openLimit(), LESSONS.length));
+}
+init();
+initEditors();
+</script>
+<script>
+(function(){
+  const key='neu_ds_bai7_code_theme_v1';
+  const root=document.documentElement;
+  const btn=document.getElementById('codeThemeToggle');
+  function getStored(){try{return localStorage.getItem(key)}catch(e){return null}}
+  function setStored(v){try{localStorage.setItem(key,v)}catch(e){}}
+  function apply(theme){
+    const dark=theme==='dark';
+    root.setAttribute('data-code-theme',dark?'dark':'light');
+    if(btn){btn.textContent=dark?'☾ Code: Tối':'☀ Code: Sáng';btn.setAttribute('aria-pressed',String(dark));}
+  }
+  const param=new URLSearchParams(location.search).get('codeTheme');
+  const initTheme=param==='light'||param==='dark'?param:getStored();
+  apply(initTheme==='dark'?'dark':'light');
+  if(btn)btn.addEventListener('click',()=>{
+    const next=root.getAttribute('data-code-theme')==='dark'?'light':'dark';
+    apply(next);setStored(next);
+  });
+})();
+</script>
+</body>
+</html>
